@@ -1,250 +1,165 @@
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:78:46 Unresolved reference 'rememberNavSystemCornerRadius'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:81:9 Unresolved reference 'NavDisplay'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:87:25 Unresolved reference 'NavTransitions'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:97:34 Unresolved reference 'NavController'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:97:54 Unresolved reference 'NavKey'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:100:28 Unresolved reference 'backStack'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:100:72 Unresolved reference 'backStack'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:101:54 Unresolved reference 'pop'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:105:25 Unresolved reference 'NavKey'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:105:33 Unresolved reference 'NavEntryBuilder'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:106:17 Unresolved reference 'NavController'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:109:5 Unresolved reference 'entry'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:109:16 Cannot infer type for value parameter 'key'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:110:9 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:111:9 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:124:22 Unresolved reference 'LocalNavTransitionScope'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:127:9 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:127:47 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:127:55 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:127:66 Unresolved reference 'not' for operator '!'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:6:8 Unresolved reference 'top'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:13:14 Unresolved reference 'Colors'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:13:34 Unresolved reference 'Colors'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:13:43 Cannot infer type for type parameter 'K'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:13:43 Cannot infer type for type parameter 'V'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:13:43 This declaration needs opt-in. Its usage must be marked with '@kotlin.ExperimentalStdlibApi' or '@OptIn(kotlin.ExperimentalStdlibApi::class)'
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:13:43 Unresolved reference 'Colors'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:14:5 No parameter with name 'background' found.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:15:5 No parameter with name 'surface' found.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:16:5 No parameter with name 'surfaceVariant' found.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:16:22 Unresolved reference 'surfaceVariant'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:17:5 No parameter with name 'surfaceContainer' found.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:17:24 Unresolved reference 'surfaceContainer'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:18:5 No parameter with name 'surfaceContainerHigh' found.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:18:28 Unresolved reference 'surfaceContainerHigh'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:19:5 No parameter with name 'surfaceContainerHighest' found.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/PureBlack.kt:19:31 Unresolved reference 'surfaceContainerHighest'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ThemeSettings.kt:9:8 Unresolved reference 'top'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ThemeSettings.kt:26:38 Unresolved reference 'ThemePaletteStyle'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ThemeSettings.kt:26:58 Unresolved reference 'ThemePaletteStyle'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:27:8 Unresolved reference 'top'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:28:8 Unresolved reference 'top'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:29:8 Unresolved reference 'top'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:30:8 Unresolved reference 'top'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:31:8 Unresolved reference 'top'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:33:8 Unresolved reference 'top'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:80:9 Unresolved reference 'MiuixLocalContentColor'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:100:22 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:103:9 Unresolved reference 'ThemeController'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:105:17 Unresolved reference 'ColorSchemeMode'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:107:17 Unresolved reference 'ColorSchemeMode'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:115:17 Unresolved reference 'ThemeColorSpec'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:117:17 Unresolved reference 'ThemeColorSpec'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:132:53 Overload resolution ambiguity between candidates:
-fun ??? (Unresolved qualified name: Colors).pureBlack(): ??? (Unresolved qualified name: Colors)
-fun ColorScheme.pureBlack(): ColorScheme
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:150:5 Unresolved reference 'MiuixTheme'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:151:9 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:167:21 Unresolved reference 'LocalSquircleEnabled'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:193:16 Unresolved reference 'MiuixTheme'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:194:5 Unresolved reference 'MiuixTheme'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTheme.kt:194:25 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTokens.kt:10:8 Unresolved reference 'top'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTokens.kt:71:18 Unresolved reference 'MiuixTheme'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTokens.kt:101:16 Unresolved reference 'MiuixTheme'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ZeroTokens.kt:115:13 Unresolved reference 'MiuixTheme'.
+Downloading https://services.gradle.org/distributions/gradle-9.9.3-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%............80%.............90%.............100%
 
-> Task :kit:compileKotlinIosArm64 FAILED
+Welcome to Gradle 9.9.3!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.3/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: :platform:compileKotlinIosArm64 :core:compileKotlinIosArm64 :kit:compileKotlinIosArm64 :app:compileKotlinIosArm64
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:22:36: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:23:36: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:24:36: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:25:36: 'val ui: String' is deprecated. Specify dependency directly.
+
+> Configure project :app
+w: ⚠️ Native task 'iosSimulatorArm64Test' is disabled
+Task 'iosSimulatorArm64Test' for target 'ios_simulator_arm64' cannot run on the current host (linux-x86_64).
+Reason: simulator tests require macOS
+Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.
+
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:15:25: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:16:25: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:17:25: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:18:25: 'val ui: String' is deprecated. Specify dependency directly.
+
+> Task :platform:kmpPartiallyResolvedDependenciesChecker
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kit:checkIosArm64MainComposeLibrariesCompatibility
+> Task :kit:kmpPartiallyResolvedDependenciesChecker
+> Task :kit:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform:exportCrossCompilationMetadataForIosArm64ApiElements
+> Task :kit:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :kit:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :kit:generateResourceAccessorsForAppleMain SKIPPED
+> Task :kit:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kit:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :kit:generateResourceAccessorsForCommonMain SKIPPED
+> Task :kit:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :kit:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :kit:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :kit:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :kit:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :kit:generateResourceAccessorsForIosMain SKIPPED
+> Task :kit:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :kit:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :kit:generateResourceAccessorsForNativeMain SKIPPED
+> Task :kit:generateActualResourceCollectorsForIosArm64Main SKIPPED
+> Task :kit:generateComposeResClass SKIPPED
+> Task :kit:generateExpectResourceCollectorsForCommonMain SKIPPED
+
+> Task :app:checkIosArm64MainComposeLibrariesCompatibility
+w: Skiko dependencies' versions are incompatible.
+    io.coil-kt.coil3:coil-core-iosarm64:3.6.3
+    \--- org.jetbrains.skiko:skiko:0.150.1 -> 0.156.1
+
+This may lead to compilation errors or unexpected behavior at runtime.
+Such version mismatch might be caused by dependency constraints in one of the included libraries.
+You can inspect resulted dependencies tree via `./gradlew :app:dependencies  --configuration iosArm64CompileKlibraries`.
+See more details in Gradle documentation: https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html#sec:listing-dependencies
+If the mismatch is expected, you can exclude a library from this check:
+    compose { dependencyCompatibility { exclude("<group>") } }
+
+Note: Skiko is considered implementation detail in Compose Multiplatform and might be incompatible across versions.
+Please align Skiko dependencies to the same version. If possible, avoid direct Skiko references and use Compose APIs instead.
+
+
+> Task :app:kmpPartiallyResolvedDependenciesChecker
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+
+> Task :core:downloadKotlinNativeDistribution
+Kotlin/Native bundle directory /home/runner/.konan/kotlin-native-prebuilt-linux-x86_64-2.5.0 is not empty. Native bundle files will be overwritten.
+
+> Task :platform:downloadKotlinNativeDistribution
+> Task :kit:downloadKotlinNativeDistribution
+> Task :app:downloadKotlinNativeDistribution
+> Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :app:generateResourceAccessorsForAppleMain SKIPPED
+> Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:generateResourceAccessorsForCommonMain SKIPPED
+> Task :app:generateComposeResClass SKIPPED
+> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :app:generateResourceAccessorsForIosMain SKIPPED
+> Task :app:generateResourceAccessorsForNativeMain SKIPPED
+> Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
+> Task :app:generateActualResourceCollectorsForIosArm64Main SKIPPED
+> Task :kit:exportCrossCompilationMetadataForIosArm64ApiElements
+
+> Task :platform:compileKotlinIosArm64
+w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/commonMain/kotlin/com/jmcomiccu/platform/AppServices.kt:17:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/AppServices.ios.kt:43:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/AppServices.ios.kt:98:41 Elvis operator (?:) always returns the left operand of non-nullable type 'NSURL'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/AppServices.ios.kt:161:41 Elvis operator (?:) always returns the left operand of non-nullable type 'NSURL'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:34:41 This declaration needs opt-in. Its usage should be marked with '@kotlinx.cinterop.BetaInteropApi' or '@OptIn(kotlinx.cinterop.BetaInteropApi::class)'
+w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:119:13 Condition is always 'false'.
+
+> Task :kit:compileKotlinIosArm64
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/components/LiquidDropdown.kt:114:21 Condition is always 'true'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:101:5 'fun BackHandler(enabled: Boolean = ..., onBack: () -> Unit): Unit' is deprecated. Use NavigationEventHandler instead.
 
 > Task :core:compileKotlinIosArm64
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/cache/JsonResponseCache.kt:80:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/cache/JsonResponseCache.kt:86:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/cache/JsonResponseCache.kt:100:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/chapter/ScrambleIdCache.kt:24:24 Unused return value of 'next'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/download/ChapterDownloadTask.kt:433:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/download/ChapterDownloadTask.kt:440:13 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
 w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/ApiResponseDecoder.kt:120:204 'when' is exhaustive so 'else' is redundant here.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798212903955.json
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/platform/FileCompat.kt:26:5 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:783:17 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+
+> Task :app:compileKotlinIosArm64
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:52:83 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:61:83 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ImageLoaderSetup.kt:37:26 This declaration needs opt-in. Its usage should be marked with '@coil3.annotation.DelicateCoilApi' or '@OptIn(coil3.annotation.DelicateCoilApi::class)'
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AccountRepository.kt:36:13 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppServices.kt:70:22 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppServices.kt:83:63 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppServices.kt:99:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/download/DownloadRepository.kt:294:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/stats/ReadingTimeRepository.kt:26:51 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/account/HistoryScreen.kt:223:112 Redundant call of conversion method.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/community/TagFavoritesScreen.kt:114:28 Unnecessary safe call on a receiver of non-null type 'UserAccount'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/downloads/DownloadsScreen.kt:122:5 'fun BackHandler(enabled: Boolean = ..., onBack: () -> Unit): Unit' is deprecated. Use NavigationEventHandler instead.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/main/MainScreen.kt:231:5 'fun BackHandler(enabled: Boolean = ..., onBack: () -> Unit): Unit' is deprecated. Use NavigationEventHandler instead.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/settings/AppearanceExtras.kt:96:59 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/settings/BackupPage.kt:149:59 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/shelf/BookshelfScreen.kt:125:5 'fun BackHandler(enabled: Boolean = ..., onBack: () -> Unit): Unit' is deprecated. Use NavigationEventHandler instead.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/shelf/BookshelfScreen.kt:300:99 Redundant call of conversion method.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:57:64 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:60:49 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateTimeCompat.kt:9:65 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798213034218.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':kit:compileKotlinIosArm64' (registered in build file 'kit/build.gradle.kts').
-> Compilation finished with errors
-
-* Try:
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-
-* Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':kit:compileKotlinIosArm64' (registered in build file 'kit/build.gradle.kts').
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.lambda$doExecute$1(DefaultTaskNodeExecutor.java:367)
-	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:365)
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeTrackingTaskIdentity(DefaultTaskNodeExecutor.java:332)
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeFinalizingProperties(DefaultTaskNodeExecutor.java:318)
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingWithNoActions(DefaultTaskNodeExecutor.java:289)
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingOnlyIf(DefaultTaskNodeExecutor.java:272)
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeCatchingFailures(DefaultTaskNodeExecutor.java:228)
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeWithFallbackOperationId(DefaultTaskNodeExecutor.java:197)
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeWithLifecycle(DefaultTaskNodeExecutor.java:171)
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.access$000(DefaultTaskNodeExecutor.java:67)
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor$1.run(DefaultTaskNodeExecutor.java:136)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.execute(DefaultTaskNodeExecutor.java:133)
-	at org.gradle.execution.plan.LocalTaskNode.execute(LocalTaskNode.java:229)
-	at org.gradle.execution.DefaultBuildWorkExecutor.lambda$executePlan$0(DefaultBuildWorkExecutor.java:153)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.lambda$execute$0(DefaultPlanExecutor.java:476)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:475)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:392)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: org.jetbrains.kotlin.backend.konan.KonanCompilationException: Compilation finished with errors
-	at org.jetbrains.kotlin.cli.bc.K2Native$Companion.mainNoExitWithRenderer$lambda$0(K2Native.kt:391)
-	at org.jetbrains.kotlin.util.UtilKt.profileIf(Util.kt:22)
-	at org.jetbrains.kotlin.util.UtilKt.profile(Util.kt:16)
-	at org.jetbrains.kotlin.cli.bc.K2Native$Companion.mainNoExitWithRenderer(K2Native.kt:389)
-	at org.jetbrains.kotlin.cli.bc.K2NativeKt.mainNoExitWithGradleRenderer(K2Native.kt:407)
-	at org.jetbrains.kotlin.cli.utilities.MainKt$daemonMain$1.invoke(main.kt:47)
-	at org.jetbrains.kotlin.cli.utilities.MainKt$daemonMain$1.invoke(main.kt:47)
-	at org.jetbrains.kotlin.cli.utilities.MainKt.mainImpl(main.kt:20)
-	at org.jetbrains.kotlin.cli.utilities.MainKt.inProcessMain(main.kt:53)
-	at org.jetbrains.kotlin.cli.utilities.MainKt.daemonMain(main.kt:47)
-	at org.jetbrains.kotlin.internal.compilerRunner.native.KotlinNativeToolRunner.runInProcess(KotlinNativeToolRunner.kt:176)
-	at org.jetbrains.kotlin.internal.compilerRunner.native.KotlinNativeToolRunner.runTool(KotlinNativeToolRunner.kt:66)
-	at org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile$compile$1.invoke(KotlinNativeTasks.kt:595)
-	at org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile$compile$1.invoke(KotlinNativeTasks.kt:579)
-	at org.jetbrains.kotlin.compilerRunner.ReportUtilsKt.addBuildMetricsForTaskAction(reportUtils.kt:114)
-	at org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile.compile(KotlinNativeTasks.kt:579)
-	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
-	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
-	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
-	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:274)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:259)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:242)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:225)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:191)
-	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
-	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
-	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
-	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
-	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
-	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
-	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
-	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
-	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
-	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
-	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
-	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
-	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
-	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
-	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
-	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
-	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
-	at org.gradle.internal.execution.steps.BuildCacheStep.executeAndStoreInCache(BuildCacheStep.java:145)
-	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$3(BuildCacheStep.java:104)
-	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$1(BuildCacheStep.java:104)
-	at org.gradle.internal.Try$Success.map(Try.java:170)
-	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithCache(BuildCacheStep.java:88)
-	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$0(BuildCacheStep.java:75)
-	at org.gradle.internal.Either$Left.fold(Either.java:116)
-	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
-	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
-	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
-	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
-	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
-	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
-	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
-	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
-	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
-	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
-	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:78)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:64)
-	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:104)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:64)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:90)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
-	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:320)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
-	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
-	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:364)
-	... 25 more
-
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD FAILED in 1m 31s
-16 actionable tasks: 16 executed
+BUILD SUCCESSFUL in 1m 32s
+17 actionable tasks: 17 executed
 Configuration cache entry stored.
