@@ -1,0 +1,125 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ios-port, main]
+    paths:
+      - '.github/workflows/ios.yml'
+      - '_port_bundle.zip'
+      - 'iosProbe/**'
+      - 'iosApp/**'
+      - 'settings.gradle.kts'
+      - 'gradle/**'
+      - 'gradlew'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply port bundle
+        if: hashFiles('_port_bundle.zip') != ''
+        run: |
+          set -euo pipefail
+          unzip -q -o _port_bundle.zip -d .
+          rm -f _port_bundle.zip
+          if [ -f _port_delete.txt ]; then
+            while IFS= read -r path; do
+              [ -n "$path" ] && rm -rf -- "$path"
+            done < _port_delete.txt
+            rm -f _port_delete.txt
+          fi
+          git add -A
+          if ! git diff --cached --quiet; then
+            git config user.email "actions@github.com"
+            git config user.name "github-actions[bot]"
+            git commit -qm "Apply iOS port changes"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Generate Xcode project
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          cd iosApp && xcodegen generate
+
+      - name: Archive unsigned app
+        run: |
+          set -o pipefail
+          cd iosApp
+          xcodebuild \
+            -project iosProbe.xcodeproj \
+            -scheme iosProbe \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/iosProbe.xcarchive" \
+            archive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            | tee "$RUNNER_TEMP/build.log" | tail -n 150
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          rm -rf Payload JMComicCu-unsigned.ipa
+          mkdir -p Payload
+          cp -R iosProbe.xcarchive/Products/Applications/JMComicCu.app Payload/
+          zip -qry JMComicCu-unsigned.ipa Payload
+          ls -lh JMComicCu-unsigned.ipa
+
+      - name: Publish release asset
+        run: |
+          set -euo pipefail
+          gh release view ios-latest >/dev/null 2>&1 || gh release create ios-latest --title "iOS latest" --notes "Auto-built unsigned IPA" --prerelease
+          gh release upload ios-latest "$RUNNER_TEMP/JMComicCu-unsigned.ipa" --clobber
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JMComicCu-unsigned
+          path: ${{ runner.temp }}/JMComicCu-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Publish status
+        if: always()
+        run: |
+          set -uo pipefail
+          STATUS="failure"
+          [ "${{ job.status }}" = "success" ] && STATUS="success"
+          mkdir -p "$RUNNER_TEMP/status"
+          cd "$RUNNER_TEMP/status"
+          git init -q
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin ci-status 2>/dev/null && git checkout -q -b ci-status FETCH_HEAD || git checkout -q --orphan ci-status
+          {
+            echo "result=$STATUS"
+            echo "run=$GITHUB_RUN_ID"
+            echo "sha=$GITHUB_SHA"
+            echo "time=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > status.txt
+          if [ -f "$RUNNER_TEMP/build.log" ]; then
+            tail -c 2000000 "$RUNNER_TEMP/build.log" > last-build.log
+            tail -n 250 "$RUNNER_TEMP/build.log" > status-tail.txt
+          fi
+          git add -A
+          git config user.email "actions@github.com"
+          git config user.name "github-actions[bot]"
+          git commit -qm "ci status: $STATUS" || true
+          git push -qf origin ci-status
