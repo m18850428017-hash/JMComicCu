@@ -1,21 +1,30 @@
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
+
 plugins {
-    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
-    jvmToolchain(21)
-    compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
-    }
-}
+    iosArm64()
+    iosSimulatorArm64()
 
-dependencies {
-    implementation(libs.kotlinx.coroutines.core)
-    implementation(libs.okhttp)
-    implementation(libs.kotlinx.serialization.json)
-    testImplementation(libs.junit)
-    testImplementation(libs.mockwebserver)
-    // 仅 JVM 真实阅读测试需要 ImageIO WebP 插件；Android 使用 Coil/Bitmap 解码。
-    testRuntimeOnly(libs.webp.imageio)
+    sourceSets {
+        commonMain.dependencies {
+            api(project(":platform"))
+            implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.kotlinx.serialization.json)
+            implementation(libs.kotlinx.datetime)
+            implementation(libs.okio)
+            implementation(libs.kotlinx.io.core)
+            implementation(libs.ktor.client.core)
+            implementation(libs.ktor.client.websockets)
+            implementation(libs.cryptography.core)
+            implementation("org.jetbrains.compose.ui:ui:1.13.0")
+        }
+        iosMain.dependencies {
+            implementation(libs.ktor.client.darwin)
+            implementation(libs.cryptography.provider.apple)
+        }
+    }
 }

@@ -1,7 +1,7 @@
 plugins {
-    kotlin("multiplatform") version "2.5.0"
-    id("org.jetbrains.compose") version "1.13.0"
-    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.kotlin.compose)
 }
 
 kotlin {
@@ -13,6 +13,7 @@ kotlin {
     }
     sourceSets {
         commonMain.dependencies {
+            implementation(project(":core"))
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)
