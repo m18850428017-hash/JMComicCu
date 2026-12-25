@@ -18,8 +18,8 @@ Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=tru
 
 
 > Task :core:kmpPartiallyResolvedDependenciesChecker
-> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :platform:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :kit:checkIosArm64MainComposeLibrariesCompatibility
 > Task :kit:kmpPartiallyResolvedDependenciesChecker
@@ -68,34 +68,34 @@ Please align Skiko dependencies to the same version. If possible, avoid direct S
 > Task :app:kmpPartiallyResolvedDependenciesChecker
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 
-> Task :core:downloadKotlinNativeDistribution
+> Task :kit:downloadKotlinNativeDistribution
 Kotlin/Native bundle directory /home/runner/.konan/kotlin-native-prebuilt-linux-x86_64-2.5.0 is not empty. Native bundle files will be overwritten.
 
 > Task :platform:downloadKotlinNativeDistribution
-> Task :app:downloadKotlinNativeDistribution
-> Task :kit:downloadKotlinNativeDistribution
+> Task :core:downloadKotlinNativeDistribution
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :app:downloadKotlinNativeDistribution
 > Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :app:generateResourceAccessorsForCommonMain SKIPPED
 > Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
 > Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
 > Task :app:generateResourceAccessorsForAppleMain SKIPPED
-> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :app:generateResourceAccessorsForCommonMain SKIPPED
 > Task :app:generateComposeResClass SKIPPED
 > Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
-> Task :app:generateResourceAccessorsForNativeMain SKIPPED
+> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
 > Task :app:generateResourceAccessorsForIosMain SKIPPED
+> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :app:generateResourceAccessorsForNativeMain SKIPPED
 > Task :app:generateActualResourceCollectorsForIosArm64Main SKIPPED
 > Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
 > Task :kit:exportCrossCompilationMetadataForIosArm64ApiElements
@@ -123,9 +123,7 @@ w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/ka
 w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/platform/FileCompat.kt:26:5 Unused return value of 'runCatching'.
 w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:783:17 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
 
-> Task :app:compileKotlinIosArm64
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppEntry.kt:80:50 Unresolved reference 'agreementAccepted' on receiver of type 'AppSettings'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppEntry.kt:88:2 Syntax error: Expecting a top level declaration.
+> Task :app:compileKotlinIosArm64 FAILED
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppRoot.kt:142:77 Argument type mismatch: actual type is 'Int', but 'String' was expected.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:9:44 Unresolved reference 'PathFillType'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:22:28 Unresolved reference 'PathFillType'.
@@ -168,9 +166,7 @@ e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jm
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:249:18 'operator' modifier is required on 'fun String.compareTo(other: String, ignoreCase: Boolean = ...): Int'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:249:21 Unresolved reference 'LocalDate'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:312:21 Unresolved reference 'LocalDate'.
-
-> Task :app:compileKotlinIosArm64 FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798203840027.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798204116305.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
@@ -369,6 +365,6 @@ Caused by: org.jetbrains.kotlin.backend.konan.KonanCompilationException: Compila
 	... 55 more
 
 
-BUILD FAILED in 1m 4s
+BUILD FAILED in 1m 10s
 17 actionable tasks: 17 executed
 Configuration cache entry stored.

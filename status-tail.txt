@@ -1,7 +1,9 @@
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/download/ChapterDownloadTask.kt:440:13 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/ApiResponseDecoder.kt:120:204 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/platform/FileCompat.kt:26:5 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:783:17 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
 
-> Task :app:compileKotlinIosArm64
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppEntry.kt:80:50 Unresolved reference 'agreementAccepted' on receiver of type 'AppSettings'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppEntry.kt:88:2 Syntax error: Expecting a top level declaration.
+> Task :app:compileKotlinIosArm64 FAILED
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppRoot.kt:142:77 Argument type mismatch: actual type is 'Int', but 'String' was expected.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:9:44 Unresolved reference 'PathFillType'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:22:28 Unresolved reference 'PathFillType'.
@@ -44,9 +46,7 @@ e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jm
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:249:18 'operator' modifier is required on 'fun String.compareTo(other: String, ignoreCase: Boolean = ...): Int'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:249:21 Unresolved reference 'LocalDate'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:312:21 Unresolved reference 'LocalDate'.
-
-> Task :app:compileKotlinIosArm64 FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798203840027.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798204116305.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
@@ -245,6 +245,6 @@ Caused by: org.jetbrains.kotlin.backend.konan.KonanCompilationException: Compila
 	... 55 more
 
 
-BUILD FAILED in 1m 4s
+BUILD FAILED in 1m 10s
 17 actionable tasks: 17 executed
 Configuration cache entry stored.
