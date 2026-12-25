@@ -245,6 +245,6 @@ Caused by: org.jetbrains.kotlin.backend.konan.KonanCompilationException: Compila
 
 ==============================================================================
 
-BUILD FAILED in 45s
+BUILD FAILED in 39s
 16 actionable tasks: 16 executed
 Configuration cache entry stored.
