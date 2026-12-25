@@ -17,8 +17,8 @@ Reason: simulator tests require macOS
 Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.
 
 
-> Task :platform:kmpPartiallyResolvedDependenciesChecker
 > Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :platform:kmpPartiallyResolvedDependenciesChecker
 > Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :kit:checkIosArm64MainComposeLibrariesCompatibility
@@ -68,34 +68,34 @@ Please align Skiko dependencies to the same version. If possible, avoid direct S
 > Task :app:kmpPartiallyResolvedDependenciesChecker
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 
-> Task :core:downloadKotlinNativeDistribution
+> Task :platform:downloadKotlinNativeDistribution
 Kotlin/Native bundle directory /home/runner/.konan/kotlin-native-prebuilt-linux-x86_64-2.5.0 is not empty. Native bundle files will be overwritten.
 
-> Task :platform:downloadKotlinNativeDistribution
-> Task :app:downloadKotlinNativeDistribution
+> Task :core:downloadKotlinNativeDistribution
 > Task :kit:downloadKotlinNativeDistribution
+> Task :app:downloadKotlinNativeDistribution
 > Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
-> Task :app:generateResourceAccessorsForCommonMain SKIPPED
-> Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
-> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :app:generateResourceAccessorsForCommonMain SKIPPED
+> Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:generateResourceAccessorsForAppleMain SKIPPED
-> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
 > Task :app:generateComposeResClass SKIPPED
 > Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
-> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
-> Task :app:generateResourceAccessorsForNativeMain SKIPPED
 > Task :app:generateResourceAccessorsForIosMain SKIPPED
+> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :app:generateResourceAccessorsForNativeMain SKIPPED
 > Task :app:generateActualResourceCollectorsForIosArm64Main SKIPPED
 > Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
 > Task :kit:exportCrossCompilationMetadataForIosArm64ApiElements
@@ -108,22 +108,224 @@ w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/
 w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:34:41 This declaration needs opt-in. Its usage should be marked with '@kotlinx.cinterop.BetaInteropApi' or '@OptIn(kotlinx.cinterop.BetaInteropApi::class)'
 w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:119:13 Condition is always 'false'.
 
-> Task :core:compileKotlinIosArm64 FAILED
-e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:758:49 Unresolved reference 'receiveCatching' on receiver of type 'SendChannel<Frame>'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/iosMain/kotlin/io/kazusa/jmcomic/core/platform/HttpPlatform.ios.kt:10:43 Unresolved reference 'deflate'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/iosMain/kotlin/io/kazusa/jmcomic/core/platform/HttpPlatform.ios.kt:11:43 Unresolved reference 'gzip'.
-
 > Task :kit:compileKotlinIosArm64
 w: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/components/LiquidDropdown.kt:114:21 Condition is always 'true'.
 w: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:101:5 'fun BackHandler(enabled: Boolean = ..., onBack: () -> Unit): Unit' is deprecated. Use NavigationEventHandler instead.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798202741211.json
+
+> Task :core:compileKotlinIosArm64
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/cache/JsonResponseCache.kt:80:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/cache/JsonResponseCache.kt:86:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/cache/JsonResponseCache.kt:100:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/chapter/ScrambleIdCache.kt:24:24 Unused return value of 'next'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/download/ChapterDownloadTask.kt:433:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/download/ChapterDownloadTask.kt:440:13 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/ApiResponseDecoder.kt:120:204 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/platform/FileCompat.kt:26:5 Unused return value of 'runCatching'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:783:17 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+
+> Task :app:compileKotlinIosArm64 FAILED
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:55:25 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:56:25 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:64:25 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:65:25 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppEntry.kt:80:50 Unresolved reference 'agreementAccepted' on receiver of type 'AppSettings'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppEntry.kt:88:2 Syntax error: Expecting a top level declaration.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppRoot.kt:142:77 Argument type mismatch: actual type is 'Int', but 'String' was expected.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:9:44 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:22:28 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:31:28 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:40:28 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:60:11 Argument type mismatch: actual type is '() -> ??? (Unknown lambda return type)', but 'List<PathNode>' was expected.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:61:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:63:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:66:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:68:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:71:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:73:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:76:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:78:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:81:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:83:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:86:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:88:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:91:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:93:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:96:13 Unresolved reference 'addGroup'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:98:17 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:100:36 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:104:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:106:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicImages.kt:53:10 Unresolved reference 'crossfade' on receiver of type 'ImageRequest.Builder'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicImages.kt:74:10 Unresolved reference 'crossfade' on receiver of type 'ImageRequest.Builder'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicImages.kt:120:31 Cannot access 'constructor(request: Request? = ...): Request.Builder': it is internal in 'okhttp3.Request.Builder'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:253:82 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:309:90 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:545:70 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:567:65 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:687:13 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:9:8 Unresolved reference 'java'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:12:1 Class 'DemoComicSource' is not abstract and does not implement abstract member:
+suspend fun makeUpCheckIn(userId: String, dailyId: String, date: LocalDate): Outcome<String>
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:18:43 Unresolved reference 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:216:21 Unresolved reference 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:247:5 'makeUpCheckIn' overrides nothing. Potential signatures for overriding:
+suspend fun makeUpCheckIn(userId: String, dailyId: String, date: LocalDate): Outcome<String>
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:247:79 Unresolved reference 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:249:18 'operator' modifier is required on 'fun String.compareTo(other: String, ignoreCase: Boolean = ...): Int'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:249:21 Unresolved reference 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:312:21 Unresolved reference 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:3:16 Unresolved reference 'graphics'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:4:16 Unresolved reference 'graphics'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:5:16 Unresolved reference 'graphics'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:6:16 Unresolved reference 'graphics'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:7:16 Unresolved reference 'graphics'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:8:16 Unresolved reference 'graphics'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:9:16 Unresolved reference 'graphics'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:10:16 Unresolved reference 'net'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:21:8 Unresolved reference 'java'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:53:36 Unresolved reference 'Bitmap'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:56:18 Unresolved reference 'Bitmap'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:56:53 Unresolved reference 'Bitmap'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:57:18 Unresolved reference 'Canvas'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:59:17 Unresolved reference 'Paint'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:59:23 Unresolved reference 'Paint'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:60:20 Unresolved reference 'LinearGradient'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:62:9 Unresolved reference 'Color'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:63:9 Unresolved reference 'Color'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:64:9 Unresolved reference 'Shader'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:68:19 Unresolved reference 'Color'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:70:19 Unresolved reference 'Color'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:73:23 Unresolved reference 'Paint'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:78:77 Unresolved reference 'Bitmap'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:79:18 Unresolved reference 'Bitmap'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:79:53 Unresolved reference 'Bitmap'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:80:18 Unresolved reference 'Canvas'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:81:22 Unresolved reference 'Color'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:82:17 Unresolved reference 'Paint'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:82:23 Unresolved reference 'Paint'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:91:21 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:92:13 Unresolved reference 'RectF'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:93:13 Unresolved reference 'RectF'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:95:15 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:95:38 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:96:27 Unresolved reference 'Paint'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:97:27 Unresolved reference 'Color'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:99:27 Unresolved reference 'Paint'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:101:27 Unresolved reference 'Color'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:105:19 Unresolved reference 'Paint'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:106:19 Unresolved reference 'Color'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:107:23 Unresolved reference 'Paint'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:121:19 Unresolved reference 'AndroidUri'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:132:22 Unresolved reference 'ByteArrayOutputStream'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:133:16 Unresolved reference 'compress'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:133:25 Unresolved reference 'Bitmap'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:134:16 Unresolved reference 'recycle'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AccountRepository.kt:22:37 Unresolved reference 'System'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppServices.kt:86:24 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppServices.kt:87:24 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppearanceCode.kt:61:72 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/CheckInRepository.kt:52:37 Unresolved reference 'System'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/CheckInRepository.kt:101:41 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/CheckInRepository.kt:102:20 Unresolved reference 'withDayOfMonth' on receiver of type 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/HomeBackground.kt:4:37 Unresolved reference 'readPixels'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/NovelProgress.kt:31:6 Unresolved reference 'Synchronized'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/ReadingHistory.kt:33:37 Unresolved reference 'System'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/TextStore.kt:42:45 Unresolved reference 'deleteQuietly'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/UpdateChecker.kt:46:39 Cannot access 'constructor(base: OkHttpClient? = ...): OkHttpClient.Builder': it is internal in 'okhttp3.OkHttpClient.Builder'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/UpdateChecker.kt:50:35 Cannot access 'constructor(request: Request? = ...): Request.Builder': it is internal in 'okhttp3.Request.Builder'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/backup/BackupManager.kt:63:37 Unresolved reference 'System'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/download/HttpPageFetcher.kt:12:31 Cannot access 'constructor(request: Request? = ...): Request.Builder': it is internal in 'okhttp3.Request.Builder'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/FeedRepository.kt:31:37 Unresolved reference 'System'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:420:58 Unresolved reference 'Math'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:420:66 Unresolved reference 'times' for operator '*'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:454:34 This type is final, so it cannot be extended.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:454:34 None of the following candidates is applicable:
+
+constructor<K, V>(keysArray: Array<K>, valuesArray: Array<V>?, presenceArray: IntArray, hashArray: IntArray, maxProbeDistance: Int, length: Int): HashMap<K, V>:
+  No value passed for parameter 'hashArray'.
+  No value passed for parameter 'maxProbeDistance'.
+  No value passed for parameter 'length'.
+  Argument type mismatch: actual type is 'Int', but 'Array<uninferred K (of typealias LinkedHashMap<K, V>)>' was expected.
+  Argument type mismatch: actual type is 'Float', but 'Array<uninferred V (of typealias LinkedHashMap<K, V>)>?' was expected.
+  Argument type mismatch: actual type is 'Boolean', but 'IntArray' was expected.
+
+constructor<K, V>(): HashMap<K, V>:
+  Too many arguments for 'constructor<K, V>(): HashMap<K, V>'.
+  Too many arguments for 'constructor<K, V>(): HashMap<K, V>'.
+  Too many arguments for 'constructor<K, V>(): HashMap<K, V>'.
+
+constructor<K, V>(initialCapacity: Int): HashMap<K, V>:
+  Too many arguments for 'constructor<K, V>(initialCapacity: Int): HashMap<K, V>'.
+  Too many arguments for 'constructor<K, V>(initialCapacity: Int): HashMap<K, V>'.
+
+constructor<K, V>(original: Map<out K, V>): HashMap<K, V>:
+  Too many arguments for 'constructor<K, V>(original: Map<out K, V>): HashMap<K, V>'.
+  Too many arguments for 'constructor<K, V>(original: Map<out K, V>): HashMap<K, V>'.
+  Argument type mismatch: actual type is 'Int', but 'Map<out uninferred K (of typealias LinkedHashMap<K, V>), uninferred V (of typealias LinkedHashMap<K, V>)>' was expected.
+
+constructor<K, V>(initialCapacity: Int, loadFactor: Float): HashMap<K, V>:
+  Too many arguments for 'constructor<K, V>(initialCapacity: Int, loadFactor: Float): HashMap<K, V>'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:455:9 'removeEldestEntry' overrides nothing.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteRepository.kt:23:37 Unresolved reference 'System'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/shelf/BookshelfRepository.kt:81:37 Unresolved reference 'System'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/stats/ReadingClock.kt:9:35 Unresolved reference 'System'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/stats/ReadingStats.kt:145:59 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/stats/ReadingStats.kt:146:121 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/stats/ReadingStats.kt:149:50 Cannot access 'val monthNumber: Int': it is internal in 'kotlinx.datetime.YearMonth'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/together/RoomTransport.kt:34:22 Cannot access 'constructor(base: OkHttpClient? = ...): OkHttpClient.Builder': it is internal in 'okhttp3.OkHttpClient.Builder'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/together/RoomTransport.kt:41:31 Cannot access 'constructor(request: Request? = ...): Request.Builder': it is internal in 'okhttp3.Request.Builder'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/together/TogetherRepository.kt:45:37 Unresolved reference 'System'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/together/TogetherRepository.kt:468:23 Unresolved reference 'MaxCandidates'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/detail/CoverViewer.kt:55:72 No parameter with name 'decorFitsSystemWindows' found.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/detail/DetailViewModel.kt:57:37 Unresolved reference 'System'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:55:74 Unresolved reference 'monthValue' on receiver of type 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:67:31 Unresolved reference 'withDayOfMonth' on receiver of type 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:69:57 Unresolved reference 'lengthOfMonth' on receiver of type 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:79:61 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:112:80 Unresolved reference 'monthValue' on receiver of type 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:112:97 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/MineScreen.kt:605:84 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/reader/NovelReader.kt:24:43 Unresolved reference 'statusBarsIgnoringVisibility'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/reader/NovelReader.kt:222:44 Unresolved reference 'statusBarsIgnoringVisibility'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/settings/BackupPage.kt:152:13 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/settings/BackupPage.kt:153:13 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/shelf/BookshelfScreen.kt:122:5 This API is experimental and is likely to change in the future.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:380:33 Unresolved reference 'locale'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:384:85 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:386:59 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:408:41 Unresolved reference 'locale'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:411:67 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:412:104 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:724:12 Syntax error: Expecting a top level declaration.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/together/TogetherUi.kt:125:42 Unresolved reference 'offsetByCodePoints'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:51:44 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:51:64 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:52:31 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:52:61 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:53:42 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:53:63 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/iosMain/kotlin/com/jmcomiccu/MainViewController.kt:4:17 Unresolved reference 'UIViewController'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/iosMain/kotlin/com/jmcomiccu/MainViewController.kt:7:27 Unresolved reference 'UIViewController'.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798203156140.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':core:compileKotlinIosArm64' (registered in build file 'core/build.gradle.kts').
+Execution failed for task ':app:compileKotlinIosArm64' (registered in build file 'app/build.gradle.kts').
 > Compilation finished with errors
 
 * Try:
@@ -132,7 +334,7 @@ Execution failed for task ':core:compileKotlinIosArm64' (registered in build fil
 > Get more help at https://help.gradle.org.
 
 * Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':core:compileKotlinIosArm64' (registered in build file 'core/build.gradle.kts').
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileKotlinIosArm64' (registered in build file 'app/build.gradle.kts').
 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.lambda$doExecute$1(DefaultTaskNodeExecutor.java:367)
 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:365)
@@ -159,6 +361,36 @@ org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':core:co
 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:475)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:392)
+	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:118)
+	at org.gradle.execution.DefaultBuildWorkExecutor.executePlan(DefaultBuildWorkExecutor.java:143)
+	at org.gradle.execution.DefaultBuildWorkExecutor.displayOrExecutePlan(DefaultBuildWorkExecutor.java:128)
+	at org.gradle.execution.DefaultBuildWorkExecutor$1.call(DefaultBuildWorkExecutor.java:79)
+	at org.gradle.execution.DefaultBuildWorkExecutor$1.call(DefaultBuildWorkExecutor.java:75)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.execution.DefaultBuildWorkExecutor.execute(DefaultBuildWorkExecutor.java:75)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$0(DefaultBuildLifecycleController.java:322)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:324)
+	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$0(StateTransitionController.java:235)
+	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:45)
+	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:235)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:313)
+	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:207)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:291)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:289)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:285)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:277)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
+	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:182)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:199)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:199)
 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
 Caused by: org.jetbrains.kotlin.backend.konan.KonanCompilationException: Compilation finished with errors
@@ -282,9 +514,9 @@ Caused by: org.jetbrains.kotlin.backend.konan.KonanCompilationException: Compila
 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:364)
-	... 25 more
+	... 55 more
 
 
-BUILD FAILED in 1m
-16 actionable tasks: 16 executed
+BUILD FAILED in 51s
+17 actionable tasks: 17 executed
 Configuration cache entry stored.
