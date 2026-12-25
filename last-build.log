@@ -19,8 +19,8 @@ Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=tru
 
 > Task :core:kmpPartiallyResolvedDependenciesChecker
 > Task :platform:kmpPartiallyResolvedDependenciesChecker
-> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :kit:checkIosArm64MainComposeLibrariesCompatibility
 > Task :kit:kmpPartiallyResolvedDependenciesChecker
 > Task :kit:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -68,29 +68,29 @@ Please align Skiko dependencies to the same version. If possible, avoid direct S
 > Task :app:kmpPartiallyResolvedDependenciesChecker
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 
-> Task :platform:downloadKotlinNativeDistribution
+> Task :core:downloadKotlinNativeDistribution
 Kotlin/Native bundle directory /home/runner/.konan/kotlin-native-prebuilt-linux-x86_64-2.5.0 is not empty. Native bundle files will be overwritten.
 
-> Task :core:downloadKotlinNativeDistribution
 > Task :kit:downloadKotlinNativeDistribution
 > Task :app:downloadKotlinNativeDistribution
+> Task :platform:downloadKotlinNativeDistribution
 > Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :app:generateResourceAccessorsForCommonMain SKIPPED
+> Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
-> Task :app:generateResourceAccessorsForAppleMain SKIPPED
-> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :app:generateResourceAccessorsForCommonMain SKIPPED
+> Task :app:generateResourceAccessorsForAppleMain SKIPPED
 > Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
 > Task :app:generateComposeResClass SKIPPED
 > Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
 > Task :app:generateResourceAccessorsForIosMain SKIPPED
@@ -123,11 +123,7 @@ w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/ka
 w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/platform/FileCompat.kt:26:5 Unused return value of 'runCatching'.
 w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:783:17 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
 
-> Task :app:compileKotlinIosArm64 FAILED
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:55:25 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:56:25 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:64:25 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:65:25 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
+> Task :app:compileKotlinIosArm64
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppEntry.kt:80:50 Unresolved reference 'agreementAccepted' on receiver of type 'AppSettings'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppEntry.kt:88:2 Syntax error: Expecting a top level declaration.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppRoot.kt:142:77 Argument type mismatch: actual type is 'Int', but 'String' was expected.
@@ -157,9 +153,7 @@ e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jm
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:106:32 Unresolved reference 'PathFillType'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicImages.kt:53:10 Unresolved reference 'crossfade' on receiver of type 'ImageRequest.Builder'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicImages.kt:74:10 Unresolved reference 'crossfade' on receiver of type 'ImageRequest.Builder'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicImages.kt:120:31 Cannot access 'constructor(request: Request? = ...): Request.Builder': it is internal in 'okhttp3.Request.Builder'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:253:82 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:309:90 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:545:70 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:567:65 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:687:13 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
@@ -220,9 +214,6 @@ e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jm
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:133:16 Unresolved reference 'compress'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:133:25 Unresolved reference 'Bitmap'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:134:16 Unresolved reference 'recycle'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AccountRepository.kt:22:37 Unresolved reference 'System'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppServices.kt:86:24 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppServices.kt:87:24 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppearanceCode.kt:61:72 None of the following candidates is applicable:
 
 fun Array<out Byte>.toByteArray(): ByteArray:
@@ -236,89 +227,16 @@ fun UByteArray.toByteArray(): ByteArray:
 
 fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
   Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/CheckInRepository.kt:52:37 Unresolved reference 'System'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/CheckInRepository.kt:101:41 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/CheckInRepository.kt:102:20 Unresolved reference 'withDayOfMonth' on receiver of type 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/CheckInRepository.kt:99:26 Unresolved reference 'day' on receiver of type 'DailyDay'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/HomeBackground.kt:4:37 Unresolved reference 'readPixels'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/NovelProgress.kt:31:6 Unresolved reference 'Synchronized'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/ReadingHistory.kt:33:37 Unresolved reference 'System'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/TextStore.kt:42:45 Unresolved reference 'deleteQuietly'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/UpdateChecker.kt:46:39 Cannot access 'constructor(base: OkHttpClient? = ...): OkHttpClient.Builder': it is internal in 'okhttp3.OkHttpClient.Builder'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/UpdateChecker.kt:50:35 Cannot access 'constructor(request: Request? = ...): Request.Builder': it is internal in 'okhttp3.Request.Builder'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/backup/BackupManager.kt:63:37 Unresolved reference 'System'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/download/HttpPageFetcher.kt:12:31 Cannot access 'constructor(request: Request? = ...): Request.Builder': it is internal in 'okhttp3.Request.Builder'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/FeedRepository.kt:31:37 Unresolved reference 'System'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:420:58 Unresolved reference 'Math'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:420:66 Unresolved reference 'times' for operator '*'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:454:34 This type is final, so it cannot be extended.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:454:34 None of the following candidates is applicable:
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:68:40 Unresolved reference 'value' on receiver of type 'DayOfWeek'.
 
-constructor<K, V>(keysArray: Array<K>, valuesArray: Array<V>?, presenceArray: IntArray, hashArray: IntArray, maxProbeDistance: Int, length: Int): HashMap<K, V>:
-  No value passed for parameter 'hashArray'.
-  No value passed for parameter 'maxProbeDistance'.
-  No value passed for parameter 'length'.
-  Argument type mismatch: actual type is 'Int', but 'Array<uninferred K (of typealias LinkedHashMap<K, V>)>' was expected.
-  Argument type mismatch: actual type is 'Float', but 'Array<uninferred V (of typealias LinkedHashMap<K, V>)>?' was expected.
-  Argument type mismatch: actual type is 'Boolean', but 'IntArray' was expected.
-
-constructor<K, V>(): HashMap<K, V>:
-  Too many arguments for 'constructor<K, V>(): HashMap<K, V>'.
-  Too many arguments for 'constructor<K, V>(): HashMap<K, V>'.
-  Too many arguments for 'constructor<K, V>(): HashMap<K, V>'.
-
-constructor<K, V>(initialCapacity: Int): HashMap<K, V>:
-  Too many arguments for 'constructor<K, V>(initialCapacity: Int): HashMap<K, V>'.
-  Too many arguments for 'constructor<K, V>(initialCapacity: Int): HashMap<K, V>'.
-
-constructor<K, V>(original: Map<out K, V>): HashMap<K, V>:
-  Too many arguments for 'constructor<K, V>(original: Map<out K, V>): HashMap<K, V>'.
-  Too many arguments for 'constructor<K, V>(original: Map<out K, V>): HashMap<K, V>'.
-  Argument type mismatch: actual type is 'Int', but 'Map<out uninferred K (of typealias LinkedHashMap<K, V>), uninferred V (of typealias LinkedHashMap<K, V>)>' was expected.
-
-constructor<K, V>(initialCapacity: Int, loadFactor: Float): HashMap<K, V>:
-  Too many arguments for 'constructor<K, V>(initialCapacity: Int, loadFactor: Float): HashMap<K, V>'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:455:9 'removeEldestEntry' overrides nothing.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteRepository.kt:23:37 Unresolved reference 'System'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/shelf/BookshelfRepository.kt:81:37 Unresolved reference 'System'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/stats/ReadingClock.kt:9:35 Unresolved reference 'System'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/stats/ReadingStats.kt:145:59 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/stats/ReadingStats.kt:146:121 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/stats/ReadingStats.kt:149:50 Cannot access 'val monthNumber: Int': it is internal in 'kotlinx.datetime.YearMonth'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/together/RoomTransport.kt:34:22 Cannot access 'constructor(base: OkHttpClient? = ...): OkHttpClient.Builder': it is internal in 'okhttp3.OkHttpClient.Builder'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/together/RoomTransport.kt:41:31 Cannot access 'constructor(request: Request? = ...): Request.Builder': it is internal in 'okhttp3.Request.Builder'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/together/TogetherRepository.kt:45:37 Unresolved reference 'System'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/together/TogetherRepository.kt:468:23 Unresolved reference 'MaxCandidates'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/detail/CoverViewer.kt:55:72 No parameter with name 'decorFitsSystemWindows' found.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/detail/DetailViewModel.kt:57:37 Unresolved reference 'System'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:55:74 Unresolved reference 'monthValue' on receiver of type 'LocalDate'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:67:31 Unresolved reference 'withDayOfMonth' on receiver of type 'LocalDate'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:69:57 Unresolved reference 'lengthOfMonth' on receiver of type 'LocalDate'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:79:61 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:112:80 Unresolved reference 'monthValue' on receiver of type 'LocalDate'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:112:97 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/MineScreen.kt:605:84 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/reader/NovelReader.kt:24:43 Unresolved reference 'statusBarsIgnoringVisibility'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/reader/NovelReader.kt:222:44 Unresolved reference 'statusBarsIgnoringVisibility'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/settings/BackupPage.kt:152:13 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/settings/BackupPage.kt:153:13 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/shelf/BookshelfScreen.kt:122:5 This API is experimental and is likely to change in the future.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:380:33 Unresolved reference 'locale'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:384:85 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:386:59 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:408:41 Unresolved reference 'locale'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:411:67 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:412:104 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/stats/ReadingStatsScreen.kt:724:12 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/together/TogetherUi.kt:125:42 Unresolved reference 'offsetByCodePoints'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:51:44 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:51:64 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:52:31 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:52:61 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:53:42 'val monthNumber: Int' is deprecated. Use the 'month' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:53:63 'val dayOfMonth: Int' is deprecated. Use the 'day' property instead.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/iosMain/kotlin/com/jmcomiccu/MainViewController.kt:4:17 Unresolved reference 'UIViewController'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/iosMain/kotlin/com/jmcomiccu/MainViewController.kt:7:27 Unresolved reference 'UIViewController'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798203156140.json
+> Task :app:compileKotlinIosArm64 FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798203442714.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
@@ -517,6 +435,6 @@ Caused by: org.jetbrains.kotlin.backend.konan.KonanCompilationException: Compila
 	... 55 more
 
 
-BUILD FAILED in 51s
+BUILD FAILED in 1m 6s
 17 actionable tasks: 17 executed
 Configuration cache entry stored.
