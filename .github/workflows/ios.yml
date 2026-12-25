@@ -137,6 +137,11 @@ jobs:
           rm -rf Payload JMComicCu-unsigned.ipa
           mkdir -p Payload
           cp -R iosProbe.xcarchive/Products/Applications/JMComicCu.app Payload/
+          APP="Payload/JMComicCu.app"
+          /usr/libexec/PlistBuddy -c "Delete :NSExtension" "$APP/Info.plist" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :CADisableMinimumFrameDurationOnPhone bool true" "$APP/Info.plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :CADisableMinimumFrameDurationOnPhone true" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Delete :UILaunchScreen" "$APP/Info.plist" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :UILaunchScreen dict" "$APP/Info.plist"
           zip -qry JMComicCu-unsigned.ipa Payload
           ls -lh JMComicCu-unsigned.ipa
 
@@ -180,3 +185,20 @@ jobs:
           git config user.name "github-actions[bot]"
           git commit -qm "ci status: $STATUS" || true
           git push -qf origin ci-status || true
+
+  publish:
+    if: contains(github.event.head_commit.message, '[publish]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish patched IPA to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ls -lh JMComicCu-unsigned.ipa
+          gh release view ios-latest >/dev/null 2>&1 || gh release create ios-latest --title "iOS latest" --notes "Auto-built unsigned IPA" --prerelease
+          gh release upload ios-latest JMComicCu-unsigned.ipa --clobber
+          gh release view ios-latest
