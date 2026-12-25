@@ -17,6 +17,66 @@ permissions:
   contents: write
 
 jobs:
+  common:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply port bundle locally
+        if: hashFiles('_port_bundle.zip') != ''
+        run: |
+          set -euo pipefail
+          unzip -q -o _port_bundle.zip -d .
+          rm -f _port_bundle.zip
+          if [ -f _port_delete.txt ]; then
+            while IFS= read -r path; do
+              [ -n "$path" ] && rm -rf -- "$path"
+            done < _port_delete.txt
+            rm -f _port_delete.txt
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Compile common Kotlin metadata
+        run: |
+          set -o pipefail
+          bash ./gradlew :platform:compileKotlinMetadata :core:compileKotlinMetadata :kit:compileKotlinMetadata :app:compileKotlinMetadata --stacktrace 2>&1 | tee "$RUNNER_TEMP/build.log" | tail -n 200
+
+      - name: Publish common compile status
+        if: always()
+        run: |
+          set -uo pipefail
+          STATUS="failure"
+          [ "${{ job.status }}" = "success" ] && STATUS="success"
+          mkdir -p "$RUNNER_TEMP/status"
+          cd "$RUNNER_TEMP/status"
+          git init -q
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin ci-common 2>/dev/null && git checkout -q -b ci-common FETCH_HEAD || git checkout -q --orphan ci-common
+          {
+            echo "result=$STATUS"
+            echo "run=$GITHUB_RUN_ID"
+            echo "sha=$GITHUB_SHA"
+            echo "time=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > status.txt
+          if [ -f "$RUNNER_TEMP/build.log" ]; then
+            tail -c 2000000 "$RUNNER_TEMP/build.log" > last-build.log
+            tail -n 250 "$RUNNER_TEMP/build.log" > status-tail.txt
+          fi
+          git add -A
+          git config user.email "actions@github.com"
+          git config user.name "github-actions[bot]"
+          git commit -qm "common compile status: $STATUS" || true
+          git push -qf origin ci-common
+
   build:
     runs-on: macos-latest
     timeout-minutes: 120
