@@ -29,10 +29,10 @@ w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:16:25: 'val
 w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:17:25: 'val material3: String' is deprecated. Specify dependency directly.
 w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:18:25: 'val ui: String' is deprecated. Specify dependency directly.
 
-> Task :platform:kmpPartiallyResolvedDependenciesChecker
 > Task :core:kmpPartiallyResolvedDependenciesChecker
-> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform:kmpPartiallyResolvedDependenciesChecker
 > Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :kit:checkIosArm64MainComposeLibrariesCompatibility
 > Task :kit:kmpPartiallyResolvedDependenciesChecker
 > Task :kit:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -83,34 +83,34 @@ Please align Skiko dependencies to the same version. If possible, avoid direct S
 > Task :core:downloadKotlinNativeDistribution
 Kotlin/Native bundle directory /home/runner/.konan/kotlin-native-prebuilt-linux-x86_64-2.5.0 is not empty. Native bundle files will be overwritten.
 
-> Task :kit:downloadKotlinNativeDistribution
-> Task :app:downloadKotlinNativeDistribution
 > Task :platform:downloadKotlinNativeDistribution
+> Task :app:downloadKotlinNativeDistribution
 > Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :kit:downloadKotlinNativeDistribution
 > Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:generateResourceAccessorsForAppleMain SKIPPED
-> Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
 > Task :app:generateResourceAccessorsForCommonMain SKIPPED
 > Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
-> Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
 > Task :app:generateComposeResClass SKIPPED
 > Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
 > Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
 > Task :app:generateResourceAccessorsForIosMain SKIPPED
-> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :kit:exportCrossCompilationMetadataForIosArm64ApiElements
 > Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
-> Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
 > Task :app:generateResourceAccessorsForNativeMain SKIPPED
 > Task :app:generateActualResourceCollectorsForIosArm64Main SKIPPED
-> Task :kit:exportCrossCompilationMetadataForIosArm64ApiElements
 
 > Task :platform:compileKotlinIosArm64
 w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/commonMain/kotlin/com/jmcomiccu/platform/AppServices.kt:17:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
@@ -156,110 +156,10 @@ w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jm
 w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:57:64 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
 w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:60:49 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
 w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateTimeCompat.kt:9:65 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798207441345.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798207587988.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 1m 22s
+BUILD SUCCESSFUL in 1m 57s
 17 actionable tasks: 17 executed
-Configuration cache entry stored.
-Calculating task graph as no cached configuration is available for tasks: :app:linkReleaseFrameworkIosArm64
-
-> Configure project :app
-w: ⚠️ Native task 'iosSimulatorArm64Test' is disabled
-Task 'iosSimulatorArm64Test' for target 'ios_simulator_arm64' cannot run on the current host (linux-x86_64).
-Reason: simulator tests require macOS
-Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.
-
-
-> Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
-
-> Task :app:checkIosArm64MainComposeLibrariesCompatibility
-w: Skiko dependencies' versions are incompatible.
-    io.coil-kt.coil3:coil-core-iosarm64:3.6.3
-    \--- org.jetbrains.skiko:skiko:0.150.1 -> 0.156.1
-
-This may lead to compilation errors or unexpected behavior at runtime.
-Such version mismatch might be caused by dependency constraints in one of the included libraries.
-You can inspect resulted dependencies tree via `./gradlew :app:dependencies  --configuration iosArm64CompileKlibraries`.
-See more details in Gradle documentation: https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html#sec:listing-dependencies
-If the mismatch is expected, you can exclude a library from this check:
-    compose { dependencyCompatibility { exclude("<group>") } }
-
-Note: Skiko is considered implementation detail in Compose Multiplatform and might be incompatible across versions.
-Please align Skiko dependencies to the same version. If possible, avoid direct Skiko references and use Compose APIs instead.
-
-
-> Task :app:kmpPartiallyResolvedDependenciesChecker
-> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
-> Task :app:generateResourceAccessorsForAppleMain SKIPPED
-> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :app:generateResourceAccessorsForCommonMain SKIPPED
-> Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
-> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
-> Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
-> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
-> Task :app:generateResourceAccessorsForIosMain SKIPPED
-> Task :app:generateComposeResClass SKIPPED
-> Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
-> Task :core:kmpPartiallyResolvedDependenciesChecker
-> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :platform:kmpPartiallyResolvedDependenciesChecker
-> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
-> Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :platform:downloadKotlinNativeDistribution UP-TO-DATE
-> Task :app:generateResourceAccessorsForNativeMain SKIPPED
-> Task :app:generateActualResourceCollectorsForIosArm64Main SKIPPED
-> Task :app:downloadKotlinNativeDistribution UP-TO-DATE
-> Task :core:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
-> Task :platform:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
-> Task :kit:kmpPartiallyResolvedDependenciesChecker
-> Task :kit:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core:downloadKotlinNativeDistribution UP-TO-DATE
-> Task :kit:checkIosArm64MainComposeLibrariesCompatibility
-> Task :kit:convertXmlValueResourcesForAppleMain NO-SOURCE
-> Task :kit:copyNonXmlValueResourcesForAppleMain NO-SOURCE
-> Task :kit:prepareComposeResourcesTaskForAppleMain NO-SOURCE
-> Task :kit:generateResourceAccessorsForAppleMain SKIPPED
-> Task :kit:downloadKotlinNativeDistribution UP-TO-DATE
-> Task :kit:convertXmlValueResourcesForIosMain NO-SOURCE
-> Task :kit:convertXmlValueResourcesForCommonMain NO-SOURCE
-> Task :kit:convertXmlValueResourcesForIosArm64Main NO-SOURCE
-> Task :kit:copyNonXmlValueResourcesForCommonMain NO-SOURCE
-> Task :kit:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
-> Task :kit:copyNonXmlValueResourcesForIosMain NO-SOURCE
-> Task :kit:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
-> Task :kit:generateResourceAccessorsForIosArm64Main SKIPPED
-> Task :kit:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :kit:generateResourceAccessorsForCommonMain SKIPPED
-> Task :kit:generateComposeResClass SKIPPED
-> Task :kit:generateExpectResourceCollectorsForCommonMain SKIPPED
-> Task :kit:convertXmlValueResourcesForNativeMain NO-SOURCE
-> Task :kit:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
-> Task :kit:copyNonXmlValueResourcesForNativeMain NO-SOURCE
-> Task :kit:prepareComposeResourcesTaskForIosMain NO-SOURCE
-> Task :kit:prepareComposeResourcesTaskForNativeMain NO-SOURCE
-> Task :kit:generateResourceAccessorsForIosMain SKIPPED
-> Task :kit:generateResourceAccessorsForNativeMain SKIPPED
-> Task :kit:generateActualResourceCollectorsForIosArm64Main SKIPPED
-> Task :platform:compileKotlinIosArm64 UP-TO-DATE
-> Task :core:compileKotlinIosArm64 UP-TO-DATE
-> Task :kit:compileKotlinIosArm64 UP-TO-DATE
-> Task :app:compileKotlinIosArm64 UP-TO-DATE
-> Task :app:linkReleaseFrameworkIosArm64 SKIPPED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798207517529.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
-
-BUILD SUCCESSFUL in 1s
-17 actionable tasks: 6 executed, 11 up-to-date
 Configuration cache entry stored.
