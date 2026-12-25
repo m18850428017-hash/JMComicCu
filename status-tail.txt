@@ -1,46 +1,9 @@
-    export NATIVE_ARCH_32_BIT\=arm
-    export NATIVE_ARCH_64_BIT\=arm64
-    export NATIVE_ARCH_ACTUAL\=arm64
-    export NO_COMMON\=YES
-    export OBJECT_FILE_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects
-    export OBJECT_FILE_DIR_normal\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal
-    export OBJROOT\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath
-    export ONLY_ACTIVE_ARCH\=NO
-    export OS\=MACOS
-    export OSAC\=/usr/bin/osacompile
-    export OTHER_LDFLAGS\=\ -framework\ ComposeApp
-    export PACKAGE_TYPE\=com.apple.package-type.wrapper.application
-    export PASCAL_STRINGS\=YES
-    export PATH\=/Applications/Xcode_26.6.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/SWBUniversalPlatformPlugin.bundle/Contents/Frameworks/SWBUniversalPlatform.framework/Resources:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.AGMIbF/Metal.xctoolchain/usr/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.AGMIbF/Metal.xctoolchain/usr/local/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.AGMIbF/Metal.xctoolchain/usr/libexec:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/local/bin:/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/bin:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
-    export PATH_PREFIXES_EXCLUDED_FROM_HEADER_DEPENDENCIES\=/usr/include\ /usr/local/include\ /System/Library/Frameworks\ /System/Library/PrivateFrameworks\ /Applications/Xcode_26.6.app/Contents/Developer/Headers\ /Applications/Xcode_26.6.app/Contents/Developer/SDKs\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms
-    export PBDEVELOPMENTPLIST_PATH\=JMComicCu.app/pbdevelopment.plist
-    export PER_ARCH_MODULE_FILE_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/undefined_arch
-    export PER_ARCH_OBJECT_FILE_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/undefined_arch
-    export PER_VARIANT_OBJECT_FILE_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal
-    export PKGINFO_FILE_PATH\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/PkgInfo
-    export PKGINFO_PATH\=JMComicCu.app/PkgInfo
-    export PLATFORM_DEVELOPER_APPLICATIONS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Applications
-    export PLATFORM_DEVELOPER_BIN_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin
-    export PLATFORM_DEVELOPER_LIBRARY_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library
-    export PLATFORM_DEVELOPER_SDK_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs
-    export PLATFORM_DEVELOPER_TOOLS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Tools
-    export PLATFORM_DEVELOPER_USR_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr
-    export PLATFORM_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform
-    export PLATFORM_DISPLAY_NAME\=iOS
-    export PLATFORM_FAMILY_NAME\=iOS
-    export PLATFORM_NAME\=iphoneos
-    export PLATFORM_PREFERRED_ARCH\=arm64
-    export PLATFORM_PRODUCT_BUILD_VERSION\=23F81a
-    export PLATFORM_REQUIRES_SWIFT_AUTOLINK_EXTRACT\=NO
-    export PLATFORM_REQUIRES_SWIFT_MODULEWRAP\=NO
-    export PLATFORM_USES_DSYMS\=YES
-    export PLIST_FILE_OUTPUT_FORMAT\=binary
     export PLUGINS_FOLDER_PATH\=JMComicCu.app/PlugIns
     export PRECOMPS_INCLUDE_HEADERS_FROM_BUILT_PRODUCTS_DIR\=YES
     export PRECOMP_DESTINATION_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/PrefixHeaders
     export PRIVATE_HEADERS_FOLDER_PATH\=JMComicCu.app/PrivateHeaders
     export PROCESSED_INFOPLIST_PATH\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/undefined_arch/Processed-Info.plist
-    export PRODUCT_BUNDLE_IDENTIFIER\=com.jmcomiccu.probe
+    export PRODUCT_BUNDLE_IDENTIFIER\=com.jmcomiccu
     export PRODUCT_BUNDLE_PACKAGE_TYPE\=APPL
     export PRODUCT_MODULE_NAME\=JMComicCu
     export PRODUCT_NAME\=JMComicCu
@@ -188,7 +151,7 @@
     export TEST_FRAMEWORK_SEARCH_PATHS\=\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks
     export TEST_LIBRARY_SEARCH_PATHS\=\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib
     export TOOLCHAINS\=com.apple.dt.toolchain.Metal.32023.883\ com.apple.dt.toolchain.XcodeDefault
-    export TOOLCHAIN_DIR\=/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.AGMIbF/Metal.xctoolchain
+    export TOOLCHAIN_DIR\=/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.8k2O3b/Metal.xctoolchain
     export TOOLCHAIN_VERSION\=32023.883
     export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
     export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS\=NO
@@ -240,7 +203,44 @@
     export arch\=undefined_arch
     export variant\=normal
     /bin/sh -c /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Script-6D12577FB2012166F4B8A937.sh
-/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Script-6D12577FB2012166F4B8A937.sh: line 3: ./gradlew: Permission denied
+Downloading https://services.gradle.org/distributions/gradle-9.9.3-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%............80%.............90%.............100%
+
+Welcome to Gradle 9.9.3!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.3/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: :app:embedAndSignAppleFrameworkForXcode
+gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run_3-1798185149458.json
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file '/Users/runner/work/JMComicCu/JMComicCu/build.gradle.kts' line: 1
+
+* What went wrong:
+Error resolving plugin [id: 'org.jetbrains.kotlin.multiplatform', version: '2.5.0', apply: false]
+> Dependency verification failed for configuration 'detachedConfiguration1'
+  One artifact failed verification: org.jetbrains.kotlin.multiplatform.gradle.plugin-2.5.0.pom (org.jetbrains.kotlin.multiplatform:org.jetbrains.kotlin.multiplatform.gradle.plugin:2.5.0) from repository MavenRepo
+  If the artifacts are trustworthy, you will need to update the gradle/verification-metadata.xml file. For more on how to do this, please refer to https://docs.gradle.org/9.9.3/userguide/dependency_verification.html#sec:troubleshooting-verification in the Gradle documentation.
+  
+  Open this report for more details: file:///Users/runner/work/JMComicCu/JMComicCu/build/reports/dependency-verification/at-1798185143829/dependency-verification-report.html
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 28s
+Configuration cache entry stored.
 Command PhaseScriptExecution failed with a nonzero exit code
 
 ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/Info.plist /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/empty-JMComicCu.plist (in target 'iosProbe' from project 'iosProbe')
