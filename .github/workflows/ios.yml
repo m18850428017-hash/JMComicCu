@@ -45,10 +45,11 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Compile common Kotlin metadata
+      - name: Compile Kotlin metadata and iOS klibs
         run: |
           set -o pipefail
-          bash ./gradlew :platform:compileKotlinMetadata :core:compileKotlinMetadata :kit:compileKotlinMetadata :app:compileKotlinMetadata --stacktrace 2>&1 | tee "$RUNNER_TEMP/build.log" | tail -n 200
+          bash ./gradlew :platform:tasks --all 2>&1 | grep -iE 'compile.*(Kotlin|Metadata)' | tee "$RUNNER_TEMP/build.log" || true
+          bash ./gradlew :platform:compileKotlinIosArm64 :core:compileKotlinIosArm64 :kit:compileKotlinIosArm64 :app:compileKotlinIosArm64 --stacktrace 2>&1 | tee -a "$RUNNER_TEMP/build.log" | tail -n 200
 
       - name: Publish common compile status
         if: always()
