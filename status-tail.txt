@@ -83,34 +83,34 @@ Please align Skiko dependencies to the same version. If possible, avoid direct S
 > Task :platform:downloadKotlinNativeDistribution
 Kotlin/Native bundle directory /home/runner/.konan/kotlin-native-prebuilt-linux-x86_64-2.5.0 is not empty. Native bundle files will be overwritten.
 
-> Task :core:downloadKotlinNativeDistribution
-> Task :app:downloadKotlinNativeDistribution
 > Task :kit:downloadKotlinNativeDistribution
-> Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :app:downloadKotlinNativeDistribution
+> Task :core:downloadKotlinNativeDistribution
 > Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
 > Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :app:generateResourceAccessorsForCommonMain SKIPPED
 > Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
 > Task :app:generateResourceAccessorsForAppleMain SKIPPED
+> Task :app:generateResourceAccessorsForCommonMain SKIPPED
 > Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
 > Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
 > Task :app:generateComposeResClass SKIPPED
 > Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
-> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
 > Task :app:generateResourceAccessorsForIosMain SKIPPED
-> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
 > Task :app:generateResourceAccessorsForNativeMain SKIPPED
 > Task :app:generateActualResourceCollectorsForIosArm64Main SKIPPED
-> Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
 > Task :kit:exportCrossCompilationMetadataForIosArm64ApiElements
+> Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
 
 > Task :platform:compileKotlinIosArm64
 w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/commonMain/kotlin/com/jmcomiccu/platform/AppServices.kt:17:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
@@ -156,10 +156,10 @@ w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jm
 w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:57:64 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
 w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:60:49 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
 w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateTimeCompat.kt:9:65 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798208621918.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798211572273.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 1m 35s
+BUILD SUCCESSFUL in 1m 42s
 17 actionable tasks: 17 executed
 Configuration cache entry stored.
