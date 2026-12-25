@@ -13,10 +13,10 @@ For more details see https://docs.gradle.org/9.9.3/release-notes.html
 
 Starting a Gradle Daemon (subsequent builds will be faster)
 Calculating task graph as no cached configuration is available for tasks: :platform:compileKotlinIosArm64 :core:compileKotlinIosArm64 :kit:compileKotlinIosArm64 :app:compileKotlinIosArm64
-w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:22:36: 'val runtime: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:23:36: 'val foundation: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:24:36: 'val material3: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:25:36: 'val ui: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:29:36: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:30:36: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:31:36: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:32:36: 'val ui: String' is deprecated. Specify dependency directly.
 
 > Configure project :app
 w: ⚠️ Native task 'iosSimulatorArm64Test' is disabled
@@ -24,10 +24,10 @@ Task 'iosSimulatorArm64Test' for target 'ios_simulator_arm64' cannot run on the 
 Reason: simulator tests require macOS
 Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.
 
-w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:15:25: 'val runtime: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:16:25: 'val foundation: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:17:25: 'val material3: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:18:25: 'val ui: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:22:25: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:23:25: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:24:25: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:25:25: 'val ui: String' is deprecated. Specify dependency directly.
 
 > Task :core:kmpPartiallyResolvedDependenciesChecker
 > Task :platform:kmpPartiallyResolvedDependenciesChecker
@@ -80,32 +80,32 @@ Please align Skiko dependencies to the same version. If possible, avoid direct S
 > Task :app:kmpPartiallyResolvedDependenciesChecker
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 
-> Task :core:downloadKotlinNativeDistribution
+> Task :platform:downloadKotlinNativeDistribution
 Kotlin/Native bundle directory /home/runner/.konan/kotlin-native-prebuilt-linux-x86_64-2.4.21 is not empty. Native bundle files will be overwritten.
 
 > Task :app:downloadKotlinNativeDistribution
+> Task :core:downloadKotlinNativeDistribution
 > Task :kit:downloadKotlinNativeDistribution
 > Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
-> Task :platform:downloadKotlinNativeDistribution
-> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
 > Task :app:generateResourceAccessorsForAppleMain SKIPPED
+> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
 > Task :app:generateResourceAccessorsForCommonMain SKIPPED
+> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
 > Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
 > Task :app:generateComposeResClass SKIPPED
 > Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
 > Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
 > Task :app:generateResourceAccessorsForIosMain SKIPPED
+> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
 > Task :app:generateResourceAccessorsForNativeMain SKIPPED
 > Task :app:generateActualResourceCollectorsForIosArm64Main SKIPPED
@@ -796,7 +796,7 @@ e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/ze
 
 > Task :core:compileKotlinIosArm64
 w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/ApiResponseDecoder.kt:120:204 'when' is exhaustive so 'else' is redundant here.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798212778488.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798212903955.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
@@ -972,6 +972,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 7s
+BUILD FAILED in 1m 31s
 16 actionable tasks: 16 executed
 Configuration cache entry stored.
