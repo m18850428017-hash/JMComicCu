@@ -5,6 +5,7 @@ on:
     branches: [ios-port, main]
     paths:
       - '.github/workflows/ios.yml'
+      - '_port_bundle.zip'
       - 'iosProbe/**'
       - 'iosApp/**'
       - 'settings.gradle.kts'
@@ -23,6 +24,26 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Apply port bundle
+        if: hashFiles('_port_bundle.zip') != ''
+        run: |
+          set -euo pipefail
+          unzip -q -o _port_bundle.zip -d .
+          rm -f _port_bundle.zip
+          if [ -f _port_delete.txt ]; then
+            while IFS= read -r path; do
+              [ -n "$path" ] && rm -rf -- "$path"
+            done < _port_delete.txt
+            rm -f _port_delete.txt
+          fi
+          git add -A
+          if ! git diff --cached --quiet; then
+            git config user.email "actions@github.com"
+            git config user.name "github-actions[bot]"
+            git commit -qm "Apply iOS port changes"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - uses: actions/setup-java@v4
         with:
