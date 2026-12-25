@@ -19,7 +19,7 @@ permissions:
 jobs:
   common:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -48,8 +48,20 @@ jobs:
       - name: Compile Kotlin metadata and iOS klibs
         run: |
           set -o pipefail
-          bash ./gradlew :platform:tasks --all 2>&1 | grep -iE 'compile.*(Kotlin|Metadata)' | tee "$RUNNER_TEMP/build.log" || true
-          bash ./gradlew :platform:compileKotlinIosArm64 :core:compileKotlinIosArm64 :kit:compileKotlinIosArm64 :app:compileKotlinIosArm64 --stacktrace 2>&1 | tee -a "$RUNNER_TEMP/build.log" | tail -n 200
+          bash ./gradlew :platform:compileKotlinIosArm64 :core:compileKotlinIosArm64 :kit:compileKotlinIosArm64 :app:compileKotlinIosArm64 --stacktrace 2>&1 | tee "$RUNNER_TEMP/build.log" | tail -n 200
+
+      - name: Link release iOS framework on Linux
+        run: |
+          set -o pipefail
+          bash ./gradlew :app:linkReleaseFrameworkIosArm64 --stacktrace 2>&1 | tee -a "$RUNNER_TEMP/build.log" | tail -n 200
+
+      - name: Upload framework artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ComposeApp-framework
+          path: app/build/bin/iosArm64/releaseFramework/ComposeApp.framework
+          if-no-files-found: error
 
       - name: Publish common compile status
         if: always()
