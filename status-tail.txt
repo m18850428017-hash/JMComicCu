@@ -1,0 +1,250 @@
+You can inspect resulted dependencies tree via `./gradlew :app:dependencies  --configuration iosArm64CompileKlibraries`.
+See more details in Gradle documentation: https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html#sec:listing-dependencies
+If the mismatch is expected, you can exclude a library from this check:
+    compose { dependencyCompatibility { exclude("<group>") } }
+
+Note: Skiko is considered implementation detail in Compose Multiplatform and might be incompatible across versions.
+Please align Skiko dependencies to the same version. If possible, avoid direct Skiko references and use Compose APIs instead.
+
+
+> Task :app:kmpPartiallyResolvedDependenciesChecker
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :app:generateResourceAccessorsForCommonMain SKIPPED
+> Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :app:generateResourceAccessorsForAppleMain SKIPPED
+> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :app:generateResourceAccessorsForIosMain SKIPPED
+> Task :app:generateComposeResClass SKIPPED
+> Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :app:generateResourceAccessorsForNativeMain SKIPPED
+> Task :app:generateActualResourceCollectorsForIosArm64Main SKIPPED
+> Task :platform:kmpPartiallyResolvedDependenciesChecker
+> Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
+
+> Task :app:downloadKotlinNativeDistribution
+Kotlin/Native bundle directory /Users/runner/.konan/kotlin-native-prebuilt-macos-aarch64-2.5.0 is not empty. Native bundle files will be overwritten.
+
+> Task :core:downloadKotlinNativeDistribution
+
+> Task :platform:downloadKotlinNativeDistribution
+Downloading native dependencies (LLVM, sysroot etc). This is a one-time action performed only on the first run of the compiler.
+Downloading dependency https://download.jetbrains.com/kotlin/native/resources/llvm/21-aarch64-macos/llvm-21-aarch64-macos-essentials-97.tar.gz to /Users/runner/.konan/dependencies/cache/llvm-21-aarch64-macos-essentials-97.tar.gz
+Done.
+Extracting dependency: /Users/runner/.konan/dependencies/cache/llvm-21-aarch64-macos-essentials-97.tar.gz into /Users/runner/.konan/dependencies
+Downloading dependency https://download.jetbrains.com/kotlin/native/libffi-3.3-1-macos-arm64.tar.gz to /Users/runner/.konan/dependencies/cache/libffi-3.3-1-macos-arm64.tar.gz
+Done.
+Extracting dependency: /Users/runner/.konan/dependencies/cache/libffi-3.3-1-macos-arm64.tar.gz into /Users/runner/.konan/dependencies
+
+> Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
+> Task :platform:exportCrossCompilationMetadataForIosArm64ApiElements
+> Task :kit:kmpPartiallyResolvedDependenciesChecker
+> Task :kit:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kit:checkIosArm64MainComposeLibrariesCompatibility
+> Task :kit:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :kit:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :kit:generateResourceAccessorsForAppleMain SKIPPED
+> Task :kit:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kit:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :kit:generateResourceAccessorsForCommonMain SKIPPED
+> Task :kit:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :kit:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :kit:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :kit:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :kit:downloadKotlinNativeDistribution
+> Task :kit:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :kit:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :kit:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :kit:generateResourceAccessorsForIosMain SKIPPED
+> Task :kit:generateComposeResClass SKIPPED
+> Task :kit:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :kit:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :kit:generateResourceAccessorsForNativeMain SKIPPED
+> Task :kit:generateActualResourceCollectorsForIosArm64Main SKIPPED
+> Task :app:createBuildSystemDirectory
+> Task :app:symbolicLinkToAssembleReleaseAppleFrameworkForXcodeIosArm64
+> Task :app:checkCanSyncComposeResourcesForIos
+> Task :kit:exportCrossCompilationMetadataForIosArm64ApiElements
+> Task :app:assembleIosArm64MainResources
+> Task :kit:assembleIosArm64MainResources
+> Task :kit:iosArm64CopyHierarchicalMultiplatformResources
+> Task :kit:iosArm64ZipMultiplatformResourcesForPublication
+> Task :app:iosArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources
+> Task :kit:convertXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :kit:prepareComposeResourcesTaskForIosSimulatorArm64Main NO-SOURCE
+> Task :kit:assembleIosSimulatorArm64MainResources
+> Task :kit:iosSimulatorArm64CopyHierarchicalMultiplatformResources
+> Task :kit:iosSimulatorArm64ZipMultiplatformResourcesForPublication
+> Task :app:iosSimulatorArm64ResolveResourcesFromDependencies
+> Task :app:convertXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForIosSimulatorArm64Main NO-SOURCE
+> Task :app:assembleIosSimulatorArm64MainResources
+> Task :app:iosSimulatorArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources
+> Task :app:iosArm64ResolveResourcesFromDependencies
+> Task :app:iosArm64AggregateResources
+> Task :app:validateArchitecturesForEmbedAndSignAppleFrameworkForXcode
+> Task :app:iosSimulatorArm64AggregateResources
+> Task :app:syncComposeResourcesForIos
+
+> Task :platform:compileKotlinIosArm64
+/Users/runner/work/JMComicCu/JMComicCu/platform/src/commonMain/kotlin/com/jmcomiccu/platform/AppServices.kt:17:1: warning: 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+/Users/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/AppServices.ios.kt:43:1: warning: 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+/Users/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/AppServices.ios.kt:98:41: warning: Elvis operator (?:) always returns the left operand of non-nullable type 'NSURL'.
+/Users/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/AppServices.ios.kt:161:41: warning: Elvis operator (?:) always returns the left operand of non-nullable type 'NSURL'.
+/Users/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:34:41: warning: This declaration needs opt-in. Its usage should be marked with '@kotlinx.cinterop.BetaInteropApi' or '@OptIn(kotlinx.cinterop.BetaInteropApi::class)'
+/Users/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:119:13: warning: Condition is always 'false'.
+
+> Task :kit:compileKotlinIosArm64
+/Users/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/components/LiquidDropdown.kt:114:21: warning: Condition is always 'true'.
+/Users/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:101:5: warning: 'fun BackHandler(enabled: Boolean = ..., onBack: () -> Unit): Unit' is deprecated. Use NavigationEventHandler instead.
+
+> Task :core:compileKotlinIosArm64
+/Users/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/cache/JsonResponseCache.kt:80:9: warning: Unused return value of 'runCatching'.
+/Users/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/cache/JsonResponseCache.kt:86:9: warning: Unused return value of 'runCatching'.
+/Users/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/cache/JsonResponseCache.kt:100:9: warning: Unused return value of 'runCatching'.
+/Users/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/chapter/ScrambleIdCache.kt:24:24: warning: Unused return value of 'next'.
+/Users/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/download/ChapterDownloadTask.kt:433:9: warning: Unused return value of 'runCatching'.
+/Users/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/download/ChapterDownloadTask.kt:440:13: warning: Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+/Users/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/ApiResponseDecoder.kt:120:204: warning: 'when' is exhaustive so 'else' is redundant here.
+/Users/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/platform/FileCompat.kt:26:5: warning: Unused return value of 'runCatching'.
+/Users/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:783:17: warning: Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+
+> Task :app:compileKotlinIosArm64
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:52:83: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:61:83: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ImageLoaderSetup.kt:37:26: warning: This declaration needs opt-in. Its usage should be marked with '@coil3.annotation.DelicateCoilApi' or '@OptIn(coil3.annotation.DelicateCoilApi::class)'
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AccountRepository.kt:36:13: warning: Unused return value of 'runCatching'.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppServices.kt:70:22: warning: Unused return value of 'runCatching'.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppServices.kt:83:63: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppServices.kt:99:9: warning: Unused return value of 'runCatching'.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/download/DownloadRepository.kt:294:9: warning: Unused return value of 'runCatching'.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/stats/ReadingTimeRepository.kt:26:51: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/account/HistoryScreen.kt:223:112: warning: Redundant call of conversion method.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/community/TagFavoritesScreen.kt:114:28: warning: Unnecessary safe call on a receiver of non-null type 'UserAccount'.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/downloads/DownloadsScreen.kt:122:5: warning: 'fun BackHandler(enabled: Boolean = ..., onBack: () -> Unit): Unit' is deprecated. Use NavigationEventHandler instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/main/MainScreen.kt:231:5: warning: 'fun BackHandler(enabled: Boolean = ..., onBack: () -> Unit): Unit' is deprecated. Use NavigationEventHandler instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/settings/AppearanceExtras.kt:96:59: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/settings/BackupPage.kt:149:59: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/shelf/BookshelfScreen.kt:125:5: warning: 'fun BackHandler(enabled: Boolean = ..., onBack: () -> Unit): Unit' is deprecated. Use NavigationEventHandler instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/shelf/BookshelfScreen.kt:300:99: warning: Redundant call of conversion method.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:57:64: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:60:49: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateTimeCompat.kt:9:65: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+
+> Task :app:linkReleaseFrameworkIosArm64
+warning: Cannot infer a bundle ID from packages of source files and exported dependencies, use the bundle name instead: ComposeApp. Please specify the bundle ID explicitly using the -Xbinary=bundleId=<id> compiler flag.
+error: Compilation failed: Java heap space
+
+ * Compiler version: 2.5.0
+ * Output kind: FRAMEWORK
+
+error: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3623)
+	at org.jetbrains.kotlin.backend.konan.util.LongArrayList.ensureCapacity(PrimitiveLists.kt:97)
+	at org.jetbrains.kotlin.backend.konan.util.LongArrayList.add(PrimitiveLists.kt:73)
+	at org.jetbrains.kotlin.backend.konan.optimizations.DevirtualizationAnalysis$DevirtualizationAnalysisImpl$ConstraintGraphBuilder.addEdge(DevirtualizationAnalysis.kt:1145)
+	at org.jetbrains.kotlin.backend.konan.optimizations.DevirtualizationAnalysis$DevirtualizationAnalysisImpl$ConstraintGraphBuilder.dfgNodeToConstraintNode(DevirtualizationAnalysis.kt:1518)
+	at org.jetbrains.kotlin.backend.konan.optimizations.DevirtualizationAnalysis$DevirtualizationAnalysisImpl$ConstraintGraphBuilder.build(DevirtualizationAnalysis.kt:1228)
+	at org.jetbrains.kotlin.backend.konan.optimizations.DevirtualizationAnalysis$DevirtualizationAnalysisImpl.buildConstraintGraphPrecursor(DevirtualizationAnalysis.kt:1072)
+	at org.jetbrains.kotlin.backend.konan.optimizations.DevirtualizationAnalysis$DevirtualizationAnalysisImpl.buildConstraintGraph(DevirtualizationAnalysis.kt:1039)
+	at org.jetbrains.kotlin.backend.konan.optimizations.DevirtualizationAnalysis$DevirtualizationAnalysisImpl.analyze(DevirtualizationAnalysis.kt:759)
+	at org.jetbrains.kotlin.backend.konan.optimizations.DevirtualizationAnalysis.run(DevirtualizationAnalysis.kt:1638)
+	at org.jetbrains.kotlin.backend.konan.driver.phases.LTOKt.DevirtualizationAnalysisPhase$lambda$0(LTO.kt:57)
+	at org.jetbrains.kotlin.backend.konan.driver.phases.LTOKt$$Lambda/0x000000e801513b38.invoke(Unknown Source)
+	at org.jetbrains.kotlin.backend.common.phaser.PhaseBuildersKt$createSimpleNamedCompilerPhase$3.phaseBody(PhaseBuilders.kt:101)
+	at org.jetbrains.kotlin.backend.common.phaser.PhaseBuildersKt$createSimpleNamedCompilerPhase$3.phaseBody(PhaseBuilders.kt:90)
+	at org.jetbrains.kotlin.config.phaser.NamedCompilerPhase.invoke(CompilerPhase.kt:102)
+	at org.jetbrains.kotlin.backend.common.phaser.PhaseEngine.runPhase(PhaseEngine.kt:72)
+	at org.jetbrains.kotlin.backend.konan.driver.phases.TopLevelPhasesKt.runAndMeasurePhase(TopLevelPhases.kt:534)
+	at org.jetbrains.kotlin.backend.konan.driver.phases.TopLevelPhasesKt.runCodegen(TopLevelPhases.kt:564)
+	at org.jetbrains.kotlin.backend.konan.driver.phases.TopLevelPhasesKt.runBackendCodegen(TopLevelPhases.kt:501)
+	at org.jetbrains.kotlin.backend.konan.driver.phases.TopLevelPhasesKt.compileModule(TopLevelPhases.kt:420)
+	at org.jetbrains.kotlin.backend.konan.driver.phases.TopLevelPhasesKt.runBackend$lambda$0$runAfterLowerings(TopLevelPhases.kt:222)
+	at org.jetbrains.kotlin.backend.konan.driver.phases.TopLevelPhasesKt.runBackend(TopLevelPhases.kt:248)
+	at org.jetbrains.kotlin.backend.konan.driver.NativeCompilerDriver.produceObjCFramework(NativeCompilerDriver.kt:86)
+	at org.jetbrains.kotlin.backend.konan.driver.NativeCompilerDriver.run$lambda$0$0$0(NativeCompilerDriver.kt:45)
+	at org.jetbrains.kotlin.backend.konan.driver.NativeCompilerDriver$$Lambda/0x000000e80338c330.invoke(Unknown Source)
+	at org.jetbrains.kotlin.backend.konan.driver.MachineryKt$startTopLevel$topLevelPhase$1.phaseBody(Machinery.kt:56)
+	at org.jetbrains.kotlin.backend.konan.driver.MachineryKt$startTopLevel$topLevelPhase$1.phaseBody(Machinery.kt:53)
+	at org.jetbrains.kotlin.config.phaser.NamedCompilerPhase.invoke(CompilerPhase.kt:102)
+	at org.jetbrains.kotlin.backend.konan.driver.MachineryKt.startTopLevel(Machinery.kt:63)
+	at org.jetbrains.kotlin.backend.konan.driver.NativeCompilerDriver.run(NativeCompilerDriver.kt:39)
+	at org.jetbrains.kotlin.backend.konan.KonanDriver.run(KonanDriver.kt:160)
+	at org.jetbrains.kotlin.cli.bc.K2Native.runKonanDriver(K2Native.kt:332)
+
+
+> Task :app:linkReleaseFrameworkIosArm64 FAILED
+error: Compilation finished with errors
+error: Compilation finished with errors
+error: Compilation finished with errors
+error: Compilation finished with errors
+gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run_3-1798212192442.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:linkReleaseFrameworkIosArm64' (registered in build file 'app/build.gradle.kts').
+> Compilation finished with errors
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 5m 37s
+38 actionable tasks: 38 executed
+Configuration cache entry stored.
+
+FAILURE: Build completed with 2 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':app:linkReleaseFrameworkIosArm64' (registered in build file 'app/build.gradle.kts').
+> Compilation finished with errors
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Java heap space
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+BUILD FAILED in 5m 37s
+
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'iosProbe' from project 'iosProbe')
+note: Run script build phase 'Build Kotlin Framework' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'iosProbe' from project 'iosProbe')

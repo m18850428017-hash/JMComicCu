@@ -1,0 +1,4 @@
+result=failure
+run=51805177045
+sha=25ca7d04ed74660d9cf250c58bb3e53c3988042a
+time=2026-12-25T15:28:43Z
