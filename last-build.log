@@ -17,10 +17,10 @@ Reason: simulator tests require macOS
 Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.
 
 
-> Task :core:kmpPartiallyResolvedDependenciesChecker
 > Task :platform:kmpPartiallyResolvedDependenciesChecker
-> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:kmpPartiallyResolvedDependenciesChecker
 > Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :kit:checkIosArm64MainComposeLibrariesCompatibility
 > Task :kit:kmpPartiallyResolvedDependenciesChecker
 > Task :kit:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -71,30 +71,30 @@ Please align Skiko dependencies to the same version. If possible, avoid direct S
 > Task :kit:downloadKotlinNativeDistribution
 Kotlin/Native bundle directory /home/runner/.konan/kotlin-native-prebuilt-linux-x86_64-2.5.0 is not empty. Native bundle files will be overwritten.
 
-> Task :platform:downloadKotlinNativeDistribution
-> Task :core:downloadKotlinNativeDistribution
-> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
 > Task :app:downloadKotlinNativeDistribution
-> Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :core:downloadKotlinNativeDistribution
+> Task :platform:downloadKotlinNativeDistribution
+> Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
 > Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
-> Task :app:generateResourceAccessorsForCommonMain SKIPPED
 > Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
 > Task :app:generateResourceAccessorsForAppleMain SKIPPED
-> Task :app:generateComposeResClass SKIPPED
-> Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
-> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :app:generateResourceAccessorsForCommonMain SKIPPED
 > Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:generateComposeResClass SKIPPED
+> Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
 > Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
 > Task :app:generateResourceAccessorsForIosMain SKIPPED
-> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
 > Task :app:generateResourceAccessorsForNativeMain SKIPPED
 > Task :app:generateActualResourceCollectorsForIosArm64Main SKIPPED
 > Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
@@ -124,49 +124,18 @@ w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/ka
 w: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:783:17 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
 
 > Task :app:compileKotlinIosArm64 FAILED
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppRoot.kt:142:77 Argument type mismatch: actual type is 'Int', but 'String' was expected.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:9:44 Unresolved reference 'PathFillType'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:22:28 Unresolved reference 'PathFillType'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:31:28 Unresolved reference 'PathFillType'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:40:28 Unresolved reference 'PathFillType'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:60:11 Argument type mismatch: actual type is '() -> ??? (Unknown lambda return type)', but 'List<PathNode>' was expected.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:61:13 Unresolved reference 'addPath'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:63:32 Unresolved reference 'PathFillType'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:66:13 Unresolved reference 'addPath'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:68:32 Unresolved reference 'PathFillType'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:71:13 Unresolved reference 'addPath'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:73:32 Unresolved reference 'PathFillType'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:76:13 Unresolved reference 'addPath'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:78:32 Unresolved reference 'PathFillType'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:81:13 Unresolved reference 'addPath'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:83:32 Unresolved reference 'PathFillType'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:86:13 Unresolved reference 'addPath'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:88:32 Unresolved reference 'PathFillType'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:91:13 Unresolved reference 'addPath'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:93:32 Unresolved reference 'PathFillType'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:96:13 Unresolved reference 'addGroup'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:98:17 Unresolved reference 'addPath'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:100:36 Unresolved reference 'PathFillType'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:104:13 Unresolved reference 'addPath'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:106:32 Unresolved reference 'PathFillType'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicImages.kt:53:10 Unresolved reference 'crossfade' on receiver of type 'ImageRequest.Builder'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicImages.kt:74:10 Unresolved reference 'crossfade' on receiver of type 'ImageRequest.Builder'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:253:82 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:545:70 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:567:65 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:687:13 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:9:8 Unresolved reference 'java'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:12:1 Class 'DemoComicSource' is not abstract and does not implement abstract member:
-suspend fun makeUpCheckIn(userId: String, dailyId: String, date: LocalDate): Outcome<String>
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:18:43 Unresolved reference 'LocalDate'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:216:21 Unresolved reference 'LocalDate'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:247:5 'makeUpCheckIn' overrides nothing. Potential signatures for overriding:
-suspend fun makeUpCheckIn(userId: String, dailyId: String, date: LocalDate): Outcome<String>
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:247:79 Unresolved reference 'LocalDate'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:249:18 'operator' modifier is required on 'fun String.compareTo(other: String, ignoreCase: Boolean = ...): Int'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:249:21 Unresolved reference 'LocalDate'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:312:21 Unresolved reference 'LocalDate'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798204116305.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798204348008.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
@@ -365,6 +334,6 @@ Caused by: org.jetbrains.kotlin.backend.konan.KonanCompilationException: Compila
 	... 55 more
 
 
-BUILD FAILED in 1m 10s
+BUILD FAILED in 1m 7s
 17 actionable tasks: 17 executed
 Configuration cache entry stored.
