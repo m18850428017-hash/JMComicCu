@@ -122,4 +122,4 @@ internal fun MemberAvatar(
 }
 
 private fun String.firstLetter(): String =
-    if (isEmpty()) "?" else substring(0, offsetByCodePoints(0, 1)).uppercase()
+    if (isEmpty()) "?" else substring(0, if (this[0].isHighSurrogate() && length > 1) 2 else 1).uppercase()

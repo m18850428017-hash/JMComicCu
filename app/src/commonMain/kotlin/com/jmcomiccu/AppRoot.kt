@@ -139,7 +139,7 @@ private fun AppNavGraph(pageTransition: PageTransition) {
         if (username != null) together.setName(username)
     }
     LaunchedEffect(together) {
-        together.ends.collect { com.jmcomiccu.platform.AppEnvironment.toast(roomEndText(it)) }
+        together.ends.collect { com.jmcomiccu.platform.AppEnvironment.toast(com.jmcomiccu.platform.appContext.getString(roomEndText(it))) }
     }
     val hero = remember { CoverHero() }
     val navigate: (AppRoute) -> Unit = remember(controller) { { route -> controller.pushUnique(route) } }

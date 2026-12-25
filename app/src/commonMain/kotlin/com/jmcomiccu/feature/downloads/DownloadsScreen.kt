@@ -1,4 +1,7 @@
+@file:OptIn(ExperimentalComposeUiApi::class)
 package com.jmcomiccu.feature.downloads
+
+import androidx.compose.ui.ExperimentalComposeUiApi
 
 import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.foundation.background

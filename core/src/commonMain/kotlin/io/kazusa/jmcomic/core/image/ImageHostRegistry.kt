@@ -205,7 +205,7 @@ class ImageHostRegistry(
     private fun persistPreferredHost() {
         val store = protocolStateStore ?: return
         val preferred = platformSync(lock) {
-            if (manualHostName != null) return@synchronized null
+            if (manualHostName != null) return@platformSync null
             val now = nowMillis()
             val available = hosts.filter { it.isAvailableAt(now) }
             (available.ifEmpty { hosts }).maxByOrNull { it.healthScore(now) }?.host

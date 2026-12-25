@@ -102,7 +102,7 @@ class JmxApiClient(
      * 返回 age 而不是 Entry，是为了让 [nowMillis] 与解析结果在同一次快照里取齐。
      */
     private suspend fun readCache(cache: JsonResponseCache, key: String): Pair<Long, JsonElement>? =
-        withContext(Dispatchers.IO) {
+        withContext(Dispatchers.Default) {
             val entry = cache.read(key) ?: return@withContext null
             if (entry.generation != cacheGeneration()) return@withContext null
             val parsed = entry.json.parseJsonOrNull() ?: return@withContext null
@@ -111,7 +111,7 @@ class JmxApiClient(
 
     /** 写缓存：`toString()` 要把整棵树重新序列化（首页一次几十上百 KB），加上落盘，同样不能留在主线程。 */
     private suspend fun writeCache(cache: JsonResponseCache, key: String, value: JsonElement) {
-        withContext(Dispatchers.IO) { cache.write(key, value.toString(), cacheGeneration()) }
+        withContext(Dispatchers.Default) { cache.write(key, value.toString(), cacheGeneration()) }
     }
 
     private suspend fun revalidate(request: ApiRequest, key: String) {
@@ -172,7 +172,7 @@ class JmxApiClient(
         // 解密是 AES + Base64，紧接着还要 JSON 解析整份响应；首页/收藏一页就有几十上百 KB。
         // 这段必须离开调用方线程（Compose 的 LaunchedEffect 跑在主线程上）。
         val envelope = when (
-            val decoded = withContext(Dispatchers.IO) {
+            val decoded = withContext(Dispatchers.Default) {
                 if (request.route.encryptedJson) {
                     responseDecoder.decodeEncryptedEnvelope(raw.body, raw.tokenTimestampSeconds)
                 } else {

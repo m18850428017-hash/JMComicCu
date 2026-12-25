@@ -63,7 +63,7 @@ fun Path.temporarySibling(suffix: String): Path {
     return parent / ("." + name + "." + secureRandomString(6) + suffix)
 }
 
-fun Path.moveReplacingFile(source: Path, target: Path) {
+fun moveReplacingFile(source: Path, target: Path) {
     target.ensureParentDirectory()
     runCatching { platformFileSystem.atomicMove(source, target) }.getOrElse {
         platformFileSystem.delete(target, mustExist = false)

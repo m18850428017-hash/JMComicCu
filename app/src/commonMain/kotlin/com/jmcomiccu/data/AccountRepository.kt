@@ -19,7 +19,7 @@ class AccountRepository(
     private val store: TextStore,
     private val vault: CredentialVault = MemoryCredentialVault(),
     private val refreshedAt: TextStore = MemoryTextStore(),
-    private val clock: () -> Long = System::currentTimeMillis,
+    private val clock: () -> Long = { com.jmcomiccu.platform.platformCurrentTimeMillis() },
 ) {
     private val mutable = MutableStateFlow(decode(store.read()))
     private val refreshLock = Mutex()

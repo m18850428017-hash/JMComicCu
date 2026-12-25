@@ -30,7 +30,7 @@ data class ReadingRecord(
 /** Reading history on this device, newest first. */
 class ReadingHistoryRepository(
     private val store: TextStore,
-    private val clock: () -> Long = System::currentTimeMillis,
+    private val clock: () -> Long = { com.jmcomiccu.platform.platformCurrentTimeMillis() },
     private val limit: Int = DefaultLimit,
 ) {
     private val mutable = MutableStateFlow(decode(store.read()))

@@ -43,26 +43,26 @@ class JmxDiagnosticExporter(
             if (request.includeMarkdown) {
                 entries["summary.md"] = JmxDiagnosticMarkdownRenderer()
                     .render(report)
-                    .toByteArray(Charsets.UTF_8)
+                    .encodeToByteArray()
             }
             if (request.includeHealthText) {
-                entries["health.txt"] = renderHealthText(report).toByteArray(Charsets.UTF_8)
+                entries["health.txt"] = renderHealthText(report).encodeToByteArray()
             }
             if (request.includeCookieMeta) {
                 entries["cookies-meta.txt"] = renderCookieMeta(core.sessionManager)
-                    .toByteArray(Charsets.UTF_8)
+                    .encodeToByteArray()
             }
             if (request.includeTaskSummary) {
                 entries["download-tasks.txt"] = renderTaskSummary(core)
-                    .toByteArray(Charsets.UTF_8)
+                    .encodeToByteArray()
             }
             entries["request-metrics.txt"] = renderRequestMetrics(core)
-                .toByteArray(Charsets.UTF_8)
+                .encodeToByteArray()
             entries["redaction-note.txt"] = (
                 "This package is redacted.\n" +
                     "No passwords, AVS values, or raw cookie values are included.\n" +
                     "Cookie section lists names/domains/paths only.\n"
-                ).toByteArray(Charsets.UTF_8)
+                ).encodeToByteArray()
 
             val bytes = zipEntries(entries)
             archive.writeBytes(bytes)
@@ -91,22 +91,22 @@ class JmxDiagnosticExporter(
             if (request.includeMarkdown) {
                 entries["summary.md"] = JmxDiagnosticMarkdownRenderer()
                     .render(report)
-                    .toByteArray(Charsets.UTF_8)
+                    .encodeToByteArray()
             }
             if (request.includeHealthText) {
-                entries["health.txt"] = renderHealthText(report).toByteArray(Charsets.UTF_8)
+                entries["health.txt"] = renderHealthText(report).encodeToByteArray()
             }
             if (request.includeCookieMeta) {
                 entries["cookies-meta.txt"] = renderCookieMeta(core.sessionManager)
-                    .toByteArray(Charsets.UTF_8)
+                    .encodeToByteArray()
             }
             if (request.includeTaskSummary) {
                 entries["download-tasks.txt"] = renderTaskSummary(core)
-                    .toByteArray(Charsets.UTF_8)
+                    .encodeToByteArray()
             }
             entries["request-metrics.txt"] = renderRequestMetrics(core)
-                .toByteArray(Charsets.UTF_8)
-            entries["redaction-note.txt"] = "redacted package\n".toByteArray(Charsets.UTF_8)
+                .encodeToByteArray()
+            entries["redaction-note.txt"] = "redacted package\n".encodeToByteArray()
             zipEntries(entries) to entries.keys.toList()
         }.fold(
             onSuccess = { JmxResult.Success(it) },

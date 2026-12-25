@@ -18,7 +18,7 @@ internal fun JsonElement.primitiveIntOrNull(): Int? {
     val value = this as? JsonPrimitive ?: return null
     if (value == JsonNull) return null
     return if (value.isString) value.content.toIntOrNull()
-    else runCatching { value.content.toBigDecimal().toInt() }.getOrNull()
+    else runCatching { value.content.toDouble().toInt() }.getOrNull()
 }
 
 internal fun JsonElement.primitiveBoolean(): Boolean =

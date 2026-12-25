@@ -139,7 +139,7 @@ class ChapterDownloadTaskManager(
     private val taskStore: ChapterDownloadTaskStore? = null,
     private val outputStoreFactory: (Path) -> ImageOutputStore = { FileImageOutputStore(it) },
     private val executionPolicy: TaskExecutionPolicy = TaskExecutionPolicy(),
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
     private val nowMillis: () -> Long = { platformCurrentTimeMillis() }
 ) {
     private val mutex = Mutex()

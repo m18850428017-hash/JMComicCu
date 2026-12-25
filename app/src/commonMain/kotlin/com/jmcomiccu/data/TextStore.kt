@@ -1,6 +1,7 @@
 package com.jmcomiccu.data
 
 import com.jmcomiccu.platform.AppContext
+import io.kazusa.jmcomic.core.platform.deleteQuietly
 import io.kazusa.jmcomic.core.platform.readTextOrNull
 import io.kazusa.jmcomic.core.platform.writeTextAtomic
 import okio.Path
@@ -39,7 +40,7 @@ class FileTextStore(private val file: Path) : TextStore {
 
     override fun write(value: String?) {
         if (value == null) {
-            io.kazusa.jmcomic.core.platform.deleteQuietly(file)
+            file.deleteQuietly()
             return
         }
         file.writeTextAtomic(value)

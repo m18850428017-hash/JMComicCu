@@ -110,6 +110,7 @@ class FileChapterDownloadTaskStore(
     private fun writeAll(tasks: List<PersistedChapterDownloadTask>) {
         file.writeTextAtomic(json.encodeToString(tasks))
     }
+}
 
 fun ChapterDownloadTaskSnapshot.toPersisted(
     completedImageFileNames: List<String> = emptyList()

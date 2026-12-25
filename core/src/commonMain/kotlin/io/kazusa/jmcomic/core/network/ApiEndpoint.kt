@@ -262,7 +262,7 @@ class ApiEndpointManager(
 
     private fun persistPreferredAutoEndpoint() {
         val preferred = platformSync(lock) {
-            if (manualEndpoint != null) return@synchronized null
+            if (manualEndpoint != null) return@platformSync null
             val now = nowMillis()
             val automatic = endpoints.filter { it.url.endpointKey() in autoEndpointKeys }
             val available = automatic.filter { it.isAvailableAt(now) }

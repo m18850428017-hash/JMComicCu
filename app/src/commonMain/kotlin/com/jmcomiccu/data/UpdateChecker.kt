@@ -41,7 +41,7 @@ fun interface UpdateChecker {
  * @param apkSuffix Name ending of the APK built for this UI style, such as "-material"; empty for the default build.
  */
 class GithubReleaseChecker(private val repository: String, private val apkSuffix: String = "") : UpdateChecker {
-    override suspend fun check(currentVersion: String): UpdateResult = withContext(Dispatchers.IO) {
+    override suspend fun check(currentVersion: String): UpdateResult = withContext(Dispatchers.Default) {
         runCatching {
             val client = OkHttpClient.Builder()
                 .connectTimeout(TimeoutMillis.toLong(), com.jmcomiccu.platform.TimeUnit.MILLISECONDS)

@@ -54,7 +54,7 @@ class ApiEndpointProber(
     }
 
     suspend fun probe(url: HttpUrl, route: ApiRoute = ApiRoute.Setting): ApiEndpointProbeResult =
-        withContext(Dispatchers.IO) {
+        withContext(Dispatchers.Default) {
             val startedAt = platformNanoTime()
             val token = tokenProvider.create(route)
             val requestUrl = buildApiUrl(

@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -219,7 +219,7 @@ fun NovelReaderScreen(novelId: String, chapterId: String, onBack: () -> Unit) {
                         },
                     horizontalAlignment = Alignment.CenterHorizontally,
                     contentPadding = PaddingValues(
-                        top = WindowInsets.statusBarsIgnoringVisibility.asPaddingValues().calculateTopPadding() + 16.dp,
+                        top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 16.dp,
                         bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 56.dp,
                     ),
                 ) {

@@ -29,7 +29,6 @@ import androidx.compose.ui.window.DialogProperties
 import coil3.SingletonImageLoader
 import coil3.compose.AsyncImage
 import coil3.request.SuccessResult
-import coil3.request.allowHardware
 import coil3.toBitmap
 import com.jmcomiccu.R
 import com.jmcomiccu.comic.coverRequest
@@ -53,7 +52,7 @@ internal fun CoverViewer(albumId: String, coverUrl: String, onDismiss: () -> Uni
     val request = remember(url) { coverRequest(context, url, placeholderUrl = coverUrl) }
     Dialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+        properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         Box(
             modifier = Modifier
@@ -120,10 +119,10 @@ internal fun fullCoverUrl(url: String): String = url.replace(CropSuffix, "$1")
 private val CropSuffix = Regex("""(/media/albums/\d+)_\dx\d(?=\.jpg)""")
 
 /** Writes the image of [url] to the photo library. */
-private suspend fun saveCover(context: com.jmcomiccu.platform.AppContext, url: String, name: String): Boolean = withContext(Dispatchers.IO) {
+private suspend fun saveCover(context: com.jmcomiccu.platform.AppContext, url: String, name: String): Boolean = withContext(Dispatchers.Default) {
     runCatching {
         val loader = SingletonImageLoader.get(com.jmcomiccu.platform.coilPlatformContext)
-        val result = loader.execute(coverRequest(context, url).newBuilder().allowHardware(false).build())
+        val result = loader.execute(coverRequest(context, url).newBuilder().build())
         check(result is SuccessResult)
         val bitmap = result.image.toBitmap()
         val bytes = org.jetbrains.skia.Image.makeFromBitmap(bitmap)

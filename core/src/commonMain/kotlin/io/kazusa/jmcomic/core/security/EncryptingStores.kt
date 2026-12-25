@@ -33,7 +33,7 @@ class EncryptingKeyValueStore(
             delegate.putString(key, null)
             return
         }
-        val encrypted = cipher.encrypt(value.toByteArray(Charsets.UTF_8))
+        val encrypted = cipher.encrypt(value.encodeToByteArray())
         delegate.putString(key, textCodec.encode(encrypted))
     }
 }
@@ -74,7 +74,7 @@ class EncryptingChapterDownloadTaskStore(
     }
 
     private fun writeEncrypted(json: String) {
-        val encrypted = cipher.encrypt(json.toByteArray(Charsets.UTF_8))
+        val encrypted = cipher.encrypt(json.encodeToByteArray())
         file.writeBytesAtomic(encrypted)
     }
 

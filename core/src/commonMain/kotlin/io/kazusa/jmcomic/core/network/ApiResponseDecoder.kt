@@ -117,7 +117,7 @@ class ApiResponseDecoder(
         val encryptedData = dataElement.asStringOrNull()
             ?: return JmxResult.Failure(
                 JmxError.Schema(
-                    "API 响应 data 类型不支持：${dataElement.javaClass.simpleName}；${bodySampler.sample(body)}",
+                    "API 响应 data 类型不支持：${when (dataElement) { is JsonPrimitive -> if (dataElement.isString) "JsonString" else "JsonPrimitive"; is JsonObject -> "JsonObject"; is JsonArray -> "JsonArray"; else -> "JsonElement" }}；${bodySampler.sample(body)}",
                     field = "data"
                 )
             )

@@ -377,13 +377,13 @@ private fun CountFigure(count: Int, delayMillis: Int = 0) {
 
 @Composable
 private fun TrendCard(bars: List<StatsBar>, range: StatsRange, goalMillis: Long) {
-    val labels = remember(bars, locale) {
+    val labels = remember(bars, com.zeroui.kit.LanguageState.current) {
         bars.mapIndexed { index, bar ->
             val date = LocalDate.fromEpochDays(bar.start)
             when {
-                bar.month -> if ((bars.lastIndex - index) % 2 == 0) monthShort(date.monthNumber) else null
+                bar.month -> if ((bars.lastIndex - index) % 2 == 0) monthShort(date.month.ordinal + 1) else null
                 bars.size <= 7 -> weekdayShort(date.dayOfWeek)
-                (bars.lastIndex - index) % 5 == 0 -> date.dayOfMonth.toString()
+                (bars.lastIndex - index) % 5 == 0 -> date.day.toString()
                 else -> null
             }
         }
@@ -405,11 +405,11 @@ private fun TrendCard(bars: List<StatsBar>, range: StatsRange, goalMillis: Long)
 
 @Composable
 private fun CalendarCard(columns: List<List<HeatCell>>, today: Long, selected: Long?, onSelect: (HeatCell) -> Unit) {
-    val monthLabels = remember(columns, locale) {
+    val monthLabels = remember(columns, com.zeroui.kit.LanguageState.current) {
         var lastLabelled = -3
         columns.mapIndexed { index, week ->
-            val month = LocalDate.fromEpochDays(week.first().day).monthNumber
-            val previous = columns.getOrNull(index - 1)?.let { LocalDate.fromEpochDays(it.first().day).monthNumber }
+            val month = LocalDate.fromEpochDays(week.first().day).month.ordinal + 1
+            val previous = columns.getOrNull(index - 1)?.let { LocalDate.fromEpochDays(it.first().day).month.ordinal + 1 }
             if ((index == 0 || month != previous) && index - lastLabelled >= 3) {
                 lastLabelled = index
                 monthShort(month)
@@ -721,4 +721,3 @@ private fun Medal(icon: ImageVector, unlocked: Boolean, maxed: Boolean) {
     }
 }
 
-@Composable

@@ -48,9 +48,9 @@ fun monthShort(monthNumber: Int): String {
 }
 
 fun formatMediumDate(date: LocalDate): String = when (LanguageState.current) {
-    AppLanguage.Zh -> "${date.year}年${date.monthNumber}月${date.dayOfMonth}日"
-    AppLanguage.Ru -> "${date.dayOfMonth} ${monthShort(date.monthNumber)} ${date.year} г."
-    AppLanguage.En -> "${monthShort(date.monthNumber)} ${date.dayOfMonth}, ${date.year}"
+    AppLanguage.Zh -> "${date.year}年${date.month.ordinal + 1}月${date.day}日"
+    AppLanguage.Ru -> "${date.day} ${monthShort(date.month.ordinal + 1)} ${date.year} г."
+    AppLanguage.En -> "${monthShort(date.month.ordinal + 1)} ${date.day}, ${date.year}"
 }
 
 fun epochSecondsToDate(seconds: Long): String =

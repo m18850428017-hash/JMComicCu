@@ -6,7 +6,7 @@ package com.jmcomiccu.data.stats
  */
 class ReadingClock(
     private val idleLimitMillis: Long = DefaultIdleLimitMillis,
-    private val now: () -> Long = System::currentTimeMillis,
+    private val now: () -> Long = { com.jmcomiccu.platform.platformCurrentTimeMillis() },
 ) {
     private var resumed = false
     private var mark = 0L

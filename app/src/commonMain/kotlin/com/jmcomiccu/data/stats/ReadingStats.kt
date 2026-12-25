@@ -142,11 +142,11 @@ object ReadingStats {
         val days = rangeDays(range, today)
         if (days != null) return days.map { StatsBar(it, log.day(it).millis) }
         val todayDate = LocalDate.fromEpochDays(today)
-        val current = YearMonth(todayDate.year, todayDate.monthNumber)
-        val totals = log.days.entries.groupBy({ entry -> LocalDate.fromEpochDays(entry.key).let { YearMonth(it.year, it.monthNumber) } }, { it.value.millis })
+        val current = YearMonth(todayDate.year, todayDate.month.ordinal + 1)
+        val totals = log.days.entries.groupBy({ entry -> LocalDate.fromEpochDays(entry.key).let { YearMonth(it.year, it.month.ordinal + 1) } }, { it.value.millis })
         return (MonthBars - 1 downTo 0).map { back ->
             val month = current.minus(back, DateTimeUnit.MONTH)
-            StatsBar(LocalDate(month.year, month.monthNumber, 1).toEpochDays(), totals[month]?.sum() ?: 0L, month = true)
+            StatsBar(LocalDate(month.year, month.month.ordinal + 1, 1).toEpochDays(), totals[month]?.sum() ?: 0L, month = true)
         }
     }
 

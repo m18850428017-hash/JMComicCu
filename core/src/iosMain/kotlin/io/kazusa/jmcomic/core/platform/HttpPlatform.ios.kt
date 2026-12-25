@@ -1,12 +1,12 @@
 package io.kazusa.jmcomic.core.platform
 
+import kotlinx.cinterop.ExperimentalForeignApi
+
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.darwin.Darwin
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.HttpTimeoutConfig
 import io.ktor.client.plugins.compression.ContentEncoding
-import io.ktor.client.plugins.compression.deflate
-import io.ktor.client.plugins.compression.gzip
 import io.ktor.client.plugins.websocket.WebSockets
 
 @OptIn(ExperimentalForeignApi::class)

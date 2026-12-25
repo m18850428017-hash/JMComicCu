@@ -65,7 +65,7 @@ class ComicRepository(
         core.imageHostRegistry.rememberRemoteHost(setting?.imageHost)
     }
 
-    override suspend fun lines(): Outcome<LineState> = withContext(Dispatchers.IO) {
+    override suspend fun lines(): Outcome<LineState> = withContext(Dispatchers.Default) {
         try {
             ensureReady()
             val setting = remoteSetting
@@ -95,7 +95,7 @@ class ComicRepository(
         }
     }
 
-    override suspend fun probeApiHosts(): List<LineProbe> = withContext(Dispatchers.IO) {
+    override suspend fun probeApiHosts(): List<LineProbe> = withContext(Dispatchers.Default) {
         core.endpointProber.probeAll().map { result ->
             LineProbe(
                 host = result.url.toHttpUrlOrNull()?.host ?: result.url,
@@ -306,7 +306,7 @@ class ComicRepository(
 
     override suspend fun dailyCheckIn(userId: String): Outcome<DailyCheckIn?> = call {
         ensureReady()
-        core.libraryApi.dailyInfo(userId).map { info -> info?.toCheckIn(todayLocalDate().dayOfMonth) }
+        core.libraryApi.dailyInfo(userId).map { info -> info?.toCheckIn(todayLocalDate().day) }
     }
 
     override suspend fun checkIn(userId: String, dailyId: String): Outcome<String> = call {
@@ -319,7 +319,7 @@ class ComicRepository(
             chapterCache[chapterId] = cached
             return Outcome.Ok(cached)
         }
-        val outcome = withContext(Dispatchers.IO) {
+        val outcome = withContext(Dispatchers.Default) {
             try {
                 ensureReady()
                 loadChapter(chapterId)
@@ -642,7 +642,7 @@ class ComicRepository(
     private suspend fun <T> call(
         retryOnAuth: Boolean = true,
         block: suspend () -> JmxResult<T>,
-    ): Outcome<T> = withContext(Dispatchers.IO) {
+    ): Outcome<T> = withContext(Dispatchers.Default) {
         try {
             var result = block()
             if (retryOnAuth && result is JmxResult.Failure && result.error.isAuthFailure() && reauthenticate?.invoke() == true) {
@@ -693,7 +693,6 @@ class ComicRepository(
     }
 }
 
-private fun String.decodeHtml(): String = Html.fromHtml(this, Html.FROM_HTML_MODE_LEGACY).toString()
 
 private fun List<AlbumSummary>.toCards(host: String): List<ComicCard> =
     filter { it.id.isNotBlank() }.distinctBy { it.id }.map { it.toCard(host) }
@@ -827,7 +826,7 @@ internal fun JmxError.isAuthFailure(): Boolean = when (this) {
 }
 
 
-private fun String?.decodeHtml(): String? = this?.let(::decodeHtmlEntities)
+private fun String?.decodeHtml(): String = decodeHtmlEntities(this.orEmpty())
 
 /** Minimal common replacement for android.text.Html.fromHtml used for API titles and messages. */
 internal fun decodeHtmlEntities(input: String): String {

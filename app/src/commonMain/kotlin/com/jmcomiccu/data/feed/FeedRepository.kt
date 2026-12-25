@@ -28,7 +28,7 @@ class FeedRepository(
     private val comics: ComicSource,
     private val explore: ExploreSource,
     private val taste: TasteRepository,
-    private val clock: () -> Long = System::currentTimeMillis,
+    private val clock: () -> Long = { com.jmcomiccu.platform.platformCurrentTimeMillis() },
     private val random: Random = Random.Default,
     private val worker: CoroutineDispatcher = Dispatchers.Default,
 ) {

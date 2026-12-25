@@ -13,7 +13,7 @@ object AesEcbPkcs7 {
     @OptIn(CryptographyProviderApi::class, DelicateCryptographyApi::class)
     private fun cipher(key: String) = CryptographyProvider.Default.get(AES.ECB)
         .keyDecoder()
-        .decodeFromByteArrayBlocking(AES.Key.Format.RAW, key.toByteArray(Charsets.UTF_8))
+        .decodeFromByteArrayBlocking(AES.Key.Format.RAW, key.encodeToByteArray())
         .cipher(padding = true)
 
     @OptIn(ExperimentalEncodingApi::class)
@@ -29,7 +29,7 @@ object AesEcbPkcs7 {
 
     @OptIn(ExperimentalEncodingApi::class)
     fun encryptStringToBase64(plain: String, key: String): String {
-        val encrypted = cipher(key).encryptBlocking(plain.toByteArray(Charsets.UTF_8))
+        val encrypted = cipher(key).encryptBlocking(plain.encodeToByteArray())
         return Base64.encode(encrypted)
     }
 }

@@ -42,7 +42,7 @@ class TogetherRepository(
     private val scope: CoroutineScope,
     private val peerNetwork: PeerNetwork? = null,
     private val routeStore: TextStore? = null,
-    private val clock: () -> Long = System::currentTimeMillis,
+    private val clock: () -> Long = { com.jmcomiccu.platform.platformCurrentTimeMillis() },
 ) {
     private val json = Json {
         ignoreUnknownKeys = true
@@ -709,6 +709,7 @@ class TogetherRepository(
         const val KindComment = "msg"
         const val MessageIdLength = 16
         const val MaxTitleLength = 120
+        const val MaxCandidates = 8
         const val MaxComments = 500
         const val StateIntervalMillis = 400L
         const val TrackIntervalMillis = 66L

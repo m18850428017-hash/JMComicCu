@@ -46,7 +46,7 @@ class FileByteSink(
 
     private fun open(append: Boolean): BufferedSink {
         path.ensureParentDirectory()
-        return platformFileSystem.sink(path, append = append).buffer()
+        return (if (append) platformFileSystem.appendingSink(path) else platformFileSystem.sink(path)).buffer()
     }
 
     override fun write(bytes: ByteArray) = write(bytes, 0, bytes.size)

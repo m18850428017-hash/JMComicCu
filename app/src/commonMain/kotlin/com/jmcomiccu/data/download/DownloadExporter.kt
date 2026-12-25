@@ -170,7 +170,7 @@ class DownloadExporter(
         if (mutableProgress.value != null) return
         mutableProgress.value = ExportProgress(albumId, 0, 0)
         scope.launch {
-            val outcome = withContext(Dispatchers.IO) {
+            val outcome = withContext(Dispatchers.Default) {
                 try {
                     val entries = downloads.exportEntries(albumId)
                     if (entries.isEmpty()) return@withContext Outcome.Err("")

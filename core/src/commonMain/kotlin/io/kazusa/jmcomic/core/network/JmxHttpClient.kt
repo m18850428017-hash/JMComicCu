@@ -99,7 +99,7 @@ class JmxHttpClient(
                                 durationMillis = platformCurrentTimeMillis() - startedAtMillis,
                                 attempts = attempts,
                                 success = false,
-                                errorKind = result.error.javaClass.simpleName
+                                errorKind = result.error::class.simpleName ?: "JmxError"
                             )
                         )
                         return result
@@ -117,7 +117,7 @@ class JmxHttpClient(
                 durationMillis = platformCurrentTimeMillis() - startedAtMillis,
                 attempts = attempts,
                 success = false,
-                errorKind = lastError?.javaClass?.simpleName
+                errorKind = lastError?.let { it::class.simpleName }
             )
         )
         return JmxResult.Failure(lastError ?: JmxError.Network("请求失败，未获得有效响应"))
@@ -141,7 +141,7 @@ class JmxHttpClient(
      * 既省一次线程切换，也让测试里的虚拟时间继续管得住退避。
      */
     private suspend fun executeOnce(baseUrl: HttpUrl, apiRequest: ApiRequest): JmxResult<RawNetworkResponse> =
-        withContext(Dispatchers.IO) { performRequest(baseUrl, apiRequest) }
+        withContext(Dispatchers.Default) { performRequest(baseUrl, apiRequest) }
 
     private suspend fun performRequest(baseUrl: HttpUrl, apiRequest: ApiRequest): JmxResult<RawNetworkResponse> {
         val token = tokenProvider.create(apiRequest.route)

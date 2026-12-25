@@ -48,22 +48,22 @@ actual object AppEnvironment {
         return base
     }
 
-    override val filesDirectory: String by lazy { searchPath(NSApplicationSupportDirectory) }
-    override val cacheDirectory: String by lazy { searchPath(NSCachesDirectory) }
-    override val systemLanguageTag: String get() = (NSLocale.preferredLanguages.firstOrNull() as? String) ?: "en"
-    override val systemLocaleTag: String get() = NSLocale.currentLocale.localeIdentifier
-    override val deviceModel: String get() = platform.UIKit.UIDevice.currentDevice.model
-    override val osVersion: String get() = platform.UIKit.UIDevice.currentDevice.systemVersion
-    override val appVersion: String
+    actual val filesDirectory: String by lazy { searchPath(NSApplicationSupportDirectory) }
+    actual val cacheDirectory: String by lazy { searchPath(NSCachesDirectory) }
+    actual val systemLanguageTag: String get() = (NSLocale.preferredLanguages.firstOrNull() as? String) ?: "en"
+    actual val systemLocaleTag: String get() = NSLocale.currentLocale.localeIdentifier
+    actual val deviceModel: String get() = platform.UIKit.UIDevice.currentDevice.model
+    actual val osVersion: String get() = platform.UIKit.UIDevice.currentDevice.systemVersion
+    actual val appVersion: String
         get() = (NSBundle.mainBundle.objectForInfoDictionaryKey("CFBundleShortVersionString") as? String) ?: "0.1.4"
-    override val screenWidthDp: Int
+    actual val screenWidthDp: Int
         get() = platform.UIKit.UIScreen.mainScreen.bounds.useContents { size.width }.toInt()
-    override val screenHeightDp: Int
+    actual val screenHeightDp: Int
         get() = platform.UIKit.UIScreen.mainScreen.bounds.useContents { size.height }.toInt()
-    override val isTablet: Boolean get() = platform.UIKit.UIDevice.currentDevice.userInterfaceIdiom == platform.UIKit.UIUserInterfaceIdiomPad
-    override val physicalMemoryBytes: Long get() = platform.Foundation.NSProcessInfo.processInfo.physicalMemory.toLong()
+    actual val isTablet: Boolean get() = platform.UIKit.UIDevice.currentDevice.userInterfaceIdiom == platform.UIKit.UIUserInterfaceIdiomPad
+    actual val physicalMemoryBytes: Long get() = platform.Foundation.NSProcessInfo.processInfo.physicalMemory.toLong()
 
-    override fun toast(message: String) {
+    actual fun toast(message: String) {
         Dispatch.main {
             val window = activeWindow() ?: return@main
             val label = platform.UIKit.UILabel()
@@ -78,7 +78,7 @@ actual object AppEnvironment {
             val bounds = window.bounds.useContents { size }
             val w = minOf(bounds.width - 64.0, 320.0)
             val h = 48.0
-            label.frame = platform.CoreGraphics.CGRectMake((bounds.width - w) / 2.0, bounds.height - h - 80.0, w, h)
+            label.setFrame(platform.CoreGraphics.CGRectMake((bounds.width - w) / 2.0, bounds.height - h - 80.0, w, h))
             window.addSubview(label)
             label.alpha = 0.0
             platform.UIKit.UIView.animateWithDuration(0.2, animations = { label.alpha = 1.0 })
@@ -88,13 +88,13 @@ actual object AppEnvironment {
         }
     }
 
-    override fun copyToClipboard(text: String) {
+    actual fun copyToClipboard(text: String) {
         platform.UIKit.UIPasteboard.generalPasteboard.string = text
     }
 
-    override fun clipboardText(): String? = platform.UIKit.UIPasteboard.generalPasteboard.string
+    actual fun clipboardText(): String? = platform.UIKit.UIPasteboard.generalPasteboard.string
 
-    override fun openUrl(url: String): Boolean {
+    actual fun openUrl(url: String): Boolean {
         val nsUrl = NSURL(string = url) ?: return false
         val app = platform.UIKit.UIApplication.sharedApplication
         if (!app.canOpenURL(nsUrl)) return false
@@ -102,7 +102,7 @@ actual object AppEnvironment {
         return true
     }
 
-    override fun shareText(text: String) {
+    actual fun shareText(text: String) {
         Dispatch.main {
             val root = activeViewController() ?: return@main
             val items = listOf<Any?>(text)
@@ -115,7 +115,7 @@ actual object AppEnvironment {
         }
     }
 
-    override fun shareFile(path: String) {
+    actual fun shareFile(path: String) {
         Dispatch.main {
             val root = activeViewController() ?: return@main
             val url = NSURL.fileURLWithPath(path)
@@ -128,46 +128,46 @@ actual object AppEnvironment {
         }
     }
 
-    override fun exitApp() {
+    actual fun exitApp() {
         platform.posix.exit(0)
     }
 
-    override fun log(tag: String, message: String, cause: Throwable?) {
+    actual fun log(tag: String, message: String, cause: Throwable?) {
         NSLog("[$tag] $message ${cause?.toString() ?: ""}")
     }
 
-    override fun isReduceMotionEnabled(): Boolean = platform.UIKit.UIAccessibilityIsReduceMotionEnabled()
+    actual fun isReduceMotionEnabled(): Boolean = platform.UIKit.UIAccessibilityIsReduceMotionEnabled()
 
-    override fun setStatusBarDark(dark: Boolean) {
+    actual fun setStatusBarDark(dark: Boolean) {
         Dispatch.main {
             val window = activeWindow() ?: return@main
             window.overrideUserInterfaceStyle = if (dark) {
-                platform.UIKit.UIUserInterfaceStyleDark
+                platform.UIKit.UIUserInterfaceStyle.UIUserInterfaceStyleDark
             } else {
-                platform.UIKit.UIUserInterfaceStyleLight
+                platform.UIKit.UIUserInterfaceStyle.UIUserInterfaceStyleLight
             }
         }
     }
 
-    override fun batteryLevelPercent(): Int? {
+    actual fun batteryLevelPercent(): Int? {
         val device = platform.UIKit.UIDevice.currentDevice
         device.batteryMonitoringEnabled = true
         val level = device.batteryLevel
         return if (level < 0.0) null else (level * 100.0).toInt()
     }
 
-    override fun openAppSettings() {
+    actual fun openAppSettings() {
         val url = platform.UIKit.UIApplicationOpenSettingsURLString
         val nsUrl = NSURL(string = url) ?: return
         platform.UIKit.UIApplication.sharedApplication.openURL(nsUrl)
     }
 
-    override fun notifyWidgets() {
+    actual fun notifyWidgets() {
         // WidgetKit reload is triggered from the native widget bridge when the app group is available.
         platform.Foundation.NSNotificationCenter.defaultCenter.postNotificationName("JMComicCuShelfChanged", null)
     }
 
-    override fun clockText(): String {
+    actual fun clockText(): String {
         val formatter = platform.Foundation.NSDateFormatter().apply {
             dateStyle = platform.Foundation.NSDateFormatterNoStyle
             timeStyle = platform.Foundation.NSDateFormatterShortStyle
@@ -177,15 +177,15 @@ actual object AppEnvironment {
 
     private var originalBrightness: Double? = null
 
-    override fun setImmersive(hideBars: Boolean, keepScreenOn: Boolean) {
+    actual fun setImmersive(hideBars: Boolean, keepScreenOn: Boolean) {
         Dispatch.main {
             val app = platform.UIKit.UIApplication.sharedApplication
             app.idleTimerDisabled = keepScreenOn
-            app.setStatusBarHidden(hideBars, withAnimation = true)
+            app.setStatusBarHidden(hideBars, withAnimation = platform.UIKit.UIStatusBarAnimation.UIStatusBarAnimationFade)
         }
     }
 
-    override fun setScreenBrightness(value: Float?) {
+    actual fun setScreenBrightness(value: Float?) {
         Dispatch.main {
             val screen = platform.UIKit.UIScreen.mainScreen
             if (value == null) {
@@ -197,7 +197,7 @@ actual object AppEnvironment {
         }
     }
 
-    override fun freeDiskBytes(path: String): Long {
+    actual fun freeDiskBytes(path: String): Long {
         val attributes = NSFileManager.defaultManager.attributesOfFileSystemForPath(path, error = null) ?: return 0L
         val value = (attributes[NSFileSystemFreeSize] as? Map<*, *>)?.get("NSFileSystemFreeSize") ?: attributes[NSFileSystemFreeSize]
         return (value as? NSNumber)?.longLongValue ?: 0L
@@ -205,10 +205,9 @@ actual object AppEnvironment {
 }
 
 private fun activeWindow(): UIWindow? =
-    platform.UIKit.UIApplication.sharedApplication.windows.firstOrNull { (it as? UIWindow)?.isKeyWindow() == true } as? UIWindow
-        ?: platform.UIKit.UIApplication.sharedApplication.windows.firstOrNull() as? UIWindow
+    platform.UIKit.UIApplication.sharedApplication.windows.firstOrNull() as? UIWindow
 
-private fun activeViewController(): platform.UIKit.UIViewController? {
+internal fun activeViewController(): platform.UIKit.UIViewController? {
     var controller = activeWindow()?.rootViewController
     while (controller?.presentedViewController != null) controller = controller.presentedViewController
     return controller

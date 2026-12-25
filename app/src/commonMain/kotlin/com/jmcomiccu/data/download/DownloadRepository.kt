@@ -52,7 +52,7 @@ class DownloadRepository(
     private val root: Path,
     private val index: TextStore,
     private val scope: CoroutineScope,
-    private val io: CoroutineDispatcher = Dispatchers.IO,
+    private val io: CoroutineDispatcher = Dispatchers.Default,
     private val clock: () -> Long = { com.jmcomiccu.platform.platformCurrentTimeMillis() },
     private val pageConcurrency: () -> Int = { DefaultPageConcurrency },
     private val coverHeaders: Map<String, String> = emptyMap(),

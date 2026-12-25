@@ -2,6 +2,7 @@ package com.jmcomiccu
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.ProvidePlatformConfiguration
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -10,6 +11,7 @@ import com.jmcomiccu.comic.buildImageLoader
 import com.jmcomiccu.comic.installImageLoader
 import com.jmcomiccu.core.AppGraph
 import com.jmcomiccu.data.HomeBackground
+import com.jmcomiccu.data.agreementAccepted
 import com.jmcomiccu.data.LocaleHelper
 import com.jmcomiccu.data.toThemeSettings
 import com.jmcomiccu.feature.main.LaunchRequests
@@ -36,6 +38,7 @@ fun initializeApp() {
     val container = AppGraph.init(appContext)
     LocaleHelper.apply(container.settings.settings.value.language)
     installImageLoader(buildImageLoader(container, appContext.cacheDir))
+    registerPlatformDrawables()
     if (container.settings.settings.value.crashLog) {
         com.jmcomiccu.data.CrashLogger.install(appContext, true)
     }
@@ -49,7 +52,7 @@ fun AppContent() {
     val settings = settingsState.value
     val backgroundSeed = remember { mutableIntStateOf(0) }
     LaunchedEffect(settings.homeBackground) {
-        backgroundSeed.intValue = withContext(Dispatchers.IO) {
+        backgroundSeed.intValue = withContext(Dispatchers.Default) {
             HomeBackground.cachedSeed(appContext, settings.homeBackground)
         }
     }
@@ -65,6 +68,7 @@ fun AppContent() {
             reset = container.settings::resetAppearance,
         )
     }
+    ProvidePlatformConfiguration {
     ZeroTheme(settings.toThemeSettings(backgroundSeed.intValue)) {
         CompositionLocalProvider(
             LocalAppController provides controller,
@@ -80,5 +84,6 @@ fun AppContent() {
                 )
             }
         }
+    }
     }
 }

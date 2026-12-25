@@ -13,7 +13,7 @@ import io.kazusa.jmcomic.core.platform.lastModifiedMillisOrZero
 import io.kazusa.jmcomic.core.platform.listChildren
 import io.kazusa.jmcomic.core.platform.readTextOrNull
 import io.kazusa.jmcomic.core.platform.writeText
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import okio.Path
@@ -83,8 +83,8 @@ object CrashLogger {
         val now = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
         val time = buildString {
             append(now.year.toString().padStart(4, '0')).append('-')
-            append(now.monthNumber.toString().padStart(2, '0')).append('-')
-            append(now.dayOfMonth.toString().padStart(2, '0')).append('_')
+            append((now.month.ordinal + 1).toString().padStart(2, '0')).append('-')
+            append(now.day.toString().padStart(2, '0')).append('_')
             append(now.hour.toString().padStart(2, '0')).append('-')
             append(now.minute.toString().padStart(2, '0')).append('-')
             append(now.second.toString().padStart(2, '0'))

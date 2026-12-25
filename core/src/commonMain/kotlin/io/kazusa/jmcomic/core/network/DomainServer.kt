@@ -87,7 +87,7 @@ class DomainRefresher(
      * 而这一步挡在冷启动的最前面。两个地址托管在不同 CDN 上、下发的是同一份内容，
      * 没有先后之分（官方客户端本身也是从 Server 列表里随机取一个），因此谁先到就用谁。
      */
-    suspend fun refresh(): JmxResult<List<ApiEndpoint>> = withContext(Dispatchers.IO) {
+    suspend fun refresh(): JmxResult<List<ApiEndpoint>> = withContext(Dispatchers.Default) {
         if (serverUrls.isEmpty()) {
             return@withContext JmxResult.Failure(JmxError.Domain("未配置域名服务器"))
         }

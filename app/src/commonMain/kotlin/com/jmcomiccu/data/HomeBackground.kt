@@ -1,7 +1,6 @@
 package com.jmcomiccu.data
 
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.readPixels
 import com.jmcomiccu.platform.AppContext
 import com.jmcomiccu.platform.SyncMap
 import com.jmcomiccu.platform.decodeImageBitmap

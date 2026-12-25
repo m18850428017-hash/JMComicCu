@@ -84,7 +84,7 @@ internal fun JsonObject.toRawMap(): Map<String, Any?> = entries.associate { (key
         is JsonPrimitive -> when {
             value.isString -> value.content
             value.booleanOrNull != null -> value.boolean
-            else -> value.content.toBigDecimalOrNull()
+            else -> value.content.toDoubleOrNull()
         }
         else -> value.toString()
     }

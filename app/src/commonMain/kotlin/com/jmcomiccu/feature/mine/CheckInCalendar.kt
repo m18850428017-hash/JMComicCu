@@ -52,7 +52,7 @@ internal fun CheckInCalendarSheet(
         Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
             val title = listOfNotNull(
                 info?.eventName?.ifBlank { null },
-                stringResource(R.string.checkin_month, today.year, today.monthValue),
+                stringResource(R.string.checkin_month, today.year, today.month.ordinal + 1),
             ).joinToString(" · ")
             Text(text = title, style = ZeroTheme.typography.label, fontWeight = FontWeight.Medium)
             val signed = info?.days.orEmpty().count { it.signed }
@@ -64,9 +64,9 @@ internal fun CheckInCalendarSheet(
             )
             WeekHeader()
             val byDay = info?.days.orEmpty().mapNotNull { day -> day.dayOfMonth?.let { it to day } }.toMap()
-            val first = today.withDayOfMonth(1)
-            val lead = first.dayOfWeek.value - 1
-            val cells = List(lead) { null } + (1..today.lengthOfMonth()).toList()
+            val first = LocalDate(today.year, today.month, 1)
+            val lead = first.dayOfWeek.ordinal
+            val cells = List(lead) { null } + (1..daysInMonth(today)).toList()
             cells.chunked(7).forEach { week ->
                 Row(modifier = Modifier.fillMaxWidth()) {
                     week.forEach { number ->
@@ -76,7 +76,7 @@ internal fun CheckInCalendarSheet(
                                 DayCell(
                                     number = number,
                                     day = day,
-                                    today = number == today.dayOfMonth,
+                                    today = number == today.day,
                                     canMakeUp = day != null && makeUpDate(day) != null,
                                     onClick = { day?.let { confirm = it } },
                                 )
@@ -109,7 +109,7 @@ internal fun CheckInCalendarSheet(
         } else {
             ConfirmDialog(
                 title = stringResource(R.string.checkin_makeup),
-                message = stringResource(R.string.checkin_makeup_message, date.monthValue, date.dayOfMonth),
+                message = stringResource(R.string.checkin_makeup_message, date.month.ordinal + 1, date.day),
                 onDismiss = { confirm = null },
                 onConfirm = {
                     confirm = null
@@ -172,5 +172,14 @@ private fun DayCell(number: Int, day: DailyDay?, today: Boolean, canMakeUp: Bool
                 )
             }
         }
+    }
+}
+
+private fun daysInMonth(date: LocalDate): Int {
+    val month = date.month.ordinal + 1
+    return when (month) {
+        2 -> if ((date.year % 4 == 0 && date.year % 100 != 0) || date.year % 400 == 0) 29 else 28
+        4, 6, 9, 11 -> 30
+        else -> 31
     }
 }

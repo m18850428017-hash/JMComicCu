@@ -60,7 +60,7 @@ fun BackupPage(pad: PaddingValues) {
                     startAction = { PreferenceIcon(SettingIcons.backup) },
                     onClick = {
                         scope.launch {
-                            val path = withContext(Dispatchers.IO) {
+                            val path = withContext(Dispatchers.Default) {
                                 runCatching {
                                     val text = backup.export()
                                     val dir = appContext.filesDir.child("backups").apply { ensureDirectory() }
@@ -84,7 +84,7 @@ fun BackupPage(pad: PaddingValues) {
                     startAction = { PreferenceIcon(SettingIcons.importData) },
                     onClick = {
                         scope.launch {
-                            val text = withContext(Dispatchers.IO) {
+                            val text = withContext(Dispatchers.Default) {
                                 pickDocumentBytes()?.decodeToString()
                             }
                             val preview = text?.let(backup::preview)
@@ -149,8 +149,8 @@ private fun backupFileName(): String {
     val now = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
     return "jmcomiccu-backup-" +
         now.year.toString().padStart(4, '0') +
-        now.monthNumber.toString().padStart(2, '0') +
-        now.dayOfMonth.toString().padStart(2, '0') + "-" +
+        (now.month.ordinal + 1).toString().padStart(2, '0') +
+        now.day.toString().padStart(2, '0') + "-" +
         now.hour.toString().padStart(2, '0') +
         now.minute.toString().padStart(2, '0') + ".json"
 }

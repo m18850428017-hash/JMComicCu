@@ -19,8 +19,8 @@ import kotlinx.serialization.json.Json
 class TasteRepository(
     private val store: TextStore,
     private val scope: CoroutineScope,
-    private val io: CoroutineDispatcher = Dispatchers.IO,
-    private val clock: () -> Long = System::currentTimeMillis,
+    private val io: CoroutineDispatcher = Dispatchers.Default,
+    private val clock: () -> Long = { com.jmcomiccu.platform.platformCurrentTimeMillis() },
     private val saveDelayMillis: Long = 0L,
 ) {
     private val mutable = MutableStateFlow(read())

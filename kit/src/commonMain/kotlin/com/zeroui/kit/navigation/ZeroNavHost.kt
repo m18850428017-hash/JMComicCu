@@ -1,4 +1,7 @@
+@file:OptIn(ExperimentalComposeUiApi::class)
 package com.zeroui.kit.navigation
+
+import androidx.compose.ui.ExperimentalComposeUiApi
 
 import androidx.compose.ui.backhandler.BackHandler
 import androidx.annotation.StringRes

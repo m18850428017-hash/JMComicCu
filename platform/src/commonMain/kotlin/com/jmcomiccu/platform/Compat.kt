@@ -1,6 +1,6 @@
 package com.jmcomiccu.platform
 
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlin.time.TimeSource
 
 import kotlinx.atomicfu.atomic
@@ -25,29 +25,31 @@ class AtomicInt(initial: Int = 0) {
     private val value = atomic(initial)
     fun get(): Int = value.value
     fun set(v: Int) { value.value = v }
-    fun incrementAndGet(): Int = value.incrementAndGet()
-    fun decrementAndGet(): Int = value.decrementAndGet()
-    fun addAndGet(delta: Int): Int = value.addAndGet(delta)
-    fun getAndSet(v: Int): Int = value.getAndSet(v)
+    fun incrementAndGet(): Int { while (true) { val cur = value.value; if (value.compareAndSet(cur, cur + 1)) return cur + 1 } }
+    fun decrementAndGet(): Int { while (true) { val cur = value.value; if (value.compareAndSet(cur, cur - 1)) return cur - 1 } }
+    fun addAndGet(delta: Int): Int { while (true) { val cur = value.value; if (value.compareAndSet(cur, cur + delta)) return cur + delta } }
+    fun getAndSet(v: Int): Int { while (true) { val cur = value.value; if (value.compareAndSet(cur, v)) return cur } }
     fun compareAndSet(expect: Int, update: Int): Boolean = value.compareAndSet(expect, update)
+    fun updateAndGet(f: (Int) -> Int): Int { while (true) { val cur = value.value; val next = f(cur); if (value.compareAndSet(cur, next)) return next } }
 }
 
 class AtomicLong(initial: Long = 0L) {
     private val value = atomic(initial)
     fun get(): Long = value.value
     fun set(v: Long) { value.value = v }
-    fun incrementAndGet(): Long = value.incrementAndGet()
-    fun decrementAndGet(): Long = value.decrementAndGet()
-    fun addAndGet(delta: Long): Long = value.addAndGet(delta)
-    fun getAndSet(v: Long): Long = value.getAndSet(v)
+    fun incrementAndGet(): Long { while (true) { val cur = value.value; if (value.compareAndSet(cur, cur + 1)) return cur + 1 } }
+    fun decrementAndGet(): Long { while (true) { val cur = value.value; if (value.compareAndSet(cur, cur - 1)) return cur - 1 } }
+    fun addAndGet(delta: Long): Long { while (true) { val cur = value.value; if (value.compareAndSet(cur, cur + delta)) return cur + delta } }
+    fun getAndSet(v: Long): Long { while (true) { val cur = value.value; if (value.compareAndSet(cur, v)) return cur } }
     fun compareAndSet(expect: Long, update: Long): Boolean = value.compareAndSet(expect, update)
+    fun updateAndGet(f: (Long) -> Long): Long { while (true) { val cur = value.value; val next = f(cur); if (value.compareAndSet(cur, next)) return next } }
 }
 
 class AtomicBoolean(initial: Boolean = false) {
     private val value = atomic(initial)
     fun get(): Boolean = value.value
     fun set(v: Boolean) { value.value = v }
-    fun getAndSet(v: Boolean): Boolean = value.getAndSet(v)
+    fun getAndSet(v: Boolean): Boolean { while (true) { val cur = value.value; if (value.compareAndSet(cur, v)) return cur } }
     fun compareAndSet(expect: Boolean, update: Boolean): Boolean = value.compareAndSet(expect, update)
 }
 
@@ -55,9 +57,9 @@ class AtomicReference<T>(initial: T) {
     private val value = atomic(initial)
     fun get(): T = value.value
     fun set(v: T) { value.value = v }
-    fun getAndSet(v: T): T = value.getAndSet(v)
+    fun getAndSet(v: T): T { while (true) { val cur = value.value; if (value.compareAndSet(cur, v)) return cur } }
     fun compareAndSet(expect: T, update: T): Boolean = value.compareAndSet(expect, update)
-    fun updateAndGet(f: (T) -> T): T = value.updateAndGet(f)
+    fun updateAndGet(f: (T) -> T): T { while (true) { val cur = value.value; val next = f(cur); if (value.compareAndSet(cur, next)) return next } }
 }
 
 /** A small thread-safe map with the subset of ConcurrentHashMap used by the app. */
@@ -74,7 +76,9 @@ class SyncMap<K, V>(initial: Map<K, V> = emptyMap()) {
     operator fun set(key: K, value: V) { synchronized(lock) { map[key] = value } }
     fun put(key: K, value: V): V? = synchronized(lock) { map.put(key, value) }
     fun remove(key: K): V? = synchronized(lock) { map.remove(key) }
-    fun remove(key: K, value: V): Boolean = synchronized(lock) { map.remove(key, value) }
+    fun remove(key: K, value: V): Boolean = synchronized(lock) {
+        if (map.containsKey(key) && map[key] == value) { map.remove(key); true } else false
+    }
     fun containsKey(key: K): Boolean = synchronized(lock) { map.containsKey(key) }
     fun putIfAbsent(key: K, value: V): V? = synchronized(lock) {
         val existing = map[key]
@@ -120,7 +124,7 @@ enum class TimeUnit {
 fun secureRandomString(length: Int): String {
     val chars = "abcdefghijklmnopqrstuvwxyz0123456789"
     val bytes = secureRandomBytesCompat(length)
-    return buildString(length) { bytes.forEach { append(chars[(it.toInt() and 0x7F) % chars.size]) } }
+    return buildString(length) { bytes.forEach { append(chars[(it.toInt() and 0x7F) % chars.length]) } }
 }
 
 expect fun secureRandomBytesCompat(size: Int): ByteArray

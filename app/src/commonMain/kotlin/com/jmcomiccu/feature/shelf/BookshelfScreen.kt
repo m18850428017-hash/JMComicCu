@@ -1,4 +1,7 @@
+@file:OptIn(ExperimentalComposeUiApi::class)
 package com.jmcomiccu.feature.shelf
+
+import androidx.compose.ui.ExperimentalComposeUiApi
 
 import com.jmcomiccu.platform.platformCurrentTimeMillis
 import com.jmcomiccu.platform.platformNanoTime
@@ -426,7 +429,7 @@ fun ShelfGroupsScreen(onBack: () -> Unit) {
     val exporter = object {
         fun launch(fileName: String) {
             scope.launch {
-                val path = withContext(Dispatchers.IO) {
+                val path = withContext(Dispatchers.Default) {
                     runCatching {
                         val text = bookshelf.exportJson()
                         val dir = com.jmcomiccu.platform.appContext.filesDir.child("exports").apply { ensureDirectory() }
@@ -447,7 +450,7 @@ fun ShelfGroupsScreen(onBack: () -> Unit) {
     val importer = object {
         fun launch(mimeTypes: Array<String>) {
             scope.launch {
-                val text = withContext(Dispatchers.IO) {
+                val text = withContext(Dispatchers.Default) {
                     runCatching { com.jmcomiccu.platform.pickDocumentBytes()?.decodeToString() }.getOrNull()
                 }
                 val added = text?.let(bookshelf::importJson)

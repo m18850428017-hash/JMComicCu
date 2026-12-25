@@ -1,4 +1,7 @@
+@file:OptIn(ExperimentalComposeUiApi::class)
 package com.jmcomiccu.feature.main
+
+import androidx.compose.ui.ExperimentalComposeUiApi
 
 import com.jmcomiccu.platform.platformCurrentTimeMillis
 import com.jmcomiccu.platform.platformNanoTime

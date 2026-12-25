@@ -28,6 +28,9 @@ kotlin {
             implementation(libs.kotlinx.datetime)
             implementation(libs.okio)
             implementation(libs.ktor.client.core)
+            implementation(libs.materialkolor.utilities)
+            implementation(libs.kyant.shapes)
+            implementation(libs.cryptography.core)
             implementation(libs.coil.compose)
             implementation(libs.coil.network.core)
             implementation(libs.androidx.lifecycle.runtime.compose)
@@ -36,6 +39,7 @@ kotlin {
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
+            implementation(libs.cryptography.provider.apple)
         }
     }
 }

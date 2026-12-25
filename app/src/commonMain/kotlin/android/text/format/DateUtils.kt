@@ -52,8 +52,8 @@ object DateUtils {
         val date = Instant.fromEpochMilliseconds(millis).toLocalDateTime(TimeZone.currentSystemDefault()).date
         return buildString {
             append(date.year.toString().padStart(4, '0')).append('-')
-            append(date.monthNumber.toString().padStart(2, '0')).append('-')
-            append(date.dayOfMonth.toString().padStart(2, '0'))
+            append((date.month.ordinal + 1).toString().padStart(2, '0')).append('-')
+            append(date.day.toString().padStart(2, '0'))
         }
     }
 
@@ -61,8 +61,8 @@ object DateUtils {
         val time = Instant.fromEpochMilliseconds(millis).toLocalDateTime(TimeZone.currentSystemDefault())
         return buildString {
             append(time.year.toString().padStart(4, '0')).append('-')
-            append(time.monthNumber.toString().padStart(2, '0')).append('-')
-            append(time.dayOfMonth.toString().padStart(2, '0')).append(' ')
+            append((time.month.ordinal + 1).toString().padStart(2, '0')).append('-')
+            append(time.day.toString().padStart(2, '0')).append(' ')
             append(time.hour.toString().padStart(2, '0')).append(':')
             append(time.minute.toString().padStart(2, '0'))
         }

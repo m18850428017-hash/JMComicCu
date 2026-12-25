@@ -417,7 +417,7 @@ object TasteModel {
     private fun normal(random: Random): Double {
         val u1 = random.nextDouble().coerceAtLeast(1e-12)
         val u2 = random.nextDouble()
-        return sqrt(-2.0 * ln(u1)) * kotlin.math.cos(2 * Math.PI * u2)
+        return sqrt(-2.0 * ln(u1)) * kotlin.math.cos(2 * kotlin.math.PI * u2)
     }
 
     private fun Map<String, Weighted>.plusWeights(
@@ -451,9 +451,7 @@ object TitleKeywords {
     private val Separators = Regex("""[()（）|｜/／、,，&＆]+|\s+[x×]\s+""")
     private const val MaxKeywords = 8
     private const val CacheLimit = 4_000
-    private val cache = object : LinkedHashMap<String, List<String>>(256, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<String>>?): Boolean = size > CacheLimit
-    }
+    private val cache = linkedMapOf<String, List<String>>()
 
     /** [title] without bracketed parts and alternate titles after a bar. */
     fun plain(title: String): String =
@@ -471,7 +469,10 @@ object TitleKeywords {
             }
         }
         val result = words.take(MaxKeywords)
-        platformSync(cache) { cache[title] = result }
+        platformSync(cache) {
+            cache[title] = result
+            while (cache.size > CacheLimit) cache.remove(cache.keys.first())
+        }
         return result
     }
 }

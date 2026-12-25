@@ -49,7 +49,7 @@ class CheckInRepository(
     private val autoStore: TextStore,
     private val scope: CoroutineScope,
     private val today: () -> LocalDate = { todayLocalDate() },
-    private val clock: () -> Long = System::currentTimeMillis,
+    private val clock: () -> Long = { com.jmcomiccu.platform.platformCurrentTimeMillis() },
 ) {
     private val state = MutableStateFlow(CheckInState())
     private var loadJob: Job? = null
@@ -98,8 +98,8 @@ class CheckInRepository(
         if (day.signed) return null
         val number = day.dayOfMonth ?: return null
         val now = today()
-        if (number < 1 || number >= now.dayOfMonth) return null
-        return now.withDayOfMonth(number)
+        if (number < 1 || number >= now.day) return null
+        return LocalDate(now.year, now.month, number)
     }
 
     /** Checks in for a past unsigned [day] of the event. */

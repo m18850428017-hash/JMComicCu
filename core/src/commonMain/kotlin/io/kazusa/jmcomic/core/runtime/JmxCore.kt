@@ -200,7 +200,7 @@ class JmxCore private constructor(
             )
             // 后台校验与后台域名刷新共用：SupervisorJob 保证一个任务失败不牵连其他，
             // 生命周期与 JmxCore 相同（单例，随进程结束）。
-            val backgroundScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+            val backgroundScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
             val responseCache = config.responseCacheDirectory?.let { JsonResponseCache(directory = it) }
             val apiClient = JmxApiClient(
                 httpClient = httpClient,

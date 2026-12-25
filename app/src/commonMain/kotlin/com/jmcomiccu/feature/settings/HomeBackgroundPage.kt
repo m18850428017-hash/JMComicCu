@@ -101,7 +101,7 @@ internal fun HomeBackgroundPage(pad: PaddingValues, toast: (String) -> Unit) {
 
     var historyVersion by remember { mutableIntStateOf(0) }
     val history by produceState(emptyList<Path>(), historyVersion) {
-        value = withContext(Dispatchers.IO) { HomeBackground.history(context) }
+        value = withContext(Dispatchers.Default) { HomeBackground.history(context) }
     }
     var pendingDelete by remember { mutableStateOf<Path?>(null) }
 
@@ -110,8 +110,8 @@ internal fun HomeBackgroundPage(pad: PaddingValues, toast: (String) -> Unit) {
         if (!importing) {
             importing = true
             scope.launch {
-                val bytes = withContext(Dispatchers.IO) { pickImageBytes() }
-                val name = if (bytes == null) null else withContext(Dispatchers.IO) {
+                val bytes = withContext(Dispatchers.Default) { pickImageBytes() }
+                val name = if (bytes == null) null else withContext(Dispatchers.Default) {
                     HomeBackground.import(context, bytes, keep = latest.homeBackground)
                 }
                 importing = false
@@ -209,7 +209,7 @@ internal fun HomeBackgroundPage(pad: PaddingValues, toast: (String) -> Unit) {
                     if (file.name != current) {
                         controller.setHomeBackground(file.name)
                         scope.launch {
-                            withContext(Dispatchers.IO) { HomeBackground.touch(context, file.name) }
+                            withContext(Dispatchers.Default) { HomeBackground.touch(context, file.name) }
                             historyVersion++
                         }
                     }
@@ -230,7 +230,7 @@ internal fun HomeBackgroundPage(pad: PaddingValues, toast: (String) -> Unit) {
                 pendingDelete = null
                 if (inUse) controller.setHomeBackground("")
                 scope.launch {
-                    withContext(Dispatchers.IO) { HomeBackground.delete(context, file.name) }
+                    withContext(Dispatchers.Default) { HomeBackground.delete(context, file.name) }
                     historyVersion++
                 }
             }
@@ -322,7 +322,7 @@ private fun HistoryThumb(
     val primary = MiuixTheme.colorScheme.primary
     val shape = RoundedCornerShape(12.dp)
     val thumb by produceState<ImageBitmap?>(null, file.toString()) {
-        value = withContext(Dispatchers.IO) { file.readBytesOrNull()?.let { decodeImageBitmap(it, 360) } }
+        value = withContext(Dispatchers.Default) { file.readBytesOrNull()?.let { decodeImageBitmap(it, 360) } }
     }
     Box(
         modifier = modifier

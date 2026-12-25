@@ -602,7 +602,7 @@ private fun CheckInCard(
                 state.error != null -> TextButton(text = stringResource(R.string.retry), onClick = onRetry)
             }
         }
-        val days = if (signedIn) recentDays(info?.days.orEmpty(), todayLocalDate().dayOfMonth) else emptyList()
+        val days = if (signedIn) recentDays(info?.days.orEmpty(), todayLocalDate().day) else emptyList()
         if (days.isNotEmpty()) {
             Spacer(Modifier.height(14.dp))
             Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {

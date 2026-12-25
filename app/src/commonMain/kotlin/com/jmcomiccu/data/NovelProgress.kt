@@ -1,5 +1,7 @@
 package com.jmcomiccu.data
 
+import com.jmcomiccu.platform.platformSync
+
 import androidx.compose.runtime.Immutable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,12 +30,13 @@ class NovelProgressRepository(private val store: TextStore, private val limit: I
     fun position(novelId: String): NovelPosition? = mutable.value.firstOrNull { it.novelId == novelId }
 
     /** Stores [position] as the newest entry of its novel. */
-    @Synchronized
     fun record(position: NovelPosition) {
-        if (mutable.value.firstOrNull() == position) return
-        val next = (listOf(position) + mutable.value.filterNot { it.novelId == position.novelId }).take(limit)
-        mutable.value = next
-        store.write(Json.encodeToString(Serializer, next))
+        platformSync(this) {
+            if (mutable.value.firstOrNull() == position) return@platformSync
+            val next = (listOf(position) + mutable.value.filterNot { it.novelId == position.novelId }).take(limit)
+            mutable.value = next
+            store.write(Json.encodeToString(Serializer, next))
+        }
     }
 
     private fun decode(text: String?): List<NovelPosition> =

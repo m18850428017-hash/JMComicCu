@@ -58,7 +58,7 @@ object AppearanceCode {
             extras = settings.extras,
             colorSpec = settings.colorSpec,
         )
-        val bytes = json.encodeToString(Payload.serializer(), payload).toByteArray()
+        val bytes = json.encodeToString(Payload.serializer(), payload).encodeToByteArray()
         return Prefix + UrlSafe.encode(bytes)
     }
 

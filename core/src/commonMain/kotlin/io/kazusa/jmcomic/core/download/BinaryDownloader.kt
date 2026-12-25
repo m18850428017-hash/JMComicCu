@@ -54,7 +54,7 @@ class BinaryDownloader(
     private val imageHostRegistry: ImageHostRegistry? = null
 ) : Downloader {
     override suspend fun download(request: DownloadRequest, sink: ByteSink): JmxResult<DownloadResult> =
-        withContext(Dispatchers.IO) {
+        withContext(Dispatchers.Default) {
             val observer = request.observer
             observer.onEvent(DownloadEvent.Started(request.url))
             // 中间态一律不外泄：每个候补内部都会发自己的 Started/Failed/Completed，

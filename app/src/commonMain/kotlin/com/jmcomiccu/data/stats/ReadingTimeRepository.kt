@@ -155,7 +155,7 @@ class ReadingTimeRepository(
         if (scope == null) {
             store.write(encode(mutable.value))
         } else {
-            scope.launch(Dispatchers.IO) { writeLock.withLock { store.write(encode(mutable.value)) } }
+            scope.launch(Dispatchers.Default) { writeLock.withLock { store.write(encode(mutable.value)) } }
         }
     }
 

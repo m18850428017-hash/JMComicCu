@@ -38,7 +38,7 @@ fun rememberHomeBackground(): ImageBitmap? {
     val blur = LocalAppearanceExtras.current.bgBlur
     val key = "$name#$blur"
     val bitmap by produceState(HomeBackgroundCache.peek(key), key) {
-        value = HomeBackgroundCache.peek(key) ?: if (name.isEmpty()) null else withContext(Dispatchers.IO) {
+        value = HomeBackgroundCache.peek(key) ?: if (name.isEmpty()) null else withContext(Dispatchers.Default) {
             HomeBackground.file(context, name)
                 ?.let { com.jmcomiccu.platform.decodeImageBitmap(it.readBytesOrNull() ?: ByteArray(0), 2048) }
                 ?.let { if (blur > 0) com.jmcomiccu.platform.blurImageBitmap(it, blur) ?: it else it }

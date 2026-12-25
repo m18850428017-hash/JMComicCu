@@ -26,6 +26,7 @@ import io.ktor.http.HttpMethod
 import io.ktor.websocket.CloseReason
 import io.ktor.websocket.Frame
 import io.ktor.websocket.close
+import io.ktor.websocket.readReason
 import io.ktor.websocket.readText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -46,10 +47,9 @@ class MediaType private constructor(val value: String) {
     override fun toString(): String = value
     companion object {
         fun parse(value: String): MediaType? = value.trim().takeIf { it.contains('/') }?.let { MediaType(it) }
+        fun String.toMediaType(): MediaType = parse(this) ?: parse("application/octet-stream")!!
     }
 }
-
-fun String.toMediaType(): MediaType = MediaType.parse(this) ?: MediaType.parse("application/octet-stream")!!
 
 abstract class RequestBody {
     abstract fun contentType(): MediaType?
@@ -63,14 +63,14 @@ abstract class RequestBody {
             }
 
         fun String.toRequestBody(contentType: MediaType? = null): RequestBody =
-            toByteArray(Charsets.UTF_8).toRequestBody(contentType)
+            encodeToByteArray().toRequestBody(contentType)
     }
 }
 
 class FormBody private constructor(private val values: List<Pair<String, String>>) : RequestBody() {
     override fun contentType(): MediaType = MediaType.parse("application/x-www-form-urlencoded")!!
     override fun bytes(): ByteArray =
-        values.joinToString("&") { (k, v) -> "${urlEncode(k)}=${urlEncode(v)}" }.toByteArray(Charsets.UTF_8)
+        values.joinToString("&") { (k, v) -> "${percentEncode(k)}=${percentEncode(v)}" }.encodeToByteArray()
 
     class Builder {
         private val values = mutableListOf<Pair<String, String>>()
@@ -211,7 +211,7 @@ class HttpUrl internal constructor(
 }
 
 private fun percentEncode(value: String): String {
-    val bytes = value.toByteArray(Charsets.UTF_8)
+    val bytes = value.encodeToByteArray()
     val out = StringBuilder(bytes.size * 3)
     for (b in bytes) {
         val c = b.toInt() and 0xFF
@@ -335,7 +335,7 @@ class Request private constructor(
 
     fun newBuilder(): Builder = Builder(this)
 
-    class Builder internal constructor(request: Request? = null) {
+    class Builder constructor(request: Request? = null) {
         private var url: HttpUrl? = request?.url
         private var method: String = request?.method ?: "GET"
         private val headers = mutableListOf<Pair<String, String>>()
@@ -484,7 +484,7 @@ class OkHttpClient private constructor(
         return webSocket
     }
 
-    class Builder internal constructor(base: OkHttpClient? = null) {
+    class Builder constructor(base: OkHttpClient? = null) {
         private var connectTimeoutMillis = base?.connectTimeoutMillis ?: 10_000L
         private var readTimeoutMillis = base?.readTimeoutMillis ?: 10_000L
         private var writeTimeoutMillis = base?.writeTimeoutMillis ?: 10_000L
@@ -630,8 +630,8 @@ private suspend fun performNetwork(client: OkHttpClient, request: Request): Resp
         throw mapNetworkException(error)
     }
     val headers = mutableListOf<Pair<String, String>>()
-    httpResponse.headers.forEach { name, values ->
-        values.forEach { value -> headers += name to value }
+    httpResponse.headers.entries().forEach { entry ->
+        entry.value.forEach { value -> headers += entry.key to value }
     }
     val status = httpResponse.status.value
     val contentType = headers.lastOrNull { it.first.equals("Content-Type", ignoreCase = true) }?.second
@@ -723,9 +723,16 @@ private class WebSocketImpl(
     fun connect() {
         scope.launch {
             try {
-                client.ktor.webSocket(urlString = request.url.toString()) {
+                val socketUrl = request.url.toString()
+                    .replaceFirst("https://", "wss://")
+                    .replaceFirst("http://", "ws://")
+                client.ktor.webSocket(
+                    urlString = socketUrl,
+                    request = {
+                        request.headers.forEach { (name, value) -> header(name, value) }
+                    },
+                ) {
                     session = this
-                    request.headers.forEach { (name, value) -> header(name, value) }
                     listener.onOpen(this@WebSocketImpl, null)
                     val reader = launch {
                         try {
@@ -733,9 +740,9 @@ private class WebSocketImpl(
                                 when (frame) {
                                     is Frame.Text -> listener.onMessage(this@WebSocketImpl, frame.readText())
                                     is Frame.Close -> {
-                                        val closeReason = frame.closeReason
+                                        val closeReason = frame.readReason()
                                         val code = closeReason?.code?.toInt() ?: 1000
-                                        val reason = closeReason?.message ?: frame.reason.orEmpty()
+                                        val reason = closeReason?.message ?: ""
                                         listener.onClosing(this@WebSocketImpl, code, reason)
                                         listener.onClosed(this@WebSocketImpl, code, reason)
                                         close(CloseReason(CloseReason.Codes.NORMAL, ""))
@@ -747,7 +754,8 @@ private class WebSocketImpl(
                         }
                     }
                     val writer = launch {
-                        for (text in outgoing) {
+                        while (true) {
+                            val text = this@WebSocketImpl.outgoing.receiveCatching().getOrNull() ?: break
                             send(Frame.Text(text))
                         }
                     }

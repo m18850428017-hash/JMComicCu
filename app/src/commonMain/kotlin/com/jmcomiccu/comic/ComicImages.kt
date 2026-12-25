@@ -16,6 +16,7 @@ import coil3.fetch.SourceFetchResult
 import coil3.network.NetworkHeaders
 import coil3.network.httpHeaders
 import coil3.request.ImageRequest
+import coil3.request.crossfade
 import coil3.request.Options
 import coil3.size.Dimension
 import coil3.size.Size
@@ -92,7 +93,7 @@ private class ScrambledDecoder(
     private val options: Options,
     private val plan: ImagePlan,
 ) : Decoder {
-    override suspend fun decode(): DecodeResult = withContext(Dispatchers.IO) {
+    override suspend fun decode(): DecodeResult = withContext(Dispatchers.Default) {
         val bytes = source.source().use { it.readByteArray() }
         val requested = options.size.width.pxOrElse { 0 }
         val bitmap = decodeScrambledCoilBitmap(bytes, plan.segmentCount, requested)
@@ -116,7 +117,7 @@ class NetworkImageFetcher(
     private val url: String,
     private val headers: NetworkHeaders,
 ) : Fetcher {
-    override suspend fun fetch(): FetchResult? = withContext(Dispatchers.IO) {
+    override suspend fun fetch(): FetchResult? = withContext(Dispatchers.Default) {
         val builder = Request.Builder().url(url).get()
         headers.asMap().forEach { (name, values) ->
             values.forEachIndexed { index, value ->

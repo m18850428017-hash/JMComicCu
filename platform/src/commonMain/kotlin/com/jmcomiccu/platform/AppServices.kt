@@ -85,4 +85,5 @@ expect suspend fun pickImageBytes(): ByteArray?
 expect suspend fun pickDocumentBytes(): ByteArray?
 
 /** Saves image bytes to the photo library. */
-expect fun saveImageToPhotos(bytes: ByteArray): Boolean
+expect suspend fun saveImageToPhotos(bytes: ByteArray): Boolean
+expect fun loadBundledResource(name: String, extension: String): ByteArray?

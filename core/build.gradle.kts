@@ -18,6 +18,7 @@ kotlin {
             implementation(libs.okio)
             implementation(libs.kotlinx.io.core)
             implementation(libs.ktor.client.core)
+            implementation(libs.ktor.client.encoding)
             implementation(libs.ktor.client.websockets)
             implementation(libs.cryptography.core)
         }

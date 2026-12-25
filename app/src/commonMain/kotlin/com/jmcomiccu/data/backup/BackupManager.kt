@@ -60,7 +60,7 @@ class BackupManager(
     private val history: ReadingHistoryRepository,
     private val taste: TasteRepository,
     private val appVersion: String,
-    private val clock: () -> Long = System::currentTimeMillis,
+    private val clock: () -> Long = { com.jmcomiccu.platform.platformCurrentTimeMillis() },
     private val readingTime: ReadingTimeRepository? = null,
 ) {
     /** Backup of the current data as JSON text. */

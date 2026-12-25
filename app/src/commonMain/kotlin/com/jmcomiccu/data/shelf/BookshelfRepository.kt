@@ -78,7 +78,7 @@ class BookshelfRepository(
     private val source: ComicSource,
     private val store: TextStore,
     private val scope: CoroutineScope,
-    private val clock: () -> Long = System::currentTimeMillis,
+    private val clock: () -> Long = { com.jmcomiccu.platform.platformCurrentTimeMillis() },
     private val concurrency: Int = DefaultConcurrency,
     private val requestGapMillis: Long = DefaultRequestGapMillis,
 ) {

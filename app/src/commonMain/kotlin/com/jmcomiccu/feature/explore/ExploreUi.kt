@@ -174,7 +174,13 @@ fun <T> LoadableContent(state: Loadable<T>, padding: PaddingValues, onRetry: () 
         targetState = state,
         modifier = Modifier.fillMaxSize(),
         transitionSpec = { fadeIn(tween(FadeMillis)) togetherWith fadeOut(tween(FadeMillis / 2)) using null },
-        contentKey = { it.javaClass },
+        contentKey = { state ->
+            when (state) {
+                Loadable.Loading -> "loading"
+                is Loadable.Failed -> "failed"
+                is Loadable.Ready -> "ready"
+            }
+        },
         label = "loadable",
     ) { current ->
         when (current) {

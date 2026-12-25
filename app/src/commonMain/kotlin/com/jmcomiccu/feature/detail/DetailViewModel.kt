@@ -54,7 +54,7 @@ class DetailViewModel(
     history: ReadingHistoryRepository,
     private val albumId: String,
     private val taste: TasteRepository? = null,
-    private val clock: () -> Long = System::currentTimeMillis,
+    private val clock: () -> Long = { com.jmcomiccu.platform.platformCurrentTimeMillis() },
 ) : ViewModel() {
     private val state = MutableStateFlow(DetailUiState())
     private val events = Channel<DetailEvent>(Channel.BUFFERED)
