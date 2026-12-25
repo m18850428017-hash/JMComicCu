@@ -29,10 +29,10 @@ w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:16:25: 'val
 w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:17:25: 'val material3: String' is deprecated. Specify dependency directly.
 w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:18:25: 'val ui: String' is deprecated. Specify dependency directly.
 
-> Task :platform:kmpPartiallyResolvedDependenciesChecker
 > Task :core:kmpPartiallyResolvedDependenciesChecker
-> Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform:kmpPartiallyResolvedDependenciesChecker
 > Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :kit:checkIosArm64MainComposeLibrariesCompatibility
 > Task :kit:kmpPartiallyResolvedDependenciesChecker
 > Task :kit:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -80,33 +80,33 @@ Please align Skiko dependencies to the same version. If possible, avoid direct S
 > Task :app:kmpPartiallyResolvedDependenciesChecker
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 
-> Task :platform:downloadKotlinNativeDistribution
+> Task :core:downloadKotlinNativeDistribution
 Kotlin/Native bundle directory /home/runner/.konan/kotlin-native-prebuilt-linux-x86_64-2.4.21 is not empty. Native bundle files will be overwritten.
 
+> Task :platform:downloadKotlinNativeDistribution
 > Task :app:downloadKotlinNativeDistribution
 > Task :kit:downloadKotlinNativeDistribution
-> Task :core:downloadKotlinNativeDistribution
 > Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
 > Task :app:generateResourceAccessorsForAppleMain SKIPPED
-> Task :app:generateResourceAccessorsForCommonMain SKIPPED
-> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
-> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
 > Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :app:generateResourceAccessorsForCommonMain SKIPPED
 > Task :app:generateComposeResClass SKIPPED
 > Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
-> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
 > Task :app:generateResourceAccessorsForIosMain SKIPPED
+> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
 > Task :app:generateResourceAccessorsForNativeMain SKIPPED
 > Task :app:generateActualResourceCollectorsForIosArm64Main SKIPPED
 > Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
@@ -144,7 +144,7 @@ w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jm
 w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:57:64 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
 w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:60:49 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
 w: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateTimeCompat.kt:9:65 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798218352052.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798222362490.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
@@ -154,6 +154,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 32s
+BUILD SUCCESSFUL in 1m 55s
 17 actionable tasks: 17 executed
 Configuration cache entry stored.
