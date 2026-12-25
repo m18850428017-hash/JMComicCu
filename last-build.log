@@ -1,0 +1,62 @@
+Downloading https://services.gradle.org/distributions/gradle-9.9.3-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%............80%.............90%.............100%
+
+Welcome to Gradle 9.9.3!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.3/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: :platform:compileKotlinMetadata :core:compileKotlinMetadata :kit:compileKotlinMetadata :app:compileKotlinMetadata
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:22:36: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:23:36: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:24:36: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:25:36: 'val ui: String' is deprecated. Specify dependency directly.
+
+> Configure project :app
+w: ⚠️ Native task 'iosSimulatorArm64Test' is disabled
+Task 'iosSimulatorArm64Test' for target 'ios_simulator_arm64' cannot run on the current host (linux-x86_64).
+Reason: simulator tests require macOS
+Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.
+
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:15:25: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:16:25: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:17:25: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:18:25: 'val ui: String' is deprecated. Specify dependency directly.
+
+> Task :kit:generateComposeResClass SKIPPED
+> Task :kit:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :kit:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kit:kmpPartiallyResolvedDependenciesChecker
+> Task :kit:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kit:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :kit:generateResourceAccessorsForCommonMain SKIPPED
+> Task :kit:compileKotlinMetadata SKIPPED
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :platform:kmpPartiallyResolvedDependenciesChecker
+> Task :app:kmpPartiallyResolvedDependenciesChecker
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :core:compileKotlinMetadata SKIPPED
+> Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform:compileKotlinMetadata SKIPPED
+> Task :app:generateComposeResClass SKIPPED
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :app:generateResourceAccessorsForCommonMain SKIPPED
+> Task :app:compileKotlinMetadata SKIPPED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798201313086.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 57s
+4 actionable tasks: 4 executed
+Configuration cache entry stored.
