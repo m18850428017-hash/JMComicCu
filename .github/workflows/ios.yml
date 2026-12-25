@@ -1,4 +1,4 @@
-# CI macos-26-intel build publish
+# CI fixes cookies status smoothness
 name: Build iOS IPA
 
 on:
@@ -110,8 +110,13 @@ jobs:
 
       - name: Generate Xcode project
         run: |
-          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
-          cd iosApp && xcodegen generate
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/xcodegen" "$RUNNER_TEMP/xcodegen.zip"
+          curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen"
+          XCODEGEN="$RUNNER_TEMP/xcodegen/xcodegen/bin/xcodegen"
+          chmod +x "$XCODEGEN"
+          cd iosApp && "$XCODEGEN" generate
 
       - name: Archive unsigned app
         run: |
