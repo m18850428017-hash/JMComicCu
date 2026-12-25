@@ -1,9 +1,6 @@
 package com.jmcomiccu.feature.settings
 
 import com.zeroui.kit.theme.CardMaterial
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -39,7 +36,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -49,6 +45,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jmcomiccu.R
 import com.jmcomiccu.data.HomeBackground
+import com.jmcomiccu.platform.decodeImageBitmap
+import com.jmcomiccu.platform.pickImageBytes
+import io.kazusa.jmcomic.core.platform.readBytesOrNull
+import okio.Path
 import com.jmcomiccu.core.vector
 import com.zeroui.kit.theme.isMaterial
 import com.zeroui.kit.glass.isLiquidGlassSupported
@@ -69,7 +69,6 @@ import com.zeroui.kit.components.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Ok
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import java.io.File
 import kotlin.math.abs
 
 private val DimLevels = listOf(0, 20, 40, 60)
@@ -101,24 +100,26 @@ internal fun HomeBackgroundPage(pad: PaddingValues, toast: (String) -> Unit) {
     var importing by remember { mutableStateOf(false) }
 
     var historyVersion by remember { mutableIntStateOf(0) }
-    val history by produceState(emptyList<File>(), historyVersion) {
+    val history by produceState(emptyList<Path>(), historyVersion) {
         value = withContext(Dispatchers.IO) { HomeBackground.history(context) }
     }
-    var pendingDelete by remember { mutableStateOf<File?>(null) }
+    var pendingDelete by remember { mutableStateOf<Path?>(null) }
 
     val importFailed = stringResource(R.string.home_bg_import_failed)
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        importing = true
-        scope.launch {
-            val name = withContext(Dispatchers.IO) {
-                HomeBackground.import(context, uri, keep = latest.homeBackground)
-            }
-            importing = false
-            if (name == null) toast(importFailed)
-            else {
-                latest.setHomeBackground(name)
-                historyVersion++
+    val picker = {
+        if (!importing) {
+            importing = true
+            scope.launch {
+                val bytes = withContext(Dispatchers.IO) { pickImageBytes() }
+                val name = if (bytes == null) null else withContext(Dispatchers.IO) {
+                    HomeBackground.import(context, bytes, keep = latest.homeBackground)
+                }
+                importing = false
+                if (name == null) toast(importFailed)
+                else {
+                    latest.setHomeBackground(name)
+                    historyVersion++
+                }
             }
         }
     }
@@ -140,9 +141,7 @@ internal fun HomeBackgroundPage(pad: PaddingValues, toast: (String) -> Unit) {
                     startAction = { PreferenceIcon(SettingIcons.homeBackground) },
                     summary = stringResource(if (importing) R.string.home_bg_importing else R.string.home_bg_pick_sub),
                     onClick = {
-                        if (!importing) {
-                            picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                        }
+                        picker()
                     }
                 )
                 AnimatedVisibility(visible = current.isNotEmpty()) {
@@ -241,10 +240,10 @@ internal fun HomeBackgroundPage(pad: PaddingValues, toast: (String) -> Unit) {
 
 @Composable
 private fun HistoryCard(
-    history: List<File>,
+    history: List<Path>,
     current: String,
-    onApply: (File) -> Unit,
-    onDelete: (File) -> Unit,
+    onApply: (Path) -> Unit,
+    onDelete: (Path) -> Unit,
 ) {
     Card(
         modifier = Modifier
@@ -313,7 +312,7 @@ private fun HistoryCard(
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun HistoryThumb(
-    file: File,
+    file: Path,
     selected: Boolean,
     ratio: Float,
     onClick: () -> Unit,
@@ -322,8 +321,8 @@ private fun HistoryThumb(
 ) {
     val primary = MiuixTheme.colorScheme.primary
     val shape = RoundedCornerShape(12.dp)
-    val thumb by produceState<ImageBitmap?>(null, file.path) {
-        value = withContext(Dispatchers.IO) { HomeBackground.decode(file, 360)?.asImageBitmap() }
+    val thumb by produceState<ImageBitmap?>(null, file.toString()) {
+        value = withContext(Dispatchers.IO) { file.readBytesOrNull()?.let { decodeImageBitmap(it, 360) } }
     }
     Box(
         modifier = modifier

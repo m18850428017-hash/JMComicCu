@@ -1,6 +1,5 @@
 package com.jmcomiccu.feature.settings
 
-import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -14,7 +13,9 @@ import com.zeroui.kit.theme.ListDensity
 import com.zeroui.kit.theme.TopBarStyle
 import com.jmcomiccu.R
 import kotlinx.serialization.Serializable
-import java.util.Calendar
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Clock
 
 /** Theme mode selection. */
 enum class ThemeMode(@StringRes val labelRes: Int) {
@@ -92,7 +93,7 @@ fun homeTitleText(appName: String): String = when (LocalAppearanceExtras.current
     HomeTitle.AppName -> appName
     HomeTitle.Hidden -> ""
     HomeTitle.Greeting -> stringResource(
-        when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
+        when (Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).hour) {
             in 5..10 -> R.string.greeting_morning
             in 11..12 -> R.string.greeting_noon
             in 13..17 -> R.string.greeting_afternoon
@@ -102,5 +103,5 @@ fun homeTitleText(appName: String): String = when (LocalAppearanceExtras.current
 }
 
 /** Reads the language setting without composition. */
-fun languageOf(context: Context): Int =
-    (context.applicationContext as com.jmcomiccu.ComicApp).container.settings.settings.value.language
+fun languageOf(): Int =
+    com.jmcomiccu.core.AppGraph.container.settings.settings.value.language

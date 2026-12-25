@@ -1,5 +1,7 @@
 package com.jmcomiccu.feature.category
 
+import kotlinx.datetime.isoDayNumber
+
 import androidx.compose.ui.layout.layout
 import com.jmcomiccu.feature.comic.ListLoading
 import androidx.compose.foundation.background
@@ -511,7 +513,7 @@ fun RandomScreen(onBack: () -> Unit, onNavigate: (AppRoute) -> Unit) {
 
 /** Serial schedule by weekday with a tab for finished series. */
 class SerialsViewModel(private val explore: ExploreSource) : ViewModel() {
-    private val mutableDay = MutableStateFlow(java.time.LocalDate.now().dayOfWeek.value)
+    private val mutableDay = MutableStateFlow(com.jmcomiccu.platform.todayLocalDate().dayOfWeek.isoDayNumber)
     private val pager = ComicPager(viewModelScope) { page -> explore.serials(mutableDay.value, page) }
 
     val day: StateFlow<Int> = mutableDay.asStateFlow()

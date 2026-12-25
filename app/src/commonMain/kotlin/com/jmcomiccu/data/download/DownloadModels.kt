@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 import com.jmcomiccu.comic.ReaderChapter
 import io.kazusa.jmcomic.core.image.ImagePlan
 import kotlinx.serialization.Serializable
-import java.io.File
+import okio.Path
 
 /** Stage of one chapter download. */
 @Serializable
@@ -106,6 +106,6 @@ interface OfflineLibrary {
 data class ExportEntry(
     val folder: List<String>,
     val name: String,
-    val file: File,
+    val file: Path,
     val plan: ImagePlan,
 )

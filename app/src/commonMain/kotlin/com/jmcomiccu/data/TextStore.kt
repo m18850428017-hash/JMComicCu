@@ -1,8 +1,9 @@
 package com.jmcomiccu.data
 
-import android.content.Context
-import androidx.core.content.edit
-import java.io.File
+import com.jmcomiccu.platform.AppContext
+import io.kazusa.jmcomic.core.platform.readTextOrNull
+import io.kazusa.jmcomic.core.platform.writeTextAtomic
+import okio.Path
 
 /** One stored text value. */
 interface TextStore {
@@ -12,14 +13,14 @@ interface TextStore {
     fun write(value: String?)
 }
 
-/** [TextStore] kept under [key] in the shared preferences file [file]. */
-class SharedPreferencesTextStore(context: Context, file: String, private val key: String) : TextStore {
-    private val preferences = context.applicationContext.getSharedPreferences(file, Context.MODE_PRIVATE)
+/** [TextStore] kept under [key] in the preferences file [file]. */
+class SharedPreferencesTextStore(context: AppContext, file: String, private val key: String) : TextStore {
+    private val preferences = context.applicationContext.preferences(file)
 
-    override fun read(): String? = preferences.getString(key, null)
+    override fun read(): String? = preferences.getString(key)
 
     override fun write(value: String?) {
-        preferences.edit { if (value == null) remove(key) else putString(key, value) }
+        if (value == null) preferences.remove(key) else preferences.putString(key, value)
     }
 }
 
@@ -33,20 +34,14 @@ class MemoryTextStore(private var value: String? = null) : TextStore {
 }
 
 /** [TextStore] kept in [file]; writes go through a temporary file. */
-class FileTextStore(private val file: File) : TextStore {
-    override fun read(): String? = runCatching { file.takeIf { it.isFile }?.readText() }.getOrNull()
+class FileTextStore(private val file: Path) : TextStore {
+    override fun read(): String? = file.readTextOrNull()
 
     override fun write(value: String?) {
         if (value == null) {
-            file.delete()
+            io.kazusa.jmcomic.core.platform.deleteQuietly(file)
             return
         }
-        file.parentFile?.mkdirs()
-        val temp = File(file.parentFile, file.name + ".tmp")
-        temp.writeText(value)
-        if (!temp.renameTo(file)) {
-            file.writeText(value)
-            temp.delete()
-        }
+        file.writeTextAtomic(value)
     }
 }

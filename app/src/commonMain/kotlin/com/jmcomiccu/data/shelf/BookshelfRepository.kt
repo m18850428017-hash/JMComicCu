@@ -1,5 +1,7 @@
 package com.jmcomiccu.data.shelf
 
+import com.jmcomiccu.platform.platformSync
+
 import androidx.compose.runtime.Immutable
 import com.jmcomiccu.comic.ComicDetail
 import com.jmcomiccu.comic.ComicSource
@@ -218,7 +220,7 @@ class BookshelfRepository(
 
     /** Checks the shelf for new chapters unless a check is running. */
     fun checkUpdates() {
-        synchronized(this) {
+        platformSync(this) {
             if (checkJob?.isActive == true) return
             checkJob = scope.launch { runCheck() }
         }
@@ -283,7 +285,7 @@ class BookshelfRepository(
 
     private fun edit(transform: (Bookshelf) -> Bookshelf) {
         val next = state.updateAndGet(transform)
-        synchronized(store) { store.write(JsonFormat.encodeToString(Bookshelf.serializer(), next)) }
+        platformSync(store) { store.write(JsonFormat.encodeToString(Bookshelf.serializer(), next)) }
     }
 
     companion object {

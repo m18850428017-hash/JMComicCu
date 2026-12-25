@@ -2,9 +2,11 @@ package com.jmcomiccu.data.stats
 
 import androidx.compose.runtime.Immutable
 import com.jmcomiccu.data.stats.ReadingLog.Companion.HourMillis
-import java.time.DayOfWeek
-import java.time.LocalDate
-import java.time.YearMonth
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.YearMonth
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.minus
 
 /** Period of the statistics page. */
 enum class StatsRange(val days: Int?) {
@@ -139,11 +141,12 @@ object ReadingStats {
     fun bars(log: ReadingLog, range: StatsRange, today: Long): List<StatsBar> {
         val days = rangeDays(range, today)
         if (days != null) return days.map { StatsBar(it, log.day(it).millis) }
-        val current = YearMonth.from(LocalDate.ofEpochDay(today))
-        val totals = log.days.entries.groupBy({ YearMonth.from(LocalDate.ofEpochDay(it.key)) }, { it.value.millis })
+        val todayDate = LocalDate.fromEpochDays(today)
+        val current = YearMonth(todayDate.year, todayDate.monthNumber)
+        val totals = log.days.entries.groupBy({ entry -> LocalDate.fromEpochDays(entry.key).let { YearMonth(it.year, it.monthNumber) } }, { it.value.millis })
         return (MonthBars - 1 downTo 0).map { back ->
-            val month = current.minusMonths(back.toLong())
-            StatsBar(month.atDay(1).toEpochDay(), totals[month]?.sum() ?: 0L, month = true)
+            val month = current.minus(back, DateTimeUnit.MONTH)
+            StatsBar(LocalDate(month.year, month.monthNumber, 1).toEpochDays(), totals[month]?.sum() ?: 0L, month = true)
         }
     }
 
@@ -158,8 +161,8 @@ object ReadingStats {
 
     /** Calendar of [weeks] Monday-first columns ending with the week of [today]. */
     fun heatmap(log: ReadingLog, today: Long, weeks: Int): List<List<HeatCell>> {
-        val date = LocalDate.ofEpochDay(today)
-        val monday = date.minusDays((date.dayOfWeek.value - DayOfWeek.MONDAY.value).toLong()).toEpochDay()
+        val date = LocalDate.fromEpochDays(today)
+        val monday = date.minus((date.dayOfWeek.isoDayNumber - 1).toLong(), DateTimeUnit.DAY).toEpochDays()
         val first = monday - (weeks - 1) * 7L
         return (0 until weeks).map { week ->
             (0 until 7).map { weekday ->

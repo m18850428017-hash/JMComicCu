@@ -1,17 +1,6 @@
 package com.jmcomiccu.feature.reader
 
-import com.jmcomiccu.platform.platformCurrentTimeMillis
-import com.jmcomiccu.platform.platformNanoTime
-
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
-import android.graphics.Bitmap
-import android.os.BatteryManager
-import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -21,15 +10,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.core.content.ContextCompat
 import coil3.compose.AsyncImagePainter
-import coil3.toBitmap
 import com.jmcomiccu.data.ReaderBackground
+import com.jmcomiccu.platform.AppEnvironment
+import com.jmcomiccu.platform.coilImageEdgeColor
+import com.jmcomiccu.platform.platformCurrentTimeMillis
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
-import java.util.Date
 
 /** Text color on the reader background. */
 internal val LocalReaderInk = staticCompositionLocalOf { Color.White }
@@ -54,39 +42,20 @@ internal fun inkOn(background: Color): Color {
 /** Battery level in percent, updated while composed; null when unknown. */
 @Composable
 internal fun rememberBatteryLevel(): State<Int?> {
-    val context = LocalContext.current
-    val level = remember { mutableStateOf<Int?>(null) }
-    DisposableEffect(context) {
-        val receiver = object : BroadcastReceiver() {
-            override fun onReceive(context: Context, intent: Intent) {
-                level.value = batteryPercent(intent)
-            }
+    return produceState<Int?>(AppEnvironment.batteryLevelPercent()) {
+        while (true) {
+            value = AppEnvironment.batteryLevelPercent()
+            delay(BatteryPollMillis)
         }
-        val sticky = ContextCompat.registerReceiver(
-            context,
-            receiver,
-            IntentFilter(Intent.ACTION_BATTERY_CHANGED),
-            ContextCompat.RECEIVER_NOT_EXPORTED,
-        )
-        sticky?.let { level.value = batteryPercent(it) }
-        onDispose { context.unregisterReceiver(receiver) }
     }
-    return level
-}
-
-private fun batteryPercent(intent: Intent): Int? {
-    val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
-    val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
-    return if (level < 0 || scale <= 0) null else level * 100 / scale
 }
 
 /** Current time in the system format, updated every minute. */
 @Composable
 internal fun rememberClockText(): State<String> {
-    val context = LocalContext.current
-    return produceState(initialValue = DateFormat.getTimeFormat(context).format(Date())) {
+    return produceState(initialValue = AppEnvironment.clockText()) {
         while (true) {
-            value = DateFormat.getTimeFormat(context).format(Date())
+            value = AppEnvironment.clockText()
             val now = platformCurrentTimeMillis()
             delay(MinuteMillis - now % MinuteMillis + 50)
         }
@@ -101,14 +70,11 @@ internal fun PageEdgeColorEffect(state: AsyncImagePainter.State, enabled: Boolea
     LaunchedEffect(success, enabled) {
         if (!enabled || success == null) return@LaunchedEffect
         val argb = withContext(Dispatchers.Default) {
-            runCatching {
-                val source = success.result.image.toBitmap()
-                val bitmap = if (source.config == Bitmap.Config.HARDWARE) source.copy(Bitmap.Config.ARGB_8888, false) else source
-                edgeColor(bitmap.width, bitmap.height) { x, y -> bitmap.getPixel(x, y) }
-            }.getOrNull()
+            runCatching { coilImageEdgeColor(success.result.image) }.getOrNull()
         } ?: return@LaunchedEffect
         report(Color(argb))
     }
 }
 
 private const val MinuteMillis = 60_000L
+private const val BatteryPollMillis = 30_000L

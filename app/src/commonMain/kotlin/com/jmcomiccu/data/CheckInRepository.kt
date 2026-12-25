@@ -18,7 +18,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
+import com.jmcomiccu.platform.todayLocalDate
 
 /** Check-in card state. */
 @Immutable
@@ -47,7 +48,7 @@ class CheckInRepository(
     autoEnabled: Flow<Boolean>,
     private val autoStore: TextStore,
     private val scope: CoroutineScope,
-    private val today: () -> LocalDate = LocalDate::now,
+    private val today: () -> LocalDate = { todayLocalDate() },
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val state = MutableStateFlow(CheckInState())

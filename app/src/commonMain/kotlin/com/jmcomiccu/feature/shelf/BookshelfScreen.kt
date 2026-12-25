@@ -3,7 +3,7 @@ package com.jmcomiccu.feature.shelf
 import com.jmcomiccu.platform.platformCurrentTimeMillis
 import com.jmcomiccu.platform.platformNanoTime
 
-import androidx.activity.compose.BackHandler
+import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
@@ -19,9 +19,10 @@ import top.yukonga.miuix.kmp.icon.symbol.MoveFile
 import top.yukonga.miuix.kmp.icon.symbol.SelectAll
 import top.yukonga.miuix.kmp.icon.symbol.Sort1
 import android.text.format.DateUtils
+import io.kazusa.jmcomic.core.platform.child
+import io.kazusa.jmcomic.core.platform.ensureDirectory
+import io.kazusa.jmcomic.core.platform.writeText
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -422,36 +423,43 @@ fun ShelfGroupsScreen(onBack: () -> Unit) {
     val failedText = stringResource(R.string.shelf_backup_failed)
     val invalidText = stringResource(R.string.shelf_import_invalid)
     val importedFormat = stringResource(R.string.shelf_imported)
-    val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        val text = bookshelf.exportJson()
-        scope.launch {
-            val ok = withContext(Dispatchers.IO) {
-                runCatching {
-                    context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
-                }.isSuccess
+    val exporter = object {
+        fun launch(fileName: String) {
+            scope.launch {
+                val path = withContext(Dispatchers.IO) {
+                    runCatching {
+                        val text = bookshelf.exportJson()
+                        val dir = com.jmcomiccu.platform.appContext.filesDir.child("exports").apply { ensureDirectory() }
+                        val file = dir.child(fileName)
+                        file.writeText(text)
+                        file
+                    }.getOrNull()
+                }
+                if (path == null) {
+                    context.toast(failedText)
+                } else {
+                    context.toast(exportedText)
+                    com.jmcomiccu.platform.AppEnvironment.shareFile(path.toString())
+                }
             }
-            Toast.makeText(context, if (ok) exportedText else failedText, Toast.LENGTH_SHORT).show()
         }
     }
-    val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
-            val text = withContext(Dispatchers.IO) {
-                runCatching {
-                    context.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
-                }.getOrNull()
+    val importer = object {
+        fun launch(mimeTypes: Array<String>) {
+            scope.launch {
+                val text = withContext(Dispatchers.IO) {
+                    runCatching { com.jmcomiccu.platform.pickDocumentBytes()?.decodeToString() }.getOrNull()
+                }
+                val added = text?.let(bookshelf::importJson)
+                val message = when {
+                    text == null -> failedText
+                    added == null -> invalidText
+                    else -> com.zeroui.kit.formatTemplate(importedFormat, arrayOf(added))
+                }
+                context.toast(message)
             }
-            val added = text?.let(bookshelf::importJson)
-            val message = when {
-                text == null -> failedText
-                added == null -> invalidText
-                else -> importedFormat.format(added)
-            }
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
         }
     }
-
 
     ZeroPage(
         title = stringResource(R.string.shelf_groups),

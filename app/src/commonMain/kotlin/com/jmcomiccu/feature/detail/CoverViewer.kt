@@ -1,11 +1,5 @@
 package com.jmcomiccu.feature.detail
 
-import android.content.ContentValues
-import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.os.Environment
-import android.provider.MediaStore
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
@@ -44,7 +38,6 @@ import com.zeroui.kit.components.TextButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.OutputStream
 
 private enum class SaveState { Idle, Saving, Saved, Failed }
 
@@ -126,46 +119,21 @@ internal fun fullCoverUrl(url: String): String = url.replace(CropSuffix, "$1")
 
 private val CropSuffix = Regex("""(/media/albums/\d+)_\dx\d(?=\.jpg)""")
 
-/** Writes the image of [url] to the gallery; the cached file is copied as is when there is one. */
-private suspend fun saveCover(context: Context, url: String, name: String): Boolean = withContext(Dispatchers.IO) {
+/** Writes the image of [url] to the photo library. */
+private suspend fun saveCover(context: com.jmcomiccu.platform.AppContext, url: String, name: String): Boolean = withContext(Dispatchers.IO) {
     runCatching {
-        val loader = SingletonImageLoader.get(context)
+        val loader = SingletonImageLoader.get(com.jmcomiccu.platform.coilPlatformContext)
         val result = loader.execute(coverRequest(context, url).newBuilder().allowHardware(false).build())
         check(result is SuccessResult)
-        val snapshot = loader.diskCache?.openSnapshot(url)
-        if (snapshot != null) {
-            snapshot.use {
-                val file = it.data.toFile()
-                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                BitmapFactory.decodeFile(file.path, bounds)
-                insertImage(context, name, bounds.outMimeType ?: "image/jpeg") { output ->
-                    file.inputStream().use { input -> input.copyTo(output) }
-                }
-            }
+        val bitmap = result.image.toBitmap()
+        val bytes = org.jetbrains.skia.Image.makeFromBitmap(bitmap)
+            .encodeToData(org.jetbrains.skia.EncodedImageFormat.JPEG, 95)?.bytes
+        if (bytes != null) {
+            com.jmcomiccu.platform.saveImageToPhotos(bytes)
         } else {
-            insertImage(context, name, "image/png") { output ->
-                check(result.image.toBitmap().compress(Bitmap.CompressFormat.PNG, 100, output))
-            }
+            false
         }
-    }.isSuccess
-}
-
-private fun insertImage(context: Context, name: String, mimeType: String, write: (OutputStream) -> Unit) {
-    val resolver = context.contentResolver
-    val values = ContentValues().apply {
-        put(MediaStore.Images.Media.DISPLAY_NAME, "$name.${mimeType.substringAfter('/').replace("jpeg", "jpg")}")
-        put(MediaStore.Images.Media.MIME_TYPE, mimeType)
-        put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/JMComicCu")
-        put(MediaStore.Images.Media.IS_PENDING, 1)
-    }
-    val uri = checkNotNull(resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values))
-    try {
-        checkNotNull(resolver.openOutputStream(uri)).use(write)
-        resolver.update(uri, ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
-    } catch (error: Exception) {
-        resolver.delete(uri, null, null)
-        throw error
-    }
+    }.getOrDefault(false)
 }
 
 private const val DoubleTapScale = 2.5f

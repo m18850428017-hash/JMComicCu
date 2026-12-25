@@ -45,7 +45,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -80,12 +79,12 @@ import com.zeroui.kit.components.ZeroPageFrame
 import com.zeroui.kit.motion.LocalReducedMotion
 import com.zeroui.kit.motion.ZeroMotion
 import com.zeroui.kit.theme.ZeroTheme
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.time.format.TextStyle
-import java.util.Locale
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
+import com.jmcomiccu.platform.currentLocalTime
+import com.jmcomiccu.platform.formatMediumDate
+import com.jmcomiccu.platform.monthShort
+import com.jmcomiccu.platform.weekdayShort
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Alarm
 import top.yukonga.miuix.kmp.icon.symbol.Book
@@ -378,13 +377,12 @@ private fun CountFigure(count: Int, delayMillis: Int = 0) {
 
 @Composable
 private fun TrendCard(bars: List<StatsBar>, range: StatsRange, goalMillis: Long) {
-    val locale = currentLocale()
     val labels = remember(bars, locale) {
         bars.mapIndexed { index, bar ->
-            val date = LocalDate.ofEpochDay(bar.start)
+            val date = LocalDate.fromEpochDays(bar.start)
             when {
-                bar.month -> if ((bars.lastIndex - index) % 2 == 0) date.month.getDisplayName(TextStyle.SHORT, locale) else null
-                bars.size <= 7 -> date.dayOfWeek.getDisplayName(TextStyle.SHORT, locale)
+                bar.month -> if ((bars.lastIndex - index) % 2 == 0) monthShort(date.monthNumber) else null
+                bars.size <= 7 -> weekdayShort(date.dayOfWeek)
                 (bars.lastIndex - index) % 5 == 0 -> date.dayOfMonth.toString()
                 else -> null
             }
@@ -407,15 +405,14 @@ private fun TrendCard(bars: List<StatsBar>, range: StatsRange, goalMillis: Long)
 
 @Composable
 private fun CalendarCard(columns: List<List<HeatCell>>, today: Long, selected: Long?, onSelect: (HeatCell) -> Unit) {
-    val locale = currentLocale()
     val monthLabels = remember(columns, locale) {
         var lastLabelled = -3
         columns.mapIndexed { index, week ->
-            val month = LocalDate.ofEpochDay(week.first().day).month
-            val previous = columns.getOrNull(index - 1)?.let { LocalDate.ofEpochDay(it.first().day).month }
+            val month = LocalDate.fromEpochDays(week.first().day).monthNumber
+            val previous = columns.getOrNull(index - 1)?.let { LocalDate.fromEpochDays(it.first().day).monthNumber }
             if ((index == 0 || month != previous) && index - lastLabelled >= 3) {
                 lastLabelled = index
-                month.getDisplayName(TextStyle.SHORT, locale)
+                monthShort(month)
             } else {
                 null
             }
@@ -423,8 +420,7 @@ private fun CalendarCard(columns: List<List<HeatCell>>, today: Long, selected: L
     }
     val checkIns = columns.sumOf { week -> week.count { it.checkedIn } }
     val cell = columns.flatten().firstOrNull { it.day == selected }
-    val formatter = remember(locale) { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale) }
-    Card(
+        Card(
         modifier = Modifier.fillMaxWidth().padding(horizontal = BlockEdge, vertical = 6.dp),
         contentPadding = PaddingValues(16.dp),
     ) {
@@ -440,7 +436,7 @@ private fun CalendarCard(columns: List<List<HeatCell>>, today: Long, selected: L
             val dayText = if (cell == null) {
                 stringResource(R.string.stats_calendar_hint)
             } else {
-                val date = LocalDate.ofEpochDay(cell.day).format(formatter)
+                val date = formatMediumDate(LocalDate.fromEpochDays(cell.day))
                 stringResource(
                     if (cell.checkedIn) R.string.stats_day_checked else R.string.stats_day_plain,
                     date,
@@ -468,7 +464,7 @@ private fun CalendarCard(columns: List<List<HeatCell>>, today: Long, selected: L
 
 @Composable
 private fun HoursCard(log: ReadingLog, peak: Int?) {
-    val now = remember { LocalTime.now() }
+    val now = remember { currentLocalTime() }
     Card(
         modifier = Modifier.fillMaxWidth().padding(horizontal = BlockEdge, vertical = 6.dp),
         contentPadding = PaddingValues(16.dp),
@@ -505,7 +501,7 @@ private fun HoursCard(log: ReadingLog, peak: Int?) {
     }
 }
 
-private fun hourLabel(hour: Int): String = String.format(Locale.ROOT, "%02d:00", hour)
+private fun hourLabel(hour: Int): String = hour.toString().padStart(2, '0') + ":00"
 
 @Composable
 private fun RankingCard(
@@ -726,4 +722,3 @@ private fun Medal(icon: ImageVector, unlocked: Boolean, maxed: Boolean) {
 }
 
 @Composable
-private fun currentLocale(): Locale = LocalConfiguration.current.locales[0]

@@ -1,5 +1,7 @@
 package com.jmcomiccu.data.feed
 
+import com.jmcomiccu.platform.platformSync
+
 import com.jmcomiccu.comic.ComicCard
 import kotlinx.serialization.Serializable
 import kotlin.math.abs
@@ -459,7 +461,7 @@ object TitleKeywords {
 
     /** Lowercase keywords of [title], at most eight. */
     fun of(title: String): List<String> {
-        synchronized(cache) { cache[title]?.let { return it } }
+        platformSync(cache) { cache[title]?.let { return it } }
         val words = linkedSetOf<String>()
         Bracket.findAll(title).forEach { match ->
             val inside = match.groupValues.drop(1).firstOrNull { it.isNotEmpty() }.orEmpty()
@@ -469,7 +471,7 @@ object TitleKeywords {
             }
         }
         val result = words.take(MaxKeywords)
-        synchronized(cache) { cache[title] = result }
+        platformSync(cache) { cache[title] = result }
         return result
     }
 }

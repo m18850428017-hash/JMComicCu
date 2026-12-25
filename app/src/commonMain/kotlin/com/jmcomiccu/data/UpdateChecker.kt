@@ -7,8 +7,9 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import java.net.HttpURLConnection
-import java.net.URL
+import com.jmcomiccu.platform.IOException
+import okhttp3.OkHttpClient
+import okhttp3.Request
 
 /** Available application update. */
 data class AvailableUpdate(
@@ -42,24 +43,21 @@ fun interface UpdateChecker {
 class GithubReleaseChecker(private val repository: String, private val apkSuffix: String = "") : UpdateChecker {
     override suspend fun check(currentVersion: String): UpdateResult = withContext(Dispatchers.IO) {
         runCatching {
-            val connection = URL("https://api.github.com/repos/$repository/releases/latest")
-                .openConnection() as HttpURLConnection
-            connection.connectTimeout = TimeoutMillis
-            connection.readTimeout = TimeoutMillis
-            connection.setRequestProperty("Accept", "application/vnd.github+json")
-            try {
-                when (connection.responseCode) {
-                    // GitHub answers 404 for a repository with no release yet.
-                    // That is not a failure worth showing to the user.
-                    HttpURLConnection.HTTP_NOT_FOUND -> UpdateResult.UpToDate
-                    HttpURLConnection.HTTP_OK -> parse(
-                        connection.inputStream.bufferedReader().use { it.readText() },
-                        currentVersion,
-                    )
+            val client = OkHttpClient.Builder()
+                .connectTimeout(TimeoutMillis.toLong(), com.jmcomiccu.platform.TimeUnit.MILLISECONDS)
+                .readTimeout(TimeoutMillis.toLong(), com.jmcomiccu.platform.TimeUnit.MILLISECONDS)
+                .build()
+            val request = Request.Builder()
+                .url("https://api.github.com/repos/$repository/releases/latest")
+                .header("Accept", "application/vnd.github+json")
+                .get()
+                .build()
+            client.newCall(request).execute().use { response ->
+                when (response.code) {
+                    404 -> UpdateResult.UpToDate
+                    200 -> parse(response.body.string(), currentVersion)
                     else -> UpdateResult.Failed
                 }
-            } finally {
-                connection.disconnect()
             }
         }.getOrDefault(UpdateResult.Failed)
     }

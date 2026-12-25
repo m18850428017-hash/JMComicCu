@@ -69,7 +69,8 @@ import com.zeroui.kit.components.Text
 import com.zeroui.kit.components.TextButton
 import com.zeroui.kit.components.ZeroPage
 import com.zeroui.kit.theme.ZeroTheme
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
+import com.jmcomiccu.platform.todayLocalDate
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Alarm
 import top.yukonga.miuix.kmp.icon.symbol.Blocklist
@@ -338,7 +339,7 @@ fun MineScreen(bottomPadding: Dp, onNavigate: (AppRoute) -> Unit) {
     if (showCalendar && account != null && checkIn.info != null) {
         CheckInCalendarSheet(
             state = checkIn,
-            today = LocalDate.now(),
+            today = todayLocalDate(),
             makeUpDate = checkInSource::makeUpDate,
             onMakeUp = checkInSource::makeUp,
             onDismiss = { showCalendar = false },
@@ -601,7 +602,7 @@ private fun CheckInCard(
                 state.error != null -> TextButton(text = stringResource(R.string.retry), onClick = onRetry)
             }
         }
-        val days = if (signedIn) recentDays(info?.days.orEmpty(), LocalDate.now().dayOfMonth) else emptyList()
+        val days = if (signedIn) recentDays(info?.days.orEmpty(), todayLocalDate().dayOfMonth) else emptyList()
         if (days.isNotEmpty()) {
             Spacer(Modifier.height(14.dp))
             Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {

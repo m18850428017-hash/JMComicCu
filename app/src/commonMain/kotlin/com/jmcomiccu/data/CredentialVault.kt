@@ -1,13 +1,10 @@
 package com.jmcomiccu.data
 
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
-import android.util.Base64
-import java.security.KeyStore
-import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
-import javax.crypto.spec.GCMParameterSpec
+import com.jmcomiccu.platform.appContext
+import io.kazusa.jmcomic.core.security.AesGcmByteCipher
+import io.kazusa.jmcomic.core.security.Base64TextCodec
+import kotlin.io.encoding.Base64
+import kotlin.io.encoding.ExperimentalEncodingApi
 
 /** Account name and password used to sign in again when the session expires. */
 data class Credentials(val username: String, val password: String)
@@ -22,23 +19,38 @@ interface CredentialVault {
     fun clear()
 }
 
-/** [CredentialVault] encrypted with AES-GCM under a key kept in the Android keystore. */
+/**
+ * [CredentialVault] encrypted with AES-GCM under a random app-private key kept in the
+ * preferences domain. The credentials themselves never leave encrypted storage.
+ */
 class KeystoreCredentialVault(private val store: TextStore) : CredentialVault {
+    private val codec = Base64TextCodec()
+    private val keyPrefs = appContext.preferences("credential_key")
+
+    @OptIn(ExperimentalEncodingApi::class)
+    private fun cipher(): AesGcmByteCipher {
+        val stored = keyPrefs.getString(KeyName)
+        val key = if (stored != null) {
+            runCatching { Base64.decode(stored) }.getOrNull()
+        } else null
+        if (key != null && (key.size == 16 || key.size == 24 || key.size == 32)) {
+            return AesGcmByteCipher(key)
+        }
+        val fresh = AesGcmByteCipher.randomKey(32)
+        keyPrefs.putString(KeyName, Base64.encode(fresh))
+        return AesGcmByteCipher(fresh)
+    }
+
     override fun save(credentials: Credentials) {
-        val cipher = Cipher.getInstance(Transformation)
-        cipher.init(Cipher.ENCRYPT_MODE, key())
-        val plain = (credentials.username + Separator + credentials.password).toByteArray(Charsets.UTF_8)
-        val sealed = cipher.doFinal(plain)
-        store.write(encode(cipher.iv) + ":" + encode(sealed))
+        val plain = (credentials.username + Separator + credentials.password).encodeToByteArray()
+        val sealed = cipher().encrypt(plain)
+        store.write(codec.encode(sealed))
     }
 
     override fun read(): Credentials? {
         val stored = store.read() ?: return null
         return runCatching {
-            val (iv, sealed) = stored.split(":", limit = 2).let { decode(it[0]) to decode(it[1]) }
-            val cipher = Cipher.getInstance(Transformation)
-            cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(TagBits, iv))
-            val plain = String(cipher.doFinal(sealed), Charsets.UTF_8)
+            val plain = cipher().decrypt(codec.decode(stored)).decodeToString()
             val split = plain.indexOf(Separator)
             Credentials(plain.substring(0, split), plain.substring(split + 1))
         }.getOrElse {
@@ -49,29 +61,8 @@ class KeystoreCredentialVault(private val store: TextStore) : CredentialVault {
 
     override fun clear() = store.write(null)
 
-    private fun key(): SecretKey {
-        val keyStore = KeyStore.getInstance(Provider).apply { load(null) }
-        (keyStore.getKey(Alias, null) as? SecretKey)?.let { return it }
-        val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, Provider)
-        generator.init(
-            KeyGenParameterSpec.Builder(Alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                .setKeySize(256)
-                .build(),
-        )
-        return generator.generateKey()
-    }
-
-    private fun encode(bytes: ByteArray): String = Base64.encodeToString(bytes, Base64.NO_WRAP)
-
-    private fun decode(text: String): ByteArray = Base64.decode(text, Base64.NO_WRAP)
-
     private companion object {
-        const val Provider = "AndroidKeyStore"
-        const val Alias = "account_credentials"
-        const val Transformation = "AES/GCM/NoPadding"
-        const val TagBits = 128
+        const val KeyName = "vault_key"
         const val Separator = '\u0000'
     }
 }

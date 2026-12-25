@@ -1,9 +1,6 @@
 package com.jmcomiccu.feature.settings
 
 import com.zeroui.kit.components.ButtonVariant
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -92,7 +89,7 @@ internal fun CustomKeyColorDialog(
             )
             Spacer(Modifier.height(12.dp))
             Text(
-                text = "#%06X".format(draft.toArgb() and 0xFFFFFF),
+                text = "#" + (draft.toArgb() and 0xFFFFFF).toString(16).uppercase().padStart(6, '0'),
                 fontSize = 14.sp,
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 textAlign = TextAlign.Center,
@@ -142,9 +139,7 @@ internal fun KeyColorRow(
         else -> presetIndex + 1 + offset
     }
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = (selectedSlot - 2).coerceAtLeast(0))
-    val wallpaperColor = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        colorResource(android.R.color.system_accent1_500)
-    } else neutral
+    val wallpaperColor = neutral
 
     LazyRow(
         state = listState,
@@ -398,8 +393,7 @@ internal fun ShareAppearanceDialog(show: Boolean, code: String, onDismiss: () ->
                 TextButton(
                     text = stringResource(if (copied) R.string.share_appearance_copied else R.string.share_appearance_copy),
                     onClick = {
-                        context.getSystemService(ClipboardManager::class.java)
-                            ?.setPrimaryClip(ClipData.newPlainText("JMComicCu", code))
+                        context.copyToClipboard(code)
                         copied = true
                     },
                     enabled = !copied,
@@ -418,10 +412,7 @@ internal fun ApplyAppearanceDialog(show: Boolean, onDismiss: () -> Unit, onApply
     var invalid by remember(show) { mutableStateOf(false) }
     LaunchedEffect(show) {
         if (!show) return@LaunchedEffect
-        val clip = runCatching {
-            context.getSystemService(ClipboardManager::class.java)
-                ?.primaryClip?.getItemAt(0)?.coerceToText(context)?.toString()
-        }.getOrNull().orEmpty()
+        val clip = runCatching { context.clipboardText() }.getOrNull().orEmpty()
         if (AppearanceCode.looksLike(clip)) input.setTextAndPlaceCursorAtEnd(clip.trim())
     }
     LaunchedEffect(input) {

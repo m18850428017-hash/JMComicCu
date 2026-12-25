@@ -4,7 +4,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import java.io.IOException
+import com.jmcomiccu.platform.IOException
 
 /** [PageFetcher] over the image HTTP client. */
 class HttpPageFetcher(private val client: () -> OkHttpClient) : PageFetcher {

@@ -10,6 +10,7 @@ kotlin {
         commonMain.dependencies {
             implementation(libs.atomicfu)
             implementation(libs.kotlinx.datetime)
+            implementation(libs.okio)
         }
     }
 }

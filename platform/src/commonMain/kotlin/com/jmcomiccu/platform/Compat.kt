@@ -1,7 +1,7 @@
+package com.jmcomiccu.platform
+
 import kotlinx.datetime.Clock
 import kotlin.time.TimeSource
-
-package com.jmcomiccu.platform
 
 import kotlinx.atomicfu.atomic
 import kotlinx.atomicfu.locks.SynchronizedObject

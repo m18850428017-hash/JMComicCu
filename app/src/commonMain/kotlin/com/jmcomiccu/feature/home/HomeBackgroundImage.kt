@@ -12,10 +12,11 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import com.jmcomiccu.data.HomeBackground
+import io.kazusa.jmcomic.core.platform.readBytesOrNull
 import com.jmcomiccu.feature.settings.LocalAppController
 import com.jmcomiccu.feature.settings.observe
 import com.jmcomiccu.feature.settings.LocalAppearanceExtras
@@ -39,9 +40,8 @@ fun rememberHomeBackground(): ImageBitmap? {
     val bitmap by produceState(HomeBackgroundCache.peek(key), key) {
         value = HomeBackgroundCache.peek(key) ?: if (name.isEmpty()) null else withContext(Dispatchers.IO) {
             HomeBackground.file(context, name)
-                ?.let { HomeBackground.decode(it) }
-                ?.let { if (blur > 0) HomeBackground.blurred(it, blur).also { _ -> it.recycle() } else it }
-                ?.asImageBitmap()
+                ?.let { com.jmcomiccu.platform.decodeImageBitmap(it.readBytesOrNull() ?: ByteArray(0), 2048) }
+                ?.let { if (blur > 0) com.jmcomiccu.platform.blurImageBitmap(it, blur) ?: it else it }
         }?.also {
             HomeBackgroundCache.name = key
             HomeBackgroundCache.bitmap = it

@@ -1,10 +1,5 @@
 package com.zeroui.kit.theme
 
-import android.app.Activity
-import android.app.UiModeManager
-import android.content.Context
-import android.content.ContextWrapper
-import android.os.Build
 import androidx.compose.foundation.LocalOverscrollFactory
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
@@ -19,15 +14,11 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Density
-import androidx.core.view.WindowCompat
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.compose.rememberNavigationEventDispatcherOwner
-import com.zeroui.kit.BuildConfig
 import com.zeroui.kit.components.LocalSettingIconStyle
 import com.zeroui.kit.glass.LocalLiquidIntensity
 import com.zeroui.kit.motion.LocalReducedMotion
@@ -55,21 +46,13 @@ val LocalIsDark = staticCompositionLocalOf { false }
 /** True when the Material component family is active. */
 @Composable
 @ReadOnlyComposable
-fun isMaterial(): Boolean = when {
-    BuildConfig.LOCK_MIUIX -> false
-    BuildConfig.LOCK_MATERIAL -> true
-    else -> LocalUiStyle.current == UiStyle.Material
-}
+fun isMaterial(): Boolean = LocalUiStyle.current == UiStyle.Material
 
 /** False when the build fixes the style with the `zeroui.style` Gradle property. */
-val UiStyleSelectable: Boolean = !BuildConfig.LOCK_MIUIX && !BuildConfig.LOCK_MATERIAL
+val UiStyleSelectable: Boolean = true
 
 /** The style the build fixes, or [selected] when the build does not fix one. */
-fun resolveUiStyle(selected: UiStyle): UiStyle = when {
-    BuildConfig.LOCK_MIUIX -> UiStyle.Miuix
-    BuildConfig.LOCK_MATERIAL -> UiStyle.Material
-    else -> selected
-}
+fun resolveUiStyle(selected: UiStyle): UiStyle = selected
 
 /** Entry point for the semantic theme values. */
 object ZeroTheme {
@@ -112,9 +95,7 @@ fun ZeroTheme(
         DarkMode.Light -> false
         DarkMode.Dark -> true
     }
-    val context = LocalContext.current
-    SystemBarAppearance(dark)
-    LaunchedEffect(settings.darkMode) { syncApplicationNightMode(context, settings.darkMode) }
+    SideEffect { com.jmcomiccu.platform.AppEnvironment.setStatusBarDark(dark) }
 
     val controller = remember(dark, settings.dynamicColor, settings.seedColor, settings.palette, settings.colorSpec, material) {
         val keyed = settings.dynamicColor && settings.seedColor != 0
@@ -222,37 +203,3 @@ private fun MaterialLayer(colors: ColorScheme?, content: @Composable () -> Unit)
     }
 }
 
-/** Keeps the system bar icons in sync with the resolved dark state. */
-@Composable
-private fun SystemBarAppearance(dark: Boolean) {
-    val view = LocalView.current
-    if (view.isInEditMode) return
-    SideEffect {
-        var current = view.context
-        while (current is ContextWrapper && current !is Activity) current = current.baseContext
-        val window = (current as? Activity)?.window ?: return@SideEffect
-        WindowCompat.getInsetsController(window, view).apply {
-            isAppearanceLightStatusBars = !dark
-            isAppearanceLightNavigationBars = !dark
-        }
-    }
-}
-
-/**
- * Publishes the dark selection to the system on Android 12 and above.
- * The splash screen is drawn by the system before any of our code runs; without this
- * it follows the system theme and flashes the wrong color on a forced light or dark app.
- */
-private fun syncApplicationNightMode(context: Context, mode: DarkMode) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
-    val manager = context.getSystemService(UiModeManager::class.java) ?: return
-    runCatching {
-        manager.setApplicationNightMode(
-            when (mode) {
-                DarkMode.System -> UiModeManager.MODE_NIGHT_AUTO
-                DarkMode.Light -> UiModeManager.MODE_NIGHT_NO
-                DarkMode.Dark -> UiModeManager.MODE_NIGHT_YES
-            },
-        )
-    }
-}

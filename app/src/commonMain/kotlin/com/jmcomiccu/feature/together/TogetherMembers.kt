@@ -1,7 +1,5 @@
 package com.jmcomiccu.feature.together
 
-import android.content.Intent
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -192,15 +190,14 @@ private fun InviteCard(code: String) {
                     text = stringResource(R.string.together_copy),
                     onClick = {
                         invites.copy(message)
-                        Toast.makeText(context, copied, Toast.LENGTH_SHORT).show()
+                        context.toast(copied)
                     },
                     modifier = Modifier.weight(1f),
                 )
                 TextButton(
                     text = stringResource(R.string.together_share),
                     onClick = {
-                        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, message)
-                        context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        context.shareText(message)
                     },
                     variant = ButtonVariant.Primary,
                     modifier = Modifier.weight(1f),

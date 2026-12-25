@@ -3,12 +3,8 @@ package com.jmcomiccu.feature.settings
 import com.jmcomiccu.platform.platformCurrentTimeMillis
 import com.jmcomiccu.platform.platformNanoTime
 
-import android.content.Intent
-import android.net.Uri
-import android.provider.Settings
 import androidx.compose.ui.platform.LocalWindowInfo
 import kotlinx.coroutines.delay
-import android.app.Activity
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -56,8 +52,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kyant.shapes.Capsule
-import com.mikepenz.aboutlibraries.Libs
-import com.mikepenz.aboutlibraries.entity.Library
 import com.zeroui.kit.components.ArrowPreference
 import com.zeroui.kit.components.Card
 import com.zeroui.kit.components.ConfirmDialog
@@ -97,7 +91,7 @@ import com.zeroui.kit.components.PressFeedback
 import kotlin.math.roundToInt
 
 /** Repository used for update checks and the source link. */
-const val AppRepository = "Nagikun0/JMComicCu"
+const val AppRepository = "m18850428017-hash/JMComicCu"
 
 /** Download site. */
 const val AppSiteUrl = "wedeep.top"
@@ -149,7 +143,7 @@ fun AppSettingsPage(
                     onSelectedIndexChange = { index ->
                         if (index != controller.settings.language) {
                             controller.setLanguage(index)
-                            (context as? Activity)?.recreate()
+                            com.jmcomiccu.data.LocaleHelper.apply(index)
                         }
                     },
                 )
@@ -277,9 +271,7 @@ private fun AddWidgetRow() {
             onDismiss = { showSteps = false },
             onConfirm = {
                 showSteps = false
-                context.startActivity(
-                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)),
-                )
+                com.jmcomiccu.platform.AppEnvironment.openAppSettings()
             },
         )
     }
@@ -615,31 +607,15 @@ private fun LicenseChip(text: String) {
 /** Open source license list collected at build time. */
 @Composable
 fun LicensesPage(pad: PaddingValues) {
-    val context = LocalContext.current
-    val libraries by produceState<List<Library>?>(initialValue = null) {
-        value = withContext(Dispatchers.IO) {
-            runCatching {
-                val json = context.resources.openRawResource(R.raw.aboutlibraries)
-                    .bufferedReader().use { it.readText() }
-                Libs.Builder().withJson(json).build().libraries.sortedBy { it.name.lowercase() }
-            }.getOrDefault(emptyList())
-        }
-    }
-
     LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = pad) {
         item { SectionTitle(stringResource(R.string.dependencies_title)) }
-        val loaded = libraries
-        if (loaded == null) {
-            item {
-                Text(
-                    text = stringResource(R.string.loading),
-                    modifier = Modifier.padding(16.dp),
-                    fontSize = 14.sp,
-                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-                )
-            }
-        } else {
-            items(loaded, key = { it.uniqueId }) { library -> LicenseCard(library) }
+        item {
+            Text(
+                text = com.jmcomiccu.data.BundledLicenses.text(),
+                modifier = Modifier.padding(16.dp),
+                fontSize = 14.sp,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+            )
         }
     }
 }

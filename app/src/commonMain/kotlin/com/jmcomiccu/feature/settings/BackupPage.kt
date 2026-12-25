@@ -1,10 +1,7 @@
 package com.jmcomiccu.feature.settings
 
-import android.app.Activity
 import android.text.format.DateUtils
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -22,6 +19,9 @@ import androidx.compose.ui.unit.dp
 import com.jmcomiccu.R
 import com.jmcomiccu.data.backup.BackupPreview
 import com.jmcomiccu.feature.account.appContainer
+import com.jmcomiccu.platform.AppEnvironment
+import com.jmcomiccu.platform.appContext
+import com.jmcomiccu.platform.pickDocumentBytes
 import com.zeroui.kit.components.ConfirmDialog
 import com.zeroui.kit.components.ListRow
 import com.zeroui.kit.components.ListSection
@@ -29,12 +29,15 @@ import com.zeroui.kit.components.PreferenceIcon
 import com.zeroui.kit.components.SettingIcons
 import com.zeroui.kit.components.Text
 import com.zeroui.kit.theme.ZeroTheme
+import io.kazusa.jmcomic.core.platform.child
+import io.kazusa.jmcomic.core.platform.ensureDirectory
+import io.kazusa.jmcomic.core.platform.writeText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Clock
 
 /** Export of local data to a file and restore from such a file. */
 @Composable
@@ -48,33 +51,6 @@ fun BackupPage(pad: PaddingValues) {
     val invalidText = stringResource(R.string.backup_invalid)
     val restoredFormat = stringResource(R.string.backup_restored)
 
-    val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
-            val ok = withContext(Dispatchers.IO) {
-                runCatching {
-                    val text = backup.export()
-                    context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
-                }.isSuccess
-            }
-            Toast.makeText(context, if (ok) exportedText else failedText, Toast.LENGTH_SHORT).show()
-        }
-    }
-    val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
-            val text = withContext(Dispatchers.IO) {
-                runCatching { context.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() } }.getOrNull()
-            }
-            val preview = text?.let(backup::preview)
-            when {
-                text == null -> Toast.makeText(context, failedText, Toast.LENGTH_SHORT).show()
-                preview == null -> Toast.makeText(context, invalidText, Toast.LENGTH_SHORT).show()
-                else -> pending = text to preview
-            }
-        }
-    }
-
     LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = pad) {
         item(key = "actions") {
             ListSection(title = stringResource(R.string.backup_title)) {
@@ -82,13 +58,43 @@ fun BackupPage(pad: PaddingValues) {
                     title = stringResource(R.string.backup_export),
                     summary = stringResource(R.string.backup_export_summary),
                     startAction = { PreferenceIcon(SettingIcons.backup) },
-                    onClick = { exporter.launch(backupFileName()) },
+                    onClick = {
+                        scope.launch {
+                            val path = withContext(Dispatchers.IO) {
+                                runCatching {
+                                    val text = backup.export()
+                                    val dir = appContext.filesDir.child("backups").apply { ensureDirectory() }
+                                    val file = dir.child(backupFileName())
+                                    file.writeText(text)
+                                    file
+                                }.getOrNull()
+                            }
+                            if (path == null) {
+                                context.toast(failedText)
+                            } else {
+                                context.toast(exportedText)
+                                AppEnvironment.shareFile(path.toString())
+                            }
+                        }
+                    },
                 )
                 ListRow(
                     title = stringResource(R.string.backup_restore),
                     summary = stringResource(R.string.backup_restore_summary),
                     startAction = { PreferenceIcon(SettingIcons.importData) },
-                    onClick = { importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
+                    onClick = {
+                        scope.launch {
+                            val text = withContext(Dispatchers.IO) {
+                                pickDocumentBytes()?.decodeToString()
+                            }
+                            val preview = text?.let(backup::preview)
+                            when {
+                                text == null -> context.toast(failedText)
+                                preview == null -> context.toast(invalidText)
+                                else -> pending = text to preview
+                            }
+                        }
+                    },
                 )
             }
         }
@@ -112,10 +118,9 @@ fun BackupPage(pad: PaddingValues) {
                 pending = null
                 val result = backup.restore(text)
                 if (result == null) {
-                    Toast.makeText(context, invalidText, Toast.LENGTH_SHORT).show()
+                    context.toast(invalidText)
                 } else {
-                    Toast.makeText(context, restoredFormat.format(result.shelfAdded, result.historyAdded), Toast.LENGTH_LONG).show()
-                    if (result.settingsRestored) (context as? Activity)?.recreate()
+                    context.toast(com.zeroui.kit.formatTemplate(restoredFormat, arrayOf(result.shelfAdded, result.historyAdded)))
                 }
             },
         )
@@ -140,5 +145,12 @@ private fun previewText(preview: BackupPreview): String {
     return lines.joinToString("\n")
 }
 
-private fun backupFileName(): String =
-    "jmcomiccu-backup-" + SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date()) + ".json"
+private fun backupFileName(): String {
+    val now = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+    return "jmcomiccu-backup-" +
+        now.year.toString().padStart(4, '0') +
+        now.monthNumber.toString().padStart(2, '0') +
+        now.dayOfMonth.toString().padStart(2, '0') + "-" +
+        now.hour.toString().padStart(2, '0') +
+        now.minute.toString().padStart(2, '0') + ".json"
+}

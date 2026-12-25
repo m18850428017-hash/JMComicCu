@@ -3,10 +3,7 @@
 
 package com.zeroui.kit.effect
 
-import android.graphics.Color as AndroidColor
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
-import java.util.IdentityHashMap
 import kotlin.math.roundToInt
 
 internal object BgEffectConfig {
@@ -146,29 +143,22 @@ internal object BgEffectConfig {
     private const val HUE_SPREAD = 0.4f
 
     internal fun tinted(config: Config, tint: Color): Config {
-        val tintHsv = FloatArray(3)
-        AndroidColor.colorToHSV(tint.toArgb(), tintHsv)
+        val tintHsv = rgbToHsv(tint.red, tint.green, tint.blue)
         val satScale = (tintHsv[1] / 0.35f).coerceIn(0f, 1f)
-        val cache = IdentityHashMap<FloatArray, FloatArray>()
-        fun map(src: FloatArray): FloatArray = cache.getOrPut(src) {
+        val cache = HashMap<Int, FloatArray>()
+        fun map(src: FloatArray): FloatArray = cache.getOrPut(src.hashCode()) {
             val out = src.copyOf()
-            val hsv = FloatArray(3)
-            for (i in 0 until src.size - 3 step 4) {
-                AndroidColor.RGBToHSV(
-                    (src[i] * 255).roundToInt().coerceIn(0, 255),
-                    (src[i + 1] * 255).roundToInt().coerceIn(0, 255),
-                    (src[i + 2] * 255).roundToInt().coerceIn(0, 255),
-                    hsv,
-                )
+            for (i in 0 until src.size - 2 step 4) {
+                val hsv = rgbToHsv(src[i], src[i + 1], src[i + 2])
                 var offset = (hsv[0] - REFERENCE_HUE) % 360f
                 if (offset > 180f) offset -= 360f
                 if (offset < -180f) offset += 360f
                 hsv[0] = ((tintHsv[0] + offset * HUE_SPREAD) % 360f + 360f) % 360f
                 hsv[1] *= satScale
-                val rgb = AndroidColor.HSVToColor(hsv)
-                out[i] = AndroidColor.red(rgb) / 255f
-                out[i + 1] = AndroidColor.green(rgb) / 255f
-                out[i + 2] = AndroidColor.blue(rgb) / 255f
+                val rgb = hsvToRgb(hsv[0], hsv[1], hsv[2])
+                out[i] = rgb[0]
+                out[i + 1] = rgb[1]
+                out[i + 2] = rgb[2]
             }
             out
         }
@@ -182,5 +172,34 @@ internal object BgEffectConfig {
             saturateOffset = config.saturateOffset,
             pointOffset = config.pointOffset,
         )
+    }
+
+    private fun rgbToHsv(r: Float, g: Float, b: Float): FloatArray {
+        val max = maxOf(r, g, b)
+        val min = minOf(r, g, b)
+        val delta = max - min
+        val h = when {
+            delta == 0f -> 0f
+            max == r -> 60f * (((g - b) / delta) % 6f)
+            max == g -> 60f * (((b - r) / delta) + 2f)
+            else -> 60f * (((r - g) / delta) + 4f)
+        }.let { if (it < 0f) it + 360f else it }
+        val s = if (max == 0f) 0f else delta / max
+        return floatArrayOf(h, s, max)
+    }
+
+    private fun hsvToRgb(h: Float, s: Float, v: Float): FloatArray {
+        val c = v * s
+        val x = c * (1f - kotlin.math.abs((h / 60f) % 2f - 1f))
+        val m = v - c
+        val (r1, g1, b1) = when {
+            h < 60f -> Triple(c, x, 0f)
+            h < 120f -> Triple(x, c, 0f)
+            h < 180f -> Triple(0f, c, x)
+            h < 240f -> Triple(0f, x, c)
+            h < 300f -> Triple(x, 0f, c)
+            else -> Triple(c, 0f, x)
+        }
+        return floatArrayOf(r1 + m, g1 + m, b1 + m)
     }
 }

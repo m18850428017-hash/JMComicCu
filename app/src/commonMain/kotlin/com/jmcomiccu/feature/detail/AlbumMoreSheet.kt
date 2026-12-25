@@ -1,7 +1,5 @@
 package com.jmcomiccu.feature.detail
 
-import android.content.ActivityNotFoundException
-import android.content.Intent
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
@@ -15,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.net.toUri
 import com.jmcomiccu.R
 import com.jmcomiccu.comic.OfficialArchive
 import com.jmcomiccu.comic.Outcome
@@ -108,12 +105,7 @@ internal fun AlbumMoreSheet(
                 onDismiss = { archive = null },
                 onConfirm = {
                     archive = null
-                    val opened = try {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, found.url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                        true
-                    } catch (_: ActivityNotFoundException) {
-                        false
-                    }
+                    val opened = context.openUrl(found.url)
                     close { if (!opened) onMessage(openFailed) }
                 },
             )

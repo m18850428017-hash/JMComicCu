@@ -1,6 +1,6 @@
 package com.jmcomiccu.feature.together
 
-import android.os.SystemClock
+import com.jmcomiccu.platform.platformCurrentTimeMillis
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -115,7 +115,7 @@ internal fun TogetherReaderEffects(
     val expected = remember(room.following) { mutableStateOf(chapterId) }
     LaunchedEffect(target, chapterId, pageCount, chapters.size) {
         val spot = target ?: return@LaunchedEffect
-        quietUntil = SystemClock.uptimeMillis() + QuietMillis
+        quietUntil = platformCurrentTimeMillis() + QuietMillis
         if (spot.chapterId != chapterId) {
             if (jump == null && expected.value != chapterId) {
                 together.follow(null)
@@ -134,7 +134,7 @@ internal fun TogetherReaderEffects(
         try {
             if (currentPage() != goal) scrollTo(goal)
         } finally {
-            quietUntil = SystemClock.uptimeMillis() + QuietMillis
+            quietUntil = platformCurrentTimeMillis() + QuietMillis
             together.jumpDone(spot)
         }
     }
@@ -164,7 +164,7 @@ internal fun TogetherReaderEffects(
         if (room.following == null) return@LaunchedEffect
         snapshotFlow { page() }.drop(1).collect { visible ->
             val at = leader ?: return@collect
-            val quiet = visible == glided.intValue || SystemClock.uptimeMillis() < quietUntil
+            val quiet = visible == glided.intValue || platformCurrentTimeMillis() < quietUntil
             if (!quiet && (at.chapterId != chapterId || !near(visible, at.page))) together.follow(null)
         }
     }

@@ -3,8 +3,7 @@ package com.jmcomiccu.feature.main
 import com.jmcomiccu.platform.platformCurrentTimeMillis
 import com.jmcomiccu.platform.platformNanoTime
 
-import android.app.Activity
-import androidx.activity.compose.BackHandler
+import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -46,7 +45,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalContext
+import com.jmcomiccu.platform.AppEnvironment
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -162,7 +161,6 @@ fun MainScreen(
     isActive: Boolean,
     onNavigate: (AppRoute) -> Unit,
 ) {
-    val context = LocalContext.current
     val controller = LocalAppController.current
     val visibleTabs = controller.observe { it.navLayout().order }
     val pagerState = rememberPagerState(
@@ -519,7 +517,7 @@ fun MainScreen(
             onDismiss = { showExit = false },
             onConfirm = {
                 showExit = false
-                (context as? Activity)?.finish()
+                AppEnvironment.exitApp()
             },
         )
     }

@@ -1,9 +1,9 @@
 package com.jmcomiccu.data.stats
 
 import com.jmcomiccu.data.TextStore
-import java.time.Instant
-import java.time.ZoneId
-import java.time.temporal.ChronoUnit
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,8 +22,8 @@ import kotlinx.serialization.json.Json
 class ReadingTimeRepository(
     private val store: TextStore,
     private val scope: CoroutineScope? = null,
-    private val clock: () -> Long = System::currentTimeMillis,
-    private val zone: () -> ZoneId = ZoneId::systemDefault,
+    private val clock: () -> Long = { com.jmcomiccu.platform.platformCurrentTimeMillis() },
+    private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
 ) {
     private val mutable = MutableStateFlow(decode(store.read()))
     private val writeLock = Mutex()
@@ -179,16 +179,19 @@ class ReadingTimeRepository(
 }
 
 /** Local epoch day of [millis]. */
-fun epochDay(millis: Long, zone: ZoneId): Long = Instant.ofEpochMilli(millis).atZone(zone).toLocalDate().toEpochDay()
+fun epochDay(millis: Long, zone: TimeZone): Long = Instant.fromEpochMilliseconds(millis).toLocalDateTime(zone).date.toEpochDays()
 
 /** Splits [start, end) at local hour boundaries and passes each piece's epoch day, hour and length. */
-internal inline fun sliceByHour(start: Long, end: Long, zone: ZoneId, action: (day: Long, hour: Int, millis: Long) -> Unit) {
+internal inline fun sliceByHour(start: Long, end: Long, zone: TimeZone, action: (day: Long, hour: Int, millis: Long) -> Unit) {
     var from = start
     while (from < end) {
-        val time = Instant.ofEpochMilli(from).atZone(zone)
-        val nextHour = time.truncatedTo(ChronoUnit.HOURS).plusHours(1).toInstant().toEpochMilli()
+        val instant = Instant.fromEpochMilliseconds(from)
+        val time = instant.toLocalDateTime(zone)
+        val offsetSeconds = zone.offsetAt(instant).totalSeconds
+        val secondsIntoHour = ((from / 1000L + offsetSeconds) % 3600L + 3600L) % 3600L
+        val nextHour = if (secondsIntoHour == 0L) (from / 1000L + 3600L) * 1000L else (from / 1000L + (3600L - secondsIntoHour)) * 1000L
         val to = minOf(end, nextHour)
-        action(time.toLocalDate().toEpochDay(), time.hour, to - from)
+        action(time.date.toEpochDays(), time.hour, to - from)
         from = to
     }
 }

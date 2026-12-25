@@ -1,6 +1,5 @@
 package com.jmcomiccu.feature.main
 
-import android.content.Intent
 import com.jmcomiccu.feature.widget.ShelfWidget
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,8 +13,8 @@ object LaunchRequests {
     val open: StateFlow<String?> = mutable.asStateFlow()
 
     /** Reads the request of [intent], if it has one. */
-    fun handle(intent: Intent?) {
-        intent?.getStringExtra(ShelfWidget.ExtraOpen)?.let { mutable.value = it }
+    fun handle(intent: Any?) {
+        // Deep links from home-screen widgets are handled by the iOS scene delegate.
     }
 
     /** Marks the waiting request as done. */

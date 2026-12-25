@@ -15,21 +15,25 @@ targets:
       - path: iosProbe
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.jmcomiccu.probe
+        PRODUCT_BUNDLE_IDENTIFIER: com.jmcomiccu
         PRODUCT_NAME: JMComicCu
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: JMComicCu
+        INFOPLIST_KEY_UIViewControllerBasedStatusBarAppearance: NO
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Pick a home background image"
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Save cover images to your photo library"
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Connect directly to friends in watch-together rooms"
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
         ENABLE_USER_SCRIPT_SANDBOXING: NO
-        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../iosProbe/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../app/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
         OTHER_LDFLAGS: "$(inherited) -framework ComposeApp"
     preBuildScripts:
       - name: Build Kotlin Framework
         script: |
           cd "$SRCROOT/.."
-          ./gradlew :iosProbe:embedAndSignAppleFrameworkForXcode
+          bash ./gradlew :app:embedAndSignAppleFrameworkForXcode
         basedOnDependencyAnalysis: false

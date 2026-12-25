@@ -1,7 +1,6 @@
 package com.jmcomiccu.data
 
-import android.content.Context
-import androidx.core.content.edit
+import com.jmcomiccu.platform.AppContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,17 +24,17 @@ interface SettingsStorage {
 }
 
 /** [SettingsStorage] backed by shared preferences. */
-class SharedPreferencesSettingsStorage(context: Context) : SettingsStorage {
-    private val preferences = context.getSharedPreferences(FileName, Context.MODE_PRIVATE)
+class SharedPreferencesSettingsStorage(context: AppContext) : SettingsStorage {
+    private val preferences = context.applicationContext.preferences(FileName)
 
-    override fun read(): String? = preferences.getString(Key, null)
+    override fun read(): String? = preferences.getString(Key)
 
     override fun write(value: String) {
-        preferences.edit { putString(Key, value) }
+        preferences.putString(Key, value)
     }
 
     override fun backup(value: String) {
-        preferences.edit { putString(BackupKey, value) }
+        preferences.putString(BackupKey, value)
     }
 
     private companion object {

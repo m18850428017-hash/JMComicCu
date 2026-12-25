@@ -2,7 +2,7 @@ package com.jmcomiccu.comic
 
 import androidx.compose.runtime.Immutable
 import kotlinx.serialization.Serializable
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
 
 /** Signed-in account summary. */
 @Immutable

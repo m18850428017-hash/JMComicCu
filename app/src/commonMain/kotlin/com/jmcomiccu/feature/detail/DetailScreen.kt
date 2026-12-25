@@ -1,11 +1,5 @@
 package com.jmcomiccu.feature.detail
 
-import android.Manifest
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.pm.PackageManager
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -55,7 +49,6 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jmcomiccu.R
 import com.jmcomiccu.comic.ComicChapter
@@ -169,11 +162,7 @@ fun DetailScreen(albumId: String, onBack: () -> Unit, onNavigate: (AppRoute) -> 
     val context = LocalContext.current
     val queuedText = stringResource(R.string.download_added)
     val copiedText = stringResource(R.string.detail_id_copied)
-    val notifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     val startDownload: (ComicDetail, List<ComicChapter>) -> Unit = { detail, chapters ->
-        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
-            PackageManager.PERMISSION_GRANTED
-        if (!granted) notifications.launch(Manifest.permission.POST_NOTIFICATIONS)
         downloads.enqueue(detail, chapters)
         viewModel.collected()
         scope.launch { snackbar.showSnackbar(queuedText) }
@@ -251,8 +240,7 @@ fun DetailScreen(albumId: String, onBack: () -> Unit, onNavigate: (AppRoute) -> 
                     },
                     onTagLongPress = { tagAction = it },
                     onCopyId = {
-                        context.getSystemService(ClipboardManager::class.java)
-                            ?.setPrimaryClip(ClipData.newPlainText("JM", "JM$albumId"))
+                        context.copyToClipboard("JM$albumId")
                         scope.launch { snackbar.showSnackbar(copiedText) }
                     },
                     placeholderCover = opened?.coverUrl,

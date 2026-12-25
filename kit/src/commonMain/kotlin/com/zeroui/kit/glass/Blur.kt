@@ -1,6 +1,5 @@
 package com.zeroui.kit.glass
 
-import android.os.Build
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,8 +47,7 @@ private val TopBarBlurFadeDistance = 48.dp
 
 /** True when AGSL runtime shaders are available. */
 // RuntimeShader only exists from API 33, whatever the library check says.
-fun shaderUsable(): Boolean =
-    isRuntimeShaderSupported() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+fun shaderUsable(): Boolean = isRuntimeShaderSupported()
 
 /** Sampling layer for floating bars; null when blur and the HyperOS 4 glass are off or not available. */
 @Composable

@@ -33,10 +33,9 @@ import com.zeroui.kit.components.LoadingIndicator
 import com.zeroui.kit.components.ManagedBottomSheet
 import com.zeroui.kit.components.Text
 import com.zeroui.kit.theme.ZeroTheme
-import java.time.DayOfWeek
-import java.time.LocalDate
-import java.time.format.TextStyle
-import androidx.compose.ui.platform.LocalConfiguration
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalDate
+import com.jmcomiccu.platform.weekdayNarrow
 
 /** Month calendar of the check-in event; unsigned past days can be made up. */
 @Composable
@@ -123,11 +122,10 @@ internal fun CheckInCalendarSheet(
 
 @Composable
 private fun WeekHeader() {
-    val locale = LocalConfiguration.current.locales[0]
     Row(modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
         DayOfWeek.entries.forEach { weekday ->
             Text(
-                text = weekday.getDisplayName(TextStyle.NARROW, locale),
+                text = weekdayNarrow(weekday),
                 style = ZeroTheme.typography.caption,
                 color = ZeroTheme.colors.contentMuted,
                 textAlign = TextAlign.Center,

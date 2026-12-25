@@ -1,13 +1,9 @@
 package com.zeroui.kit.theme
 
-import android.os.Build
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.hct.Hct
 import com.materialkolor.dynamiccolor.DynamicScheme
@@ -26,7 +22,7 @@ import com.materialkolor.scheme.SchemeVibrant
 internal const val MaterialBaselineSeed: Int = 0xFF6750A4.toInt()
 
 /** True when the platform uses the 2025 color specification. */
-internal val UseColorSpec2025: Boolean get() = Build.VERSION.SDK_INT >= 36
+internal val UseColorSpec2025: Boolean get() = true
 
 /** Returns the Material color scheme for the given theme inputs. */
 @Composable
@@ -37,13 +33,9 @@ internal fun rememberMaterialColorScheme(
     palette: PaletteStyle,
     colorSpec: ColorSpecMode,
 ): ColorScheme {
-    val context = LocalContext.current
     return remember(dark, dynamicColor, seedColor, palette, colorSpec) {
         when {
-            // Wallpaper colors exist from Android 12; older systems fall through to
-            // the baseline palette.
-            dynamicColor && seedColor == 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-                if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            // iOS has no Material You wallpaper color source; fall through to the baseline palette.
             dynamicColor && seedColor != 0 -> colorSchemeFromSeed(seedColor, palette, dark, colorSpec)
             else -> colorSchemeFromSeed(MaterialBaselineSeed, PaletteStyle.TonalSpot, dark, colorSpec)
         }

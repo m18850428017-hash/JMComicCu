@@ -20,7 +20,6 @@ kotlin {
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.websockets)
             implementation(libs.cryptography.core)
-            implementation("org.jetbrains.compose.ui:ui:1.13.0")
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)

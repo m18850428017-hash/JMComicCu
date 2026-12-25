@@ -1,6 +1,7 @@
 package com.jmcomiccu.data
 
-import android.util.Base64
+import kotlin.io.encoding.Base64
+import kotlin.io.encoding.ExperimentalEncodingApi
 import com.jmcomiccu.feature.settings.AppearanceExtras
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -11,9 +12,9 @@ object AppearanceCode {
     // simply stop recognizing it.
     private const val Prefix = "ZUI1-"
 
-    // Codes travel through chat apps: no line breaks, no '+', '/' or '=' that get
-    // mangled or cut off when a message is linkified.
-    private const val Flags = Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING
+    // Codes travel through chat apps: no '+', '/' or '=' that get mangled when linkified.
+    @OptIn(ExperimentalEncodingApi::class)
+    private val UrlSafe = Base64.UrlSafe.withPadding(Base64.PaddingOption.ABSENT_OPTIONAL)
 
     // Matches inside a longer text so a whole pasted message works.
     private val Pattern = Regex("""ZUI1-[A-Za-z0-9_-]+""")
@@ -40,6 +41,7 @@ object AppearanceCode {
     )
 
     /** Encodes the shareable part of [settings]. */
+    @OptIn(ExperimentalEncodingApi::class)
     fun export(settings: AppSettings): String {
         val payload = Payload(
             themeMode = settings.themeMode,
@@ -57,18 +59,19 @@ object AppearanceCode {
             colorSpec = settings.colorSpec,
         )
         val bytes = json.encodeToString(Payload.serializer(), payload).toByteArray()
-        return Prefix + Base64.encodeToString(bytes, Flags)
+        return Prefix + UrlSafe.encode(bytes)
     }
 
     /** True when [text] contains a code. */
     fun looksLike(text: String): Boolean = Pattern.containsMatchIn(text)
 
     /** Applies the first code in [text] onto [current]; null when there is no valid code. */
+    @OptIn(ExperimentalEncodingApi::class)
     fun apply(current: AppSettings, text: String): AppSettings? {
         val match = Pattern.find(text)?.value ?: return null
         val payload = runCatching {
-            val bytes = Base64.decode(match.removePrefix(Prefix), Flags)
-            json.decodeFromString(Payload.serializer(), String(bytes))
+            val bytes = UrlSafe.decode(match.removePrefix(Prefix))
+            json.decodeFromString(Payload.serializer(), bytes.decodeToString())
         }.getOrNull() ?: return null
         return current.copy(
             themeMode = payload.themeMode,

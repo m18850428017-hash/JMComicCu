@@ -5,7 +5,6 @@ import kotlin.concurrent.Volatile
 import com.jmcomiccu.platform.platformCurrentTimeMillis
 import com.jmcomiccu.platform.platformNanoTime
 
-import android.text.Html
 import com.jmcomiccu.data.TextStore
 import com.jmcomiccu.data.searchExcluding
 import com.jmcomiccu.data.withoutBlocked
@@ -36,7 +35,8 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
+import com.jmcomiccu.platform.todayLocalDate
 
 /**
  * Comic data for the pages, mapped from [JmxCore] results.
@@ -306,7 +306,7 @@ class ComicRepository(
 
     override suspend fun dailyCheckIn(userId: String): Outcome<DailyCheckIn?> = call {
         ensureReady()
-        core.libraryApi.dailyInfo(userId).map { info -> info?.toCheckIn(LocalDate.now().dayOfMonth) }
+        core.libraryApi.dailyInfo(userId).map { info -> info?.toCheckIn(todayLocalDate().dayOfMonth) }
     }
 
     override suspend fun checkIn(userId: String, dailyId: String): Outcome<String> = call {
@@ -824,4 +824,34 @@ internal fun JmxError.isAuthFailure(): Boolean = when (this) {
     is JmxError.Http -> code == 401
     is JmxError.Api -> code == 401 || message.contains("請先登入") || message.contains("请先登录")
     else -> false
+}
+
+
+private fun String?.decodeHtml(): String? = this?.let(::decodeHtmlEntities)
+
+/** Minimal common replacement for android.text.Html.fromHtml used for API titles and messages. */
+internal fun decodeHtmlEntities(input: String): String {
+    val withoutTags = input.replace(Regex("<br\\s*/?>", RegexOption.IGNORE_CASE), "\n")
+        .replace(Regex("<[^>]+>"), "")
+    val numeric = Regex("&#(x?[0-9A-Fa-f]+);")
+    val replacedNumeric = numeric.replace(withoutTags) { match ->
+        val raw = match.groupValues[1]
+        val code = if (raw.startsWith("x") || raw.startsWith("X")) raw.substring(1).toIntOrNull(16) else raw.toIntOrNull()
+        if (code != null && code in 0..0x10FFFF) codePointString(code) else match.value
+    }
+    return replacedNumeric
+        .replace("&nbsp;", " ")
+        .replace("&quot;", "\"")
+        .replace("&apos;", "'")
+        .replace("&#39;", "'")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&amp;", "&")
+}
+
+private fun codePointString(code: Int): String = if (code <= 0xFFFF) {
+    code.toChar().toString()
+} else {
+    val value = code - 0x10000
+    charArrayOf((0xD800 + (value ushr 10)).toChar(), (0xDC00 + (value and 0x3FF)).toChar()).concatToString()
 }

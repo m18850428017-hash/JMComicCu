@@ -1,7 +1,5 @@
 package com.zeroui.kit.glass
 
-import android.os.Build
-import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
@@ -25,9 +23,8 @@ import com.zeroui.kit.theme.GlassMode
 import com.zeroui.kit.theme.LocalGlassMode
 import com.zeroui.kit.theme.isMaterial
 
-/** True on Android 13 and above. */
-@ChecksSdkIntAtLeast(api = Build.VERSION_CODES.TIRAMISU)
-fun isLiquidGlassSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+/** True when the platform runtime shader support is available. */
+fun isLiquidGlassSupported(): Boolean = top.yukonga.miuix.kmp.material.isRuntimeShaderSupported()
 
 /** Liquid Glass strength multiplier. */
 val LocalLiquidIntensity = compositionLocalOf { 1f }

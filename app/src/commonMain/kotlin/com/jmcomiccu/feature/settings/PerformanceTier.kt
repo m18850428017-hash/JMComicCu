@@ -1,12 +1,10 @@
 package com.jmcomiccu.feature.settings
 
-import android.app.ActivityManager
-import android.content.Context
-import android.os.Build
+import com.jmcomiccu.platform.AppContext
+import com.jmcomiccu.platform.AppEnvironment
 import androidx.annotation.StringRes
 import com.jmcomiccu.R
 import com.zeroui.kit.theme.GlassMode
-import java.io.File
 
 /** Appearance preset for a class of phone: glass material and top bar blur on the Miuix style; [tagsRes] name what it turns on. */
 enum class PerformanceTier(
@@ -48,20 +46,15 @@ data class DeviceProfile(
     val suggestedTier: PerformanceTier get() = suggestTier(this)
 }
 
-/** Reads the hardware facts of this phone. */
-fun readDeviceProfile(context: Context): DeviceProfile {
-    val manager = context.getSystemService(ActivityManager::class.java)
-    val memory = manager?.let { ActivityManager.MemoryInfo().also(it::getMemoryInfo).totalMem } ?: 0L
+/** Reads the hardware facts of this device. */
+fun readDeviceProfile(context: AppContext): DeviceProfile {
+    val memory = AppEnvironment.physicalMemoryBytes
     return DeviceProfile(
-        soc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            Build.SOC_MODEL.takeUnless { it.isBlank() || it == Build.UNKNOWN }.orEmpty()
-        } else {
-            ""
-        },
+        soc = "IOS",
         ramGb = marketedRamGb(memory),
-        cpuMaxMhz = cpuMaxMhz(),
-        performanceClass = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Build.VERSION.MEDIA_PERFORMANCE_CLASS else 0,
-        lowRam = manager?.isLowRamDevice == true,
+        cpuMaxMhz = 0,
+        performanceClass = 0,
+        lowRam = false,
     )
 }
 
@@ -71,13 +64,19 @@ fun readDeviceProfile(context: Context): DeviceProfile {
  */
 internal fun suggestTier(device: DeviceProfile): PerformanceTier {
     if (device.lowRam || (device.ramGb in 1..4)) return PerformanceTier.Low
+    if (device.soc == "IOS") {
+        return when {
+            device.ramGb >= 8 -> PerformanceTier.High
+            device.ramGb >= 6 -> PerformanceTier.Mid
+            else -> PerformanceTier.Low
+        }
+    }
     val chip = socTier(device.soc)
     val tier = chip ?: when {
-        device.performanceClass >= Build.VERSION_CODES.TIRAMISU -> PerformanceTier.High
-        device.cpuMaxMhz >= 3_000 && device.ramGb >= 8 -> PerformanceTier.High
-        device.performanceClass >= Build.VERSION_CODES.S -> PerformanceTier.Mid
-        device.cpuMaxMhz >= 2_400 && device.ramGb >= 6 -> PerformanceTier.Mid
-        device.cpuMaxMhz == 0 && device.ramGb >= 8 -> PerformanceTier.Mid
+        device.ramGb >= 8 -> PerformanceTier.High
+        device.cpuMaxMhz >= 3_000 -> PerformanceTier.High
+        device.ramGb >= 6 -> PerformanceTier.Mid
+        device.cpuMaxMhz >= 2_400 -> PerformanceTier.Mid
         else -> PerformanceTier.Low
     }
     return if (tier == PerformanceTier.High && device.ramGb in 1..6) PerformanceTier.Mid else tier
@@ -148,10 +147,3 @@ internal fun marketedRamGb(totalBytes: Long): Int {
 
 private val RamSizes = listOf(2, 3, 4, 6, 8, 12, 16, 24)
 
-/** Highest `cpuinfo_max_freq` of all cores in MHz; 0 when none can be read. */
-private fun cpuMaxMhz(): Int {
-    val cores = File("/sys/devices/system/cpu").listFiles { file -> file.name.matches(Regex("""cpu\d+""")) }.orEmpty()
-    return cores.maxOfOrNull { core ->
-        runCatching { File(core, "cpufreq/cpuinfo_max_freq").readText().trim().toInt() / 1000 }.getOrDefault(0)
-    } ?: 0
-}

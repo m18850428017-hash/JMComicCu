@@ -8,9 +8,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.foundation.layout.PaddingValues
 import com.zeroui.kit.components.ListSection
 import com.jmcomiccu.data.ReaderBackground
-import android.content.res.Configuration
-import android.view.WindowManager
-import androidx.activity.compose.LocalActivity
+import com.zeroui.kit.compat.Configuration
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -76,15 +74,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -573,7 +567,7 @@ private fun PreloadEffect(pages: List<ReaderPage>, current: Int, count: Int, wid
     val quality = LocalImageQuality.current
     LaunchedEffect(pages, current, count, widthPx, quality) {
         if (widthPx <= 0) return@LaunchedEffect
-        val loader = SingletonImageLoader.get(context)
+        val loader = SingletonImageLoader.get(com.jmcomiccu.platform.coilPlatformContext)
         for (index in preloadRange(current, pages.size, count)) {
             loader.enqueue(readerPageRequest(context, pages[index], widthPx, retryKey = 0, quality = quality))
         }
@@ -1114,53 +1108,21 @@ private fun ChapterEnd(next: ComicChapter?, onNext: (ComicChapter) -> Unit, onBa
     }
 }
 
-/** Applies the reader brightness to the window while composed. */
+/** Applies the reader brightness while composed; null restores the system brightness. */
 @Composable
 internal fun WindowBrightness(prefs: ReaderPrefs) {
-    val window = LocalActivity.current?.window ?: return
-    val value = if (prefs.followSystemBrightness) {
-        WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
-    } else {
-        prefs.brightness.coerceIn(MinBrightness, 1f)
-    }
-    DisposableEffect(window, value) {
-        window.attributes = window.attributes.apply { screenBrightness = value }
-        onDispose {
-            window.attributes = window.attributes.apply {
-                screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
-            }
-        }
+    val value = if (prefs.followSystemBrightness) null else prefs.brightness.coerceIn(MinBrightness, 1f)
+    DisposableEffect(value) {
+        com.jmcomiccu.platform.AppEnvironment.setScreenBrightness(value)
+        onDispose { com.jmcomiccu.platform.AppEnvironment.setScreenBrightness(null) }
     }
 }
 
 /** Hides the system bars while [hideBars] is true; keeps the screen on while [keepScreenOn] is true. */
 @Composable
 internal fun ImmersiveMode(hideBars: Boolean, keepScreenOn: Boolean, lightBackground: Boolean = false) {
-    val window = LocalActivity.current?.window ?: return
-    val view = LocalView.current
-    val controller = remember(window, view) { WindowCompat.getInsetsController(window, view) }
-    DisposableEffect(hideBars) {
-        controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        if (hideBars) {
-            controller.hide(WindowInsetsCompat.Type.systemBars())
-        } else {
-            controller.show(WindowInsetsCompat.Type.systemBars())
-        }
-        onDispose { }
-    }
-    DisposableEffect(keepScreenOn) {
-        view.keepScreenOn = keepScreenOn
-        onDispose { view.keepScreenOn = false }
-    }
-    DisposableEffect(lightBackground) {
-        val lightStatus = controller.isAppearanceLightStatusBars
-        val lightNavigation = controller.isAppearanceLightNavigationBars
-        controller.isAppearanceLightStatusBars = lightBackground
-        controller.isAppearanceLightNavigationBars = lightBackground
-        onDispose {
-            controller.show(WindowInsetsCompat.Type.systemBars())
-            controller.isAppearanceLightStatusBars = lightStatus
-            controller.isAppearanceLightNavigationBars = lightNavigation
-        }
+    DisposableEffect(hideBars, keepScreenOn) {
+        com.jmcomiccu.platform.AppEnvironment.setImmersive(hideBars, keepScreenOn)
+        onDispose { com.jmcomiccu.platform.AppEnvironment.setImmersive(false, false) }
     }
 }

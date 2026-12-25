@@ -1,9 +1,9 @@
 package com.jmcomiccu.comic
 
-import android.content.Context
-import android.content.SharedPreferences
-import androidx.core.content.edit
+import com.jmcomiccu.platform.AppContext
+import com.jmcomiccu.platform.KeyValuePrefs
 import io.kazusa.jmcomic.core.cache.KeyValueStore
+import io.kazusa.jmcomic.core.platform.child
 import io.kazusa.jmcomic.core.runtime.JmxCore
 import io.kazusa.jmcomic.core.runtime.JmxCoreConfig
 import io.kazusa.jmcomic.core.session.PersistentCookieStore
@@ -14,31 +14,28 @@ enum class ContentLanguage(val code: String) {
     Traditional("TW"),
 }
 
-/** Builds the process-wide [JmxCore] backed by SharedPreferences and the cache directory. */
-internal fun createComicCore(context: Context, language: () -> ContentLanguage): JmxCore {
+/** Builds the process-wide [JmxCore] backed by preferences and the cache directory. */
+internal fun createComicCore(context: AppContext, language: () -> ContentLanguage): JmxCore {
     val appContext = context.applicationContext
-    val store = SharedPreferencesKeyValueStore(
-        appContext.getSharedPreferences(CORE_PREFERENCES, Context.MODE_PRIVATE),
-    )
+    val prefs = appContext.preferences(CORE_PREFERENCES)
+    val store = PreferencesKeyValueStore(prefs)
     return JmxCore.create(
         JmxCoreConfig(
             keyValueStore = store,
             cookieStore = PersistentCookieStore(store),
             contentLanguageProvider = { language().code },
-            responseCacheDirectory = appContext.cacheDir.resolve(API_CACHE_DIRECTORY).toPath(),
+            responseCacheDirectory = appContext.cacheDir.child(API_CACHE_DIRECTORY),
         ),
     )
 }
 
-private class SharedPreferencesKeyValueStore(
-    private val preferences: SharedPreferences,
+private class PreferencesKeyValueStore(
+    private val preferences: KeyValuePrefs,
 ) : KeyValueStore {
-    override fun getString(key: String): String? = preferences.getString(key, null)
+    override fun getString(key: String): String? = preferences.getString(key)
 
     override fun putString(key: String, value: String?) {
-        preferences.edit {
-            if (value == null) remove(key) else putString(key, value)
-        }
+        if (value == null) preferences.remove(key) else preferences.putString(key, value)
     }
 }
 

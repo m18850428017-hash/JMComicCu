@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -37,9 +36,8 @@ import com.zeroui.kit.components.Card
 import com.zeroui.kit.components.Icon
 import com.zeroui.kit.components.Text
 import com.zeroui.kit.theme.ZeroTheme
-import java.time.LocalDate
-import java.time.format.TextStyle
-import java.util.Locale
+import kotlinx.datetime.LocalDate
+import com.jmcomiccu.platform.weekdayNarrow
 import kotlinx.coroutines.delay
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.ChevronForward
@@ -62,7 +60,7 @@ internal fun durationParts(millis: Float): Pair<String, String> =
     if (millis < ReadingLog.HourMillis) {
         (millis / ReadingLog.MinuteMillis).toInt().toString() to stringResource(R.string.reading_time_unit_min)
     } else {
-        String.format(Locale.ROOT, "%.1f", millis / ReadingLog.HourMillis) to stringResource(R.string.reading_time_unit_hour)
+        oneDecimal(millis / ReadingLog.HourMillis) to stringResource(R.string.reading_time_unit_hour)
     }
 
 /** Large animated figure with a small unit after it. */
@@ -113,9 +111,8 @@ fun ReadingTimeCard(repository: ReadingTimeRepository, log: ReadingLog, onClick:
     val weekMillis = week.sumOf { it.millis }
     val checked = log.checkedIn(today)
     val burst = rememberCheckInBurst(repository, log, today)
-    val locale = LocalConfiguration.current.locales[0]
-    val labels = remember(week, locale) {
-        week.map { LocalDate.ofEpochDay(it.start).dayOfWeek.getDisplayName(TextStyle.NARROW, locale) }
+    val labels = remember(week) {
+        week.map { weekdayNarrow(LocalDate.fromEpochDays(it.start).dayOfWeek) }
     }
     Card(
         modifier = modifier,
@@ -221,4 +218,9 @@ private fun MiniWeek(values: List<Long>, labels: List<String>, goalMillis: Long)
             }
         }
     }
+}
+
+private fun oneDecimal(value: Float): String {
+    val tenths = (value * 10f + 0.5f).toInt()
+    return "${tenths / 10}.${tenths % 10}"
 }

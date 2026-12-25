@@ -3,7 +3,6 @@
 
 package com.zeroui.kit.effect
 
-import android.os.Build
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Box
@@ -42,7 +41,7 @@ fun BgEffectBackground(
     tint: Color? = null,
     content: @Composable (BoxScope.() -> Unit),
 ) {
-    val shaderSupported = isRuntimeShaderSupported() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+    val shaderSupported = isRuntimeShaderSupported()
     if (!shaderSupported) {
         Box(modifier = modifier, content = content)
         return

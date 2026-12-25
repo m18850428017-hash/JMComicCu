@@ -1,9 +1,6 @@
 package com.jmcomiccu.data.together
 
-import java.net.InetAddress
-import java.net.Socket
-import java.util.concurrent.TimeUnit
-import javax.net.SocketFactory
+import com.jmcomiccu.platform.TimeUnit
 import kotlinx.serialization.Serializable
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -37,7 +34,6 @@ class WebSocketRoomTransport(private val baseUrl: String = RelayUrl) : RoomTrans
         OkHttpClient.Builder()
             .connectTimeout(15, TimeUnit.SECONDS)
             .pingInterval(25, TimeUnit.SECONDS)
-            .socketFactory(PromptSocketFactory)
             .build()
     }
 
@@ -73,25 +69,6 @@ class WebSocketRoomTransport(private val baseUrl: String = RelayUrl) : RoomTrans
         const val RelayUrl = "https://api.wedeep.top"
         const val NormalClosure = 1000
     }
-}
-
-/** Creates sockets that send small frames at once. */
-private object PromptSocketFactory : SocketFactory() {
-    private val base = getDefault()
-
-    private fun Socket.prompt() = apply { tcpNoDelay = true }
-
-    override fun createSocket(): Socket = base.createSocket().prompt()
-
-    override fun createSocket(host: String, port: Int): Socket = base.createSocket(host, port).prompt()
-
-    override fun createSocket(host: String, port: Int, localHost: InetAddress, localPort: Int): Socket =
-        base.createSocket(host, port, localHost, localPort).prompt()
-
-    override fun createSocket(host: InetAddress, port: Int): Socket = base.createSocket(host, port).prompt()
-
-    override fun createSocket(address: InetAddress, port: Int, localAddress: InetAddress, localPort: Int): Socket =
-        base.createSocket(address, port, localAddress, localPort).prompt()
 }
 
 /** Close codes of the relay. */

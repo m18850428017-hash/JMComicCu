@@ -80,9 +80,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.SnackbarHost
 import top.yukonga.miuix.kmp.basic.SnackbarHostState
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
+import kotlinx.datetime.LocalDate
+import com.jmcomiccu.platform.epochSecondsToDate
+import com.jmcomiccu.platform.todayLocalDate
 
 /** Page that asks to sign in when no account is signed in. */
 @Composable
@@ -110,7 +110,7 @@ internal fun MemberPage(
 }
 
 /** Date of epoch [seconds] in the device zone. */
-private fun epochDate(seconds: Long): String = Instant.ofEpochSecond(seconds).atZone(ZoneId.systemDefault()).toLocalDate().toString()
+private fun epochDate(seconds: Long): String = epochSecondsToDate(seconds)
 
 /** Albums followed for serial updates; long press unfollows. */
 @Composable
@@ -472,7 +472,7 @@ private fun taskKindLabel(kind: TaskKind): Int = when (kind) {
 class CheckInHistoryViewModel(
     private val member: MemberSource,
     private val userId: String,
-    private val currentYear: Int = LocalDate.now().year,
+    private val currentYear: Int = todayLocalDate().year,
 ) : MessageViewModel() {
     private val mutableYears = MutableStateFlow(listOf((currentYear - 1).toString(), currentYear.toString()))
     private val mutableYear = MutableStateFlow(currentYear.toString())

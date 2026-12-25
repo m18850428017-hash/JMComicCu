@@ -10,6 +10,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            implementation(libs.androidx.annotation)
             api(project(":platform"))
             api(compose.runtime)
             api(compose.foundation)

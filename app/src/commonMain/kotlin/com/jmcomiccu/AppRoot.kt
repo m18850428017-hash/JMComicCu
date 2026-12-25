@@ -1,6 +1,5 @@
 package com.jmcomiccu
 
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -81,13 +80,11 @@ import top.yukonga.miuix.kmp.basic.SnackbarHostState
 import top.yukonga.miuix.kmp.nav.core.NavController
 import top.yukonga.miuix.kmp.nav.core.rememberNavController
 import kotlinx.coroutines.launch
-import android.widget.Toast
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
 import com.jmcomiccu.feature.account.appAccount
 import com.jmcomiccu.feature.reader.NovelReaderScreen
 import com.jmcomiccu.feature.together.ClipboardInviteEffect
@@ -103,7 +100,6 @@ private enum class RootStage { Agreement, Setup, App }
 @Composable
 fun AppRoot(agreementAccepted: Boolean, setupPending: Boolean, pageTransition: PageTransition) {
     val controller = LocalAppController.current
-    val activity = LocalActivity.current
     val stage = when {
         !agreementAccepted -> RootStage.Agreement
         setupPending -> RootStage.Setup
@@ -115,7 +111,7 @@ fun AppRoot(agreementAccepted: Boolean, setupPending: Boolean, pageTransition: P
         label = "appRoot",
     ) { current ->
         when (current) {
-            RootStage.Agreement -> AgreementGate(onAccept = controller::acceptAgreement, onDecline = { activity?.finish() })
+            RootStage.Agreement -> AgreementGate(onAccept = controller::acceptAgreement, onDecline = { com.jmcomiccu.platform.AppEnvironment.exitApp() })
             RootStage.Setup -> AppearanceSetup(onDone = controller::finishSetup)
             RootStage.App -> AppNavGraph(pageTransition)
         }
@@ -134,7 +130,6 @@ private fun AppNavGraph(pageTransition: PageTransition) {
         onStopOrDispose {}
     }
     val together = container.together
-    val context = LocalContext.current
     LifecycleStartEffect(together) {
         together.onForeground()
         onStopOrDispose { together.onBackground() }
@@ -144,7 +139,7 @@ private fun AppNavGraph(pageTransition: PageTransition) {
         if (username != null) together.setName(username)
     }
     LaunchedEffect(together) {
-        together.ends.collect { Toast.makeText(context, roomEndText(it), Toast.LENGTH_LONG).show() }
+        together.ends.collect { com.jmcomiccu.platform.AppEnvironment.toast(roomEndText(it)) }
     }
     val hero = remember { CoverHero() }
     val navigate: (AppRoute) -> Unit = remember(controller) { { route -> controller.pushUnique(route) } }

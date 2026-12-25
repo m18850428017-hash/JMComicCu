@@ -1,6 +1,6 @@
 package com.jmcomiccu.feature.downloads
 
-import androidx.activity.compose.BackHandler
+import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,9 +18,8 @@ import top.yukonga.miuix.kmp.icon.symbol.Ok
 import top.yukonga.miuix.kmp.icon.symbol.SelectAll
 import top.yukonga.miuix.kmp.icon.symbol.Sort1
 import android.text.format.Formatter
+import io.kazusa.jmcomic.core.platform.child
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -424,17 +423,27 @@ fun DownloadAlbumScreen(albumId: String, onBack: () -> Unit, onNavigate: (AppRou
     LaunchedEffect(exporter) {
         exporter.results.collect { outcome ->
             val message = when (outcome) {
-                is Outcome.Ok -> exportedFormat.format(outcome.value)
+                is Outcome.Ok -> {
+                    val baseName = DownloadRepository.exportName(album?.title?.ifBlank { "JM$albumId" } ?: "JM$albumId")
+                    val zipPath = com.jmcomiccu.platform.appContext.filesDir.child("exports").child("$baseName.zip").toString()
+                    com.jmcomiccu.platform.AppEnvironment.shareFile(zipPath)
+                    com.zeroui.kit.formatTemplate(exportedFormat, arrayOf(outcome.value))
+                }
                 is Outcome.Err -> outcome.message.ifBlank { exportFailed }
             }
             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
         }
     }
-    val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) exporter.export(albumId, ExportTarget.Folder(uri))
-    }
-    val zipPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
-        if (uri != null) exporter.export(albumId, ExportTarget.Zip(uri))
+    val exportsRoot = com.jmcomiccu.platform.appContext.filesDir.child("exports")
+    val exportNote = com.jmcomiccu.platform.appContext.filesDir.child("exports")
+    fun startExport(zip: Boolean) {
+        val baseName = DownloadRepository.exportName(album?.title?.ifBlank { "JM$albumId" } ?: "JM$albumId")
+        val target = if (zip) {
+            ExportTarget.Zip(exportsRoot.child("$baseName.zip").toString())
+        } else {
+            ExportTarget.Folder(exportsRoot.child(baseName).toString())
+        }
+        exporter.export(albumId, target)
     }
 
     LaunchedEffect(album == null) { if (album == null) onBack() }
@@ -525,12 +534,12 @@ fun DownloadAlbumScreen(albumId: String, onBack: () -> Unit, onNavigate: (AppRou
                 ListRow(
                     title = stringResource(R.string.export_folder),
                     summary = stringResource(R.string.export_folder_summary),
-                    onClick = { close { folderPicker.launch(null) } },
+                    onClick = { close { startExport(zip = false) } },
                 )
                 ListRow(
                     title = stringResource(R.string.export_zip),
                     summary = stringResource(R.string.export_zip_summary),
-                    onClick = { close { zipPicker.launch(DownloadRepository.exportName(album.title) + ".zip") } },
+                    onClick = { close { startExport(zip = true) } },
                 )
             }
             Spacer(Modifier.height(16.dp))
@@ -615,11 +624,11 @@ private fun rememberAlbumBytes(downloads: DownloadRepository, album: AlbumDownlo
 }
 
 private fun coverUrl(downloads: DownloadRepository, album: AlbumDownload): String =
-    downloads.coverFile(album.albumId)?.toURI()?.toString() ?: album.coverUrl
+    downloads.coverFile(album.albumId)?.let { "file://" + it.toString() } ?: album.coverUrl
 
 @Composable
 private fun albumSummary(album: AlbumDownload, bytes: Long): String {
-    val size = Formatter.formatShortFileSize(LocalContext.current, bytes)
+    val size = Formatter.formatShortFileSize(bytes)
     return stringResource(R.string.downloads_album_summary, album.doneCount, album.chapters.size, size)
 }
 

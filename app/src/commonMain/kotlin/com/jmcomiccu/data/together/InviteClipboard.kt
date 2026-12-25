@@ -1,29 +1,27 @@
 package com.jmcomiccu.data.together
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
 import com.jmcomiccu.data.TextStore
+import com.jmcomiccu.platform.AppContext
+import com.jmcomiccu.platform.AppEnvironment
+import io.kazusa.jmcomic.core.crypto.JmxHash
 
 private const val MaxClipLength = 1_000
 
-/** Invite codes on the clipboard. [seenStore] keeps the time of the last clip that was looked at. */
-class InviteClipboard(context: Context, private val seenStore: TextStore) {
-    private val manager = context.getSystemService(ClipboardManager::class.java)
-
-    /** Invite code of a clip that has not been looked at yet; needs window focus. */
+/** Invite codes on the clipboard. [seenStore] keeps the hash of the last clip that was looked at. */
+class InviteClipboard(context: AppContext, private val seenStore: TextStore) {
+    /** Invite code of a clip that has not been looked at yet. */
     fun next(): String? {
-        val clip = manager.primaryClipDescription ?: return null
-        val time = clip.timestamp.toString()
-        if (!clip.hasMimeType("text/*") || time == seenStore.read()) return null
-        seenStore.write(time)
-        val text = manager.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text ?: return null
-        return RoomSecret.findInvite(text.take(MaxClipLength).toString())?.code
+        val text = AppEnvironment.clipboardText() ?: return null
+        val limited = text.take(MaxClipLength)
+        val fingerprint = JmxHash.md5Hex(limited)
+        if (fingerprint == seenStore.read()) return null
+        seenStore.write(fingerprint)
+        return RoomSecret.findInvite(limited)?.code
     }
 
     /** Copies [message] without offering it as an invite on this device. */
     fun copy(message: String) {
-        manager.setPrimaryClip(ClipData.newPlainText(null, message))
-        manager.primaryClipDescription?.let { seenStore.write(it.timestamp.toString()) }
+        AppEnvironment.copyToClipboard(message)
+        seenStore.write(JmxHash.md5Hex(message.take(MaxClipLength)))
     }
 }

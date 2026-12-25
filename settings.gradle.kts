@@ -23,4 +23,4 @@ rootProject.name = "JMComicCu"
 include(":platform")
 include(":core")
 include(":kit")
-include(":iosProbe")
+include(":app")

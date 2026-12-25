@@ -24,7 +24,7 @@ class EncryptingKeyValueStore(
         val raw = delegate.getString(key) ?: return null
         return runCatching {
             val plain = cipher.decrypt(textCodec.decode(raw))
-            String(plain, Charsets.UTF_8)
+            plain.decodeToString()
         }.getOrNull()
     }
 
@@ -49,7 +49,7 @@ class EncryptingChapterDownloadTaskStore(
         if (!file.existsFile()) return emptyList()
         return runCatching {
             val decrypted = cipher.decrypt(file.readBytesOrNull() ?: return@runCatching emptyList())
-            val json = String(decrypted, Charsets.UTF_8)
+            val json = decrypted.decodeToString()
             if (json.isBlank()) emptyList()
             else this.json.decodeFromString<List<PersistedChapterDownloadTask>>(json)
         }.getOrDefault(emptyList())
