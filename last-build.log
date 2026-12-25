@@ -1,5 +1,5 @@
 Command line invocation:
-    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project iosProbe.xcodeproj -scheme iosProbe -configuration Release -destination generic/platform=iOS -archivePath /Users/runner/work/_temp/iosProbe.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= DEVELOPMENT_TEAM=
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project iosProbe.xcodeproj -scheme iosProbe -configuration Release -destination generic/platform=iOS -archivePath /Users/runner/work/_temp/iosProbe.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= DEVELOPMENT_TEAM=
 
 Build settings from command line:
     CODE_SIGN_IDENTITY = 
@@ -27,18 +27,18 @@ GatherProvisioningInputs
 
 CreateBuildDescription
 
-ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosApp/Assets.xcassets
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
 
-ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x c -c /dev/null
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosApp/Assets.xcassets
 
-ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
 
-ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
 
-ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
 
-Build description signature: 70af004716166633b845aaaee9e2297d
-Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/XCBuildData/70af004716166633b845aaaee9e2297d.xcbuilddata
+Build description signature: 19e759d6620d3348333047e1d1a655d4
+Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/XCBuildData/19e759d6620d3348333047e1d1a655d4.xcbuilddata
 CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath
     cd /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosProbe.xcodeproj
     builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath
@@ -51,33 +51,41 @@ CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-
     cd /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosProbe.xcodeproj
     builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath
 
-ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache
     cd /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosProbe.xcodeproj
-    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -o /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache
 
-CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules
     cd /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosProbe.xcodeproj
-    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules
 
-CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/EagerLinkingTBDs/Release-iphoneos
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/ExplicitPrecompiledModules
     cd /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosProbe.xcodeproj
-    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/EagerLinkingTBDs/Release-iphoneos
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/ExplicitPrecompiledModules
 
 WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe-b3b3be18b63a00bcae5b53abe31982bd-VFS-iphoneos/all-product-headers.yaml
     cd /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosProbe.xcodeproj
     write-file /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe-b3b3be18b63a00bcae5b53abe31982bd-VFS-iphoneos/all-product-headers.yaml
 
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosProbe.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/EagerLinkingTBDs/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosProbe.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos
+
 WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Script-6D12577FB2012166F4B8A937.sh (in target 'iosProbe' from project 'iosProbe')
     cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
     write-file /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Script-6D12577FB2012166F4B8A937.sh
 
-WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/iosProbe_const_extract_protocols.json (in target 'iosProbe' from project 'iosProbe')
-    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
-    write-file /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/iosProbe_const_extract_protocols.json
-
 WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/iosProbe-OutputFileMap.json (in target 'iosProbe' from project 'iosProbe')
     cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
     write-file /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/iosProbe-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/iosProbe_const_extract_protocols.json (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/iosProbe_const_extract_protocols.json
 
 WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.SwiftFileList (in target 'iosProbe' from project 'iosProbe')
     cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
@@ -145,11 +153,13 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES\=NO
     export ALWAYS_SEARCH_USER_PATHS\=NO
     export ALWAYS_USE_SEPARATE_HEADERMAPS\=NO
+    export ANDROID_DEPLOYMENT_TARGET\=21.0
     export APPLICATION_EXTENSION_API_ONLY\=NO
     export APPLY_RULES_IN_COPY_FILES\=NO
     export APPLY_RULES_IN_COPY_HEADERS\=NO
     export APP_SHORTCUTS_ENABLE_FLEXIBLE_MATCHING\=YES
     export ARCHS\=arm64
+    export ARCHS_BASE\=arm64
     export ARCHS_STANDARD\=arm64
     export ARCHS_STANDARD_32_64_BIT\=armv7\ arm64
     export ARCHS_STANDARD_32_BIT\=armv7
@@ -160,12 +170,13 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export ASSETCATALOG_COMPILER_FLATTENED_APP_ICON_PATH\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/ProductIcon.png
     export ASSET_PACK_FOLDER_PATH\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/OnDemandResources
     export AUTOMATICALLY_MERGE_DEPENDENCIES\=NO
-    export AVAILABLE_PLATFORMS\=android\ appletvos\ appletvsimulator\ driverkit\ iphoneos\ iphonesimulator\ macosx\ qnx\ watchos\ watchsimulator\ xros\ xrsimulator
-    export BITCODE_GENERATION_MODE\=bitcode
+    export AUTOMATION_APPLE_EVENTS\=NO
+    export AVAILABLE_PLATFORMS\=android\ appletvos\ appletvsimulator\ driverkit\ freebsd\ iphoneos\ iphonesimulator\ linux\ macosx\ none\ openbsd\ qnx\ watchos\ watchsimulator\ webassembly\ xros\ xrsimulator
     export BUILD_ACTIVE_RESOURCES_ONLY\=NO
     export BUILD_COMPONENTS\=headers\ build
     export BUILD_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath
     export BUILD_LIBRARY_FOR_DISTRIBUTION\=NO
+    export BUILD_ONLY_KNOWN_LOCALIZATIONS\=NO
     export BUILD_ROOT\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath
     export BUILD_STYLE\=
     export BUILD_VARIANTS\=normal
@@ -178,10 +189,10 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export BUNDLE_PLUGINS_FOLDER_PATH\=PlugIns
     export BUNDLE_PRIVATE_HEADERS_FOLDER_PATH\=PrivateHeaders
     export BUNDLE_PUBLIC_HEADERS_FOLDER_PATH\=Headers
-    export CACHE_ROOT\=/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode
-    export CCHROOT\=/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode
+    export CACHE_ROOT\=/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode
+    export CCHROOT\=/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode
     export CHMOD\=/bin/chmod
-    export CHOWN\=/usr/sbin/chown
+    export CHOWN\=chown
     export CLANG_ANALYZER_NONNULL\=YES
     export CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION\=YES_AGGRESSIVE
     export CLANG_CACHE_FINE_GRAINED_OUTPUTS\=YES
@@ -239,13 +250,14 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export COPYING_PRESERVES_HFS_DATA\=NO
     export COPY_HEADERS_RUN_UNIFDEF\=NO
     export COPY_PHASE_STRIP\=NO
-    export CORRESPONDING_SIMULATOR_PLATFORM_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform
+    export CORRESPONDING_SIMULATOR_PLATFORM_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform
     export CORRESPONDING_SIMULATOR_PLATFORM_NAME\=iphonesimulator
-    export CORRESPONDING_SIMULATOR_SDK_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk
-    export CORRESPONDING_SIMULATOR_SDK_NAME\=iphonesimulator18.5
+    export CORRESPONDING_SIMULATOR_SDK_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk
+    export CORRESPONDING_SIMULATOR_SDK_NAME\=iphonesimulator26.5
     export CP\=/bin/cp
     export CREATE_INFOPLIST_SECTION_IN_BINARY\=NO
     export CURRENT_ARCH\=undefined_arch
+    export CURRENT_PROJECT_VERSION\=5
     export CURRENT_VARIANT\=normal
     export DEAD_CODE_STRIPPING\=YES
     export DEBUGGING_SYMBOLS\=YES
@@ -258,27 +270,29 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export DEPLOYMENT_LOCATION\=YES
     export DEPLOYMENT_POSTPROCESSING\=YES
     export DEPLOYMENT_TARGET_SETTING_NAME\=IPHONEOS_DEPLOYMENT_TARGET
-    export DEPLOYMENT_TARGET_SUGGESTED_VALUES\=12.0\ 12.1\ 12.2\ 12.3\ 12.4\ 13.0\ 13.1\ 13.2\ 13.3\ 13.4\ 13.5\ 13.6\ 14.0\ 14.1\ 14.2\ 14.3\ 14.4\ 14.5\ 14.6\ 14.7\ 15.0\ 15.1\ 15.2\ 15.3\ 15.4\ 15.5\ 15.6\ 16.0\ 16.1\ 16.2\ 16.3\ 16.4\ 16.5\ 16.6\ 17.0\ 17.1\ 17.2\ 17.3\ 17.4\ 17.5\ 17.6\ 18.0\ 18.1\ 18.2\ 18.3\ 18.4\ 18.5
+    export DEPLOYMENT_TARGET_SUGGESTED_VALUES\=12.0\ 12.1\ 12.2\ 12.3\ 12.4\ 13.0\ 13.1\ 13.2\ 13.3\ 13.4\ 13.5\ 13.6\ 14.0\ 14.1\ 14.2\ 14.3\ 14.4\ 14.5\ 14.6\ 14.7\ 15.0\ 15.1\ 15.2\ 15.3\ 15.4\ 15.5\ 15.6\ 16.0\ 16.1\ 16.2\ 16.3\ 16.4\ 16.5\ 16.6\ 17.0\ 17.1\ 17.2\ 17.3\ 17.4\ 17.5\ 17.6\ 18.0\ 18.1\ 18.2\ 18.3\ 18.4\ 18.5\ 18.6\ 26.0\ 26.2\ 26.3\ 26.4\ 26.5
     export DERIVED_FILES_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources
     export DERIVED_FILE_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources
     export DERIVED_SOURCES_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources
     export DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER\=NO
-    export DEVELOPER_APPLICATIONS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Applications
-    export DEVELOPER_BIN_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/usr/bin
-    export DEVELOPER_DIR\=/Applications/Xcode_16.4.app/Contents/Developer
-    export DEVELOPER_FRAMEWORKS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Library/Frameworks
-    export DEVELOPER_FRAMEWORKS_DIR_QUOTED\=/Applications/Xcode_16.4.app/Contents/Developer/Library/Frameworks
-    export DEVELOPER_LIBRARY_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Library
-    export DEVELOPER_SDK_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs
-    export DEVELOPER_TOOLS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Tools
-    export DEVELOPER_USR_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/usr
+    export DEVELOPER_APPLICATIONS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications
+    export DEVELOPER_BIN_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/usr/bin
+    export DEVELOPER_DIR\=/Applications/Xcode_26.6.app/Contents/Developer
+    export DEVELOPER_FRAMEWORKS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Library/Frameworks
+    export DEVELOPER_FRAMEWORKS_DIR_QUOTED\=/Applications/Xcode_26.6.app/Contents/Developer/Library/Frameworks
+    export DEVELOPER_LIBRARY_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Library
+    export DEVELOPER_SDK_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs
+    export DEVELOPER_TOOLS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Tools
+    export DEVELOPER_USR_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/usr
     export DEVELOPMENT_LANGUAGE\=en
     export DIAGNOSE_MISSING_TARGET_DEPENDENCIES\=YES
     export DIFF\=/usr/bin/diff
     export DOCUMENTATION_FOLDER_PATH\=JMComicCu.app/en.lproj/Documentation
     export DONT_GENERATE_INFOPLIST_FILE\=NO
     export DSTROOT\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation
-    export DT_TOOLCHAIN_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain
+    export DT_TOOLCHAIN_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain
+    export DUMP_DEPENDENCIES\=NO
+    export DUMP_DEPENDENCIES_OUTPUT_PATH\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/iosProbe-BuildDependencyInfo.json
     export DWARF_DSYM_FILE_NAME\=JMComicCu.app.dSYM
     export DWARF_DSYM_FILE_SHOULD_ACCOMPANY_PRODUCT\=NO
     export DWARF_DSYM_FOLDER_PATH\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos
@@ -286,21 +300,26 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export EAGER_COMPILATION_ALLOW_SCRIPTS\=NO
     export EAGER_LINKING\=NO
     export EFFECTIVE_PLATFORM_NAME\=-iphoneos
+    export EFFECTIVE_SWIFT_VERSION\=5
     export EMBEDDED_CONTENT_CONTAINS_SWIFT\=NO
     export EMBEDDED_PROFILE_NAME\=embedded.mobileprovision
     export EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE\=NO
     export ENABLE_APP_SANDBOX\=NO
-    export ENABLE_BITCODE\=NO
     export ENABLE_CODE_COVERAGE\=YES
+    export ENABLE_COHORT_ARCHS\=NO
+    export ENABLE_CPLUSPLUS_BOUNDS_SAFE_BUFFERS\=NO
+    export ENABLE_C_BOUNDS_SAFETY\=NO
     export ENABLE_DEBUG_DYLIB\=NO
     export ENABLE_DEFAULT_HEADER_SEARCH_PATHS\=YES
     export ENABLE_DEFAULT_SEARCH_PATHS\=YES
+    export ENABLE_ENHANCED_SECURITY\=NO
     export ENABLE_HARDENED_RUNTIME\=NO
     export ENABLE_HEADER_DEPENDENCIES\=YES
     export ENABLE_INCOMING_NETWORK_CONNECTIONS\=NO
     export ENABLE_NS_ASSERTIONS\=NO
     export ENABLE_ON_DEMAND_RESOURCES\=YES
     export ENABLE_OUTGOING_NETWORK_CONNECTIONS\=NO
+    export ENABLE_POINTER_AUTHENTICATION\=NO
     export ENABLE_PREVIEWS\=NO
     export ENABLE_RESOURCE_ACCESS_AUDIO_INPUT\=NO
     export ENABLE_RESOURCE_ACCESS_BLUETOOTH\=NO
@@ -308,9 +327,11 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export ENABLE_RESOURCE_ACCESS_CAMERA\=NO
     export ENABLE_RESOURCE_ACCESS_CONTACTS\=NO
     export ENABLE_RESOURCE_ACCESS_LOCATION\=NO
+    export ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY\=NO
     export ENABLE_RESOURCE_ACCESS_PRINTING\=NO
     export ENABLE_RESOURCE_ACCESS_USB\=NO
     export ENABLE_SDK_IMPORTS\=NO
+    export ENABLE_SECURITY_COMPILER_WARNINGS\=NO
     export ENABLE_SIGNATURE_AGGREGATION\=YES
     export ENABLE_STRICT_OBJC_MSGSEND\=YES
     export ENABLE_TESTABILITY\=NO
@@ -322,7 +343,7 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export ENTITLEMENTS_DESTINATION\=Signature
     export ENTITLEMENTS_REQUIRED\=NO
     export EXCLUDED_INSTALLSRC_SUBDIRECTORY_PATTERNS\=.DS_Store\ .svn\ .git\ .hg\ CVS
-    export EXCLUDED_RECURSIVE_SEARCH_PATH_SUBDIRECTORIES\=\*.nib\ \*.lproj\ \*.framework\ \*.gch\ \*.xcode\*\ \*.xcassets\ \(\*\)\ .DS_Store\ CVS\ .svn\ .git\ .hg\ \*.pbproj\ \*.pbxproj
+    export EXCLUDED_RECURSIVE_SEARCH_PATH_SUBDIRECTORIES\=\*.nib\ \*.lproj\ \*.framework\ \*.gch\ \*.xcode\*\ \*.xcassets\ \*.icon\ \(\*\)\ .DS_Store\ CVS\ .svn\ .git\ .hg\ \*.pbproj\ \*.pbxproj
     export EXECUTABLES_FOLDER_PATH\=JMComicCu.app/Executables
     export EXECUTABLE_FOLDER_PATH\=JMComicCu.app
     export EXECUTABLE_FOLDER_PATH_SHALLOW_BUNDLE_NO\=JMComicCu.app/MacOS
@@ -334,7 +355,7 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export FIXED_FILES_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/FixedFiles
     export FRAMEWORKS_FOLDER_PATH\=JMComicCu.app/Frameworks
     export FRAMEWORK_FLAG_PREFIX\=-framework
-    export FRAMEWORK_SEARCH_PATHS\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos\ \ /Users/runner/work/JMComicCu/JMComicCu/iosApp/../app/build/xcode-frameworks/Release/iphoneos18.5
+    export FRAMEWORK_SEARCH_PATHS\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos\ \ /Users/runner/work/JMComicCu/JMComicCu/iosApp/../app/build/xcode-frameworks/Release/iphoneos26.5
     export FRAMEWORK_VERSION\=A
     export FULL_PRODUCT_NAME\=JMComicCu.app
     export FUSE_BUILD_PHASES\=YES
@@ -359,8 +380,8 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export GENERATED_MODULEMAP_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/GeneratedModuleMaps-iphoneos
     export GENERATE_INFOPLIST_FILE\=YES
     export GENERATE_INTERMEDIATE_TEXT_BASED_STUBS\=YES
-    export GENERATE_MASTER_OBJECT_FILE\=NO
     export GENERATE_PKGINFO_FILE\=YES
+    export GENERATE_PRELINK_OBJECT_FILE\=NO
     export GENERATE_PROFILING_CODE\=NO
     export GENERATE_TEXT_BASED_STUBS\=NO
     export GID\=20
@@ -373,16 +394,18 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export HEADERMAP_USES_FRAMEWORK_PREFIX_ENTRIES\=YES
     export HEADERMAP_USES_VFS\=NO
     export HEADER_SEARCH_PATHS\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos/include\ 
-    export HIDE_BITCODE_SYMBOLS\=YES
     export HOME\=/Users/runner
     export HOST_ARCH\=x86_64
     export HOST_PLATFORM\=macosx
     export ICONV\=/usr/bin/iconv
     export IMPLICIT_DEPENDENCY_DOMAIN\=default
     export INDEX_ENABLE_DATA_STORE\=NO
+    export INDEX_STORE_COMPRESS\=NO
+    export INDEX_STORE_ONLY_PROJECT_FILES\=NO
     export INFOPLIST_ENABLE_CFBUNDLEICONS_MERGE\=YES
     export INFOPLIST_EXPAND_BUILD_SETTINGS\=YES
     export INFOPLIST_FILE\=iosApp/Widget/Info.plist
+    export INFOPLIST_KEY_CADisableMinimumFrameDurationOnPhone\=YES
     export INFOPLIST_KEY_CFBundleDisplayName\=JMComicCu
     export INFOPLIST_KEY_NSLocalNetworkUsageDescription\=Connect\ directly\ to\ friends\ in\ watch-together\ rooms
     export INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription\=Save\ cover\ images\ to\ your\ photo\ library
@@ -434,7 +457,7 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export LD_SHARED_CACHE_ELIGIBLE\=Automatic
     export LD_WARN_DUPLICATE_LIBRARIES\=NO
     export LD_WARN_UNUSED_DYLIBS\=NO
-    export LEGACY_DEVELOPER_DIR\=/Applications/Xcode_16.4.app/Contents/PlugIns/Xcode3Core.ideplugin/Contents/SharedSupport/Developer
+    export LEGACY_DEVELOPER_DIR\=/Applications/Xcode_26.6.app/Contents/PlugIns/Xcode3Core.ideplugin/Contents/SharedSupport/Developer
     export LEX\=lex
     export LIBRARY_DEXT_INSTALL_PATH\=/Library/DriverExtensions
     export LIBRARY_FLAG_NOSPACE\=YES
@@ -451,6 +474,7 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export LOCALIZATION_EXPORT_SUPPORTED\=YES
     export LOCALIZATION_PREFERS_STRING_CATALOGS\=NO
     export LOCALIZED_RESOURCES_FOLDER_PATH\=JMComicCu.app/en.lproj
+    export LOCALIZED_STRING_CODE_COMMENTS\=NO
     export LOCALIZED_STRING_MACRO_NAMES\=NSLocalizedString\ CFCopyLocalizedString
     export LOCALIZED_STRING_SWIFTUI_SUPPORT\=YES
     export LOCAL_ADMIN_APPS_DIR\=/Applications/Utilities
@@ -460,11 +484,12 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export LOCROOT\=/Users/runner/work/JMComicCu/JMComicCu/iosApp
     export LOCSYMROOT\=/Users/runner/work/JMComicCu/JMComicCu/iosApp
     export MACH_O_TYPE\=mh_execute
-    export MAC_OS_X_PRODUCT_BUILD_VERSION\=24H241
-    export MAC_OS_X_VERSION_ACTUAL\=150803
-    export MAC_OS_X_VERSION_MAJOR\=150000
-    export MAC_OS_X_VERSION_MINOR\=150800
+    export MAC_OS_X_PRODUCT_BUILD_VERSION\=25G342
+    export MAC_OS_X_VERSION_ACTUAL\=260703
+    export MAC_OS_X_VERSION_MAJOR\=260000
+    export MAC_OS_X_VERSION_MINOR\=260700
     export MAKE_MERGEABLE\=NO
+    export MARKETING_VERSION\=0.1.4
     export MERGEABLE_LIBRARY\=NO
     export MERGED_BINARY_TYPE\=none
     export MERGE_LINKED_LIBRARIES\=NO
@@ -490,28 +515,29 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export OTHER_LDFLAGS\=\ -framework\ ComposeApp
     export PACKAGE_TYPE\=com.apple.package-type.wrapper.application
     export PASCAL_STRINGS\=YES
-    export PATH\=/Applications/Xcode_16.4.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/SWBUniversalPlatformPlugin.bundle/Contents/Frameworks/SWBUniversalPlatform.framework/Resources:/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/bin:/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/bin:/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/local/bin:/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin:/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/local/bin:/Applications/Xcode_16.4.app/Contents/Developer/usr/bin:/Applications/Xcode_16.4.app/Contents/Developer/usr/local/bin:/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/x64/Contents/Home/bin:/usr/local/opt/rustup/bin:/usr/local/lib/ruby/gems/3.3.0/bin:/usr/local/opt/ruby@3.3/bin:/usr/local/opt/pipx_bin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
-    export PATH_PREFIXES_EXCLUDED_FROM_HEADER_DEPENDENCIES\=/usr/include\ /usr/local/include\ /System/Library/Frameworks\ /System/Library/PrivateFrameworks\ /Applications/Xcode_16.4.app/Contents/Developer/Headers\ /Applications/Xcode_16.4.app/Contents/Developer/SDKs\ /Applications/Xcode_16.4.app/Contents/Developer/Platforms
+    export PATH\=/Applications/Xcode_26.6.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/SWBUniversalPlatformPlugin.bundle/Contents/Frameworks/SWBUniversalPlatform.framework/Resources:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/local/bin:/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/x64/Contents/Home/bin:/usr/local/opt/rustup/bin:/usr/local/lib/ruby/gems/3.4.0/bin:/usr/local/opt/ruby@3.4/bin:/usr/local/opt/pipx_bin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
+    export PATH_PREFIXES_EXCLUDED_FROM_HEADER_DEPENDENCIES\=/usr/include\ /usr/local/include\ /System/Library/Frameworks\ /System/Library/PrivateFrameworks\ /Applications/Xcode_26.6.app/Contents/Developer/Headers\ /Applications/Xcode_26.6.app/Contents/Developer/SDKs\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms
     export PBDEVELOPMENTPLIST_PATH\=JMComicCu.app/pbdevelopment.plist
     export PER_ARCH_MODULE_FILE_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/undefined_arch
     export PER_ARCH_OBJECT_FILE_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/undefined_arch
     export PER_VARIANT_OBJECT_FILE_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal
     export PKGINFO_FILE_PATH\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/PkgInfo
     export PKGINFO_PATH\=JMComicCu.app/PkgInfo
-    export PLATFORM_DEVELOPER_APPLICATIONS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Applications
-    export PLATFORM_DEVELOPER_BIN_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin
-    export PLATFORM_DEVELOPER_LIBRARY_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library
-    export PLATFORM_DEVELOPER_SDK_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs
-    export PLATFORM_DEVELOPER_TOOLS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Tools
-    export PLATFORM_DEVELOPER_USR_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr
-    export PLATFORM_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform
+    export PLATFORM_DEVELOPER_APPLICATIONS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Applications
+    export PLATFORM_DEVELOPER_BIN_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin
+    export PLATFORM_DEVELOPER_LIBRARY_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library
+    export PLATFORM_DEVELOPER_SDK_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs
+    export PLATFORM_DEVELOPER_TOOLS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Tools
+    export PLATFORM_DEVELOPER_USR_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr
+    export PLATFORM_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform
     export PLATFORM_DISPLAY_NAME\=iOS
     export PLATFORM_FAMILY_NAME\=iOS
     export PLATFORM_NAME\=iphoneos
     export PLATFORM_PREFERRED_ARCH\=arm64
-    export PLATFORM_PRODUCT_BUILD_VERSION\=22F76
+    export PLATFORM_PRODUCT_BUILD_VERSION\=23F81a
     export PLATFORM_REQUIRES_SWIFT_AUTOLINK_EXTRACT\=NO
     export PLATFORM_REQUIRES_SWIFT_MODULEWRAP\=NO
+    export PLATFORM_USES_DSYMS\=YES
     export PLIST_FILE_OUTPUT_FORMAT\=binary
     export PLUGINS_FOLDER_PATH\=JMComicCu.app/PlugIns
     export PRECOMPS_INCLUDE_HEADERS_FROM_BUILT_PRODUCTS_DIR\=YES
@@ -549,26 +575,34 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export REZ_COLLECTOR_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/ResourceManagerResources
     export REZ_OBJECTS_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/ResourceManagerResources/Objects
     export REZ_SEARCH_PATHS\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos\ 
+    export RPATH_ORIGIN\=@loader_path
+    export RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES\=NO
+    export RUNTIME_EXCEPTION_ALLOW_JIT\=NO
+    export RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY\=NO
+    export RUNTIME_EXCEPTION_DEBUGGING_TOOL\=NO
+    export RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION\=NO
+    export RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION\=NO
+    export SCANNING_PCM_KEEP_CACHE_DIRECTORY\=YES
     export SCAN_ALL_SOURCE_FILES_FOR_INCLUDES\=NO
     export SCRIPTS_FOLDER_PATH\=JMComicCu.app/Scripts
     export SCRIPT_INPUT_FILE_COUNT\=0
     export SCRIPT_INPUT_FILE_LIST_COUNT\=0
     export SCRIPT_OUTPUT_FILE_COUNT\=0
     export SCRIPT_OUTPUT_FILE_LIST_COUNT\=0
-    export SDKROOT\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk
-    export SDK_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk
-    export SDK_DIR_iphoneos\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk
-    export SDK_DIR_iphoneos18_5\=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk
-    export SDK_NAME\=iphoneos18.5
-    export SDK_NAMES\=iphoneos18.5
-    export SDK_PRODUCT_BUILD_VERSION\=22F76
+    export SDKROOT\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+    export SDK_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+    export SDK_DIR_iphoneos\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+    export SDK_DIR_iphoneos26_5\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+    export SDK_NAME\=iphoneos26.5
+    export SDK_NAMES\=iphoneos26.5
+    export SDK_PRODUCT_BUILD_VERSION\=23F81a
     export SDK_STAT_CACHE_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData
     export SDK_STAT_CACHE_ENABLE\=YES
-    export SDK_STAT_CACHE_PATH\=/Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
-    export SDK_VERSION\=18.5
-    export SDK_VERSION_ACTUAL\=180500
-    export SDK_VERSION_MAJOR\=180000
-    export SDK_VERSION_MINOR\=180500
+    export SDK_STAT_CACHE_PATH\=/Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache
+    export SDK_VERSION\=26.5
+    export SDK_VERSION_ACTUAL\=260500
+    export SDK_VERSION_MAJOR\=260000
+    export SDK_VERSION_MINOR\=260500
     export SED\=/usr/bin/sed
     export SEPARATE_STRIP\=NO
     export SEPARATE_SYMBOL_EDIT\=NO
@@ -584,12 +618,14 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export SHARED_SUPPORT_FOLDER_PATH\=JMComicCu.app/SharedSupport
     export SIGNATURE_METADATA_FOLDER_PATH\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Signatures
     export SKIP_INSTALL\=NO
+    export SKIP_MERGEABLE_LIBRARY_BUNDLE_HOOK\=NO
     export SOURCE_ROOT\=/Users/runner/work/JMComicCu/JMComicCu/iosApp
     export SRCROOT\=/Users/runner/work/JMComicCu/JMComicCu/iosApp
     export STRINGSDATA_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/undefined_arch
     export STRINGSDATA_ROOT\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build
     export STRINGS_FILE_INFOPLIST_RENAME\=YES
     export STRINGS_FILE_OUTPUT_ENCODING\=binary
+    export STRING_CATALOG_GENERATE_SYMBOLS\=NO
     export STRIP_BITCODE_FROM_COPIED_FILES\=YES
     export STRIP_INSTALLED_PRODUCT\=YES
     export STRIP_STYLE\=all
@@ -603,7 +639,9 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD\=YES
     export SUPPRESS_WARNINGS\=NO
     export SWIFT_COMPILATION_MODE\=wholemodule
+    export SWIFT_EMIT_CONST_VALUE_PROTOCOLS\=AnyResolverProviding\ AppEntity\ AppEnum\ AppExtension\ AppIntent\ AppIntentsPackage\ AppShortcutProviding\ AppShortcutsProvider\ AppUnionValue\ AppUnionValueCasesProviding\ DynamicOptionsProvider\ EntityQuery\ ExtensionPointDefining\ IntentValueQuery\ Resolver\ TransientEntity\ _AssistantIntentsProvider\ _GenerativeFunctionExtractable\ _IntentValueRepresentable
     export SWIFT_EMIT_LOC_STRINGS\=NO
+    export SWIFT_ENABLE_EXPLICIT_MODULES\=YES
     export SWIFT_OPTIMIZATION_LEVEL\=-O
     export SWIFT_PLATFORM_TARGET_PREFIX\=ios
     export SWIFT_RESPONSE_FILE_PATH_normal_arm64\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.SwiftFileList
@@ -614,20 +652,20 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export SYSTEM_APPS_DIR\=/Applications
     export SYSTEM_CORE_SERVICES_DIR\=/System/Library/CoreServices
     export SYSTEM_DEMOS_DIR\=/Applications/Extras
-    export SYSTEM_DEVELOPER_APPS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Applications
-    export SYSTEM_DEVELOPER_BIN_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/usr/bin
-    export SYSTEM_DEVELOPER_DEMOS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Applications/Utilities/Built\ Examples
-    export SYSTEM_DEVELOPER_DIR\=/Applications/Xcode_16.4.app/Contents/Developer
-    export SYSTEM_DEVELOPER_DOC_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/ADC\ Reference\ Library
-    export SYSTEM_DEVELOPER_GRAPHICS_TOOLS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Applications/Graphics\ Tools
-    export SYSTEM_DEVELOPER_JAVA_TOOLS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Applications/Java\ Tools
-    export SYSTEM_DEVELOPER_PERFORMANCE_TOOLS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Applications/Performance\ Tools
-    export SYSTEM_DEVELOPER_RELEASENOTES_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/ADC\ Reference\ Library/releasenotes
-    export SYSTEM_DEVELOPER_TOOLS\=/Applications/Xcode_16.4.app/Contents/Developer/Tools
-    export SYSTEM_DEVELOPER_TOOLS_DOC_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/ADC\ Reference\ Library/documentation/DeveloperTools
-    export SYSTEM_DEVELOPER_TOOLS_RELEASENOTES_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/ADC\ Reference\ Library/releasenotes/DeveloperTools
-    export SYSTEM_DEVELOPER_USR_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/usr
-    export SYSTEM_DEVELOPER_UTILITIES_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Applications/Utilities
+    export SYSTEM_DEVELOPER_APPS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications
+    export SYSTEM_DEVELOPER_BIN_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/usr/bin
+    export SYSTEM_DEVELOPER_DEMOS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications/Utilities/Built\ Examples
+    export SYSTEM_DEVELOPER_DIR\=/Applications/Xcode_26.6.app/Contents/Developer
+    export SYSTEM_DEVELOPER_DOC_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/ADC\ Reference\ Library
+    export SYSTEM_DEVELOPER_GRAPHICS_TOOLS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications/Graphics\ Tools
+    export SYSTEM_DEVELOPER_JAVA_TOOLS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications/Java\ Tools
+    export SYSTEM_DEVELOPER_PERFORMANCE_TOOLS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications/Performance\ Tools
+    export SYSTEM_DEVELOPER_RELEASENOTES_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/ADC\ Reference\ Library/releasenotes
+    export SYSTEM_DEVELOPER_TOOLS\=/Applications/Xcode_26.6.app/Contents/Developer/Tools
+    export SYSTEM_DEVELOPER_TOOLS_DOC_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/ADC\ Reference\ Library/documentation/DeveloperTools
+    export SYSTEM_DEVELOPER_TOOLS_RELEASENOTES_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/ADC\ Reference\ Library/releasenotes/DeveloperTools
+    export SYSTEM_DEVELOPER_USR_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/usr
+    export SYSTEM_DEVELOPER_UTILITIES_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications/Utilities
     export SYSTEM_DEXT_INSTALL_PATH\=/System/Library/DriverExtensions
     export SYSTEM_DOCUMENTATION_DIR\=/Library/Documentation
     export SYSTEM_EXTENSIONS_FOLDER_PATH\=JMComicCu.app/SystemExtensions
@@ -651,10 +689,10 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export TEMP_FILE_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build
     export TEMP_ROOT\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath
     export TEMP_SANDBOX_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/TemporaryTaskSandboxes
-    export TEST_FRAMEWORK_SEARCH_PATHS\=\ /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks\ /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/Developer/Library/Frameworks
-    export TEST_LIBRARY_SEARCH_PATHS\=\ /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib
+    export TEST_FRAMEWORK_SEARCH_PATHS\=\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks
+    export TEST_LIBRARY_SEARCH_PATHS\=\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib
     export TOOLCHAINS\=com.apple.dt.toolchain.XcodeDefault
-    export TOOLCHAIN_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain
+    export TOOLCHAIN_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain
     export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
     export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS\=NO
     export UID\=501
@@ -676,22 +714,23 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export VERSIONPLIST_PATH\=JMComicCu.app/version.plist
     export VERSION_INFO_BUILDER\=runner
     export VERSION_INFO_FILE\=JMComicCu_vers.c
-    export VERSION_INFO_STRING\=\"@\(\#\)PROGRAM:JMComicCu\ \ PROJECT:iosProbe-\"
+    export VERSION_INFO_STRING\=\"@\(\#\)PROGRAM:JMComicCu\ \ PROJECT:iosProbe-5\"
     export WATCHKIT_2_SUPPORT_FOLDER_PATH\=/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/WatchKitSupport2
     export WORKSPACE_DIR\=/Users/runner/work/JMComicCu/JMComicCu/iosApp/iosProbe.xcodeproj
     export WRAPPER_EXTENSION\=app
     export WRAPPER_NAME\=JMComicCu.app
     export WRAPPER_SUFFIX\=.app
     export WRAP_ASSET_PACKS_IN_SEPARATE_DIRECTORIES\=NO
-    export XCODE_APP_SUPPORT_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Library/Xcode
-    export XCODE_PRODUCT_BUILD_VERSION\=16F6
-    export XCODE_VERSION_ACTUAL\=1640
-    export XCODE_VERSION_MAJOR\=1600
-    export XCODE_VERSION_MINOR\=1640
+    export XCODE_APP_SUPPORT_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Library/Xcode
+    export XCODE_PRODUCT_BUILD_VERSION\=17F113
+    export XCODE_VERSION_ACTUAL\=2660
+    export XCODE_VERSION_MAJOR\=2600
+    export XCODE_VERSION_MINOR\=2660
     export XPCSERVICES_FOLDER_PATH\=JMComicCu.app/XPCServices
     export YACC\=yacc
     export _DISCOVER_COMMAND_LINE_LINKER_INPUTS\=YES
     export _DISCOVER_COMMAND_LINE_LINKER_INPUTS_INCLUDE_WL\=YES
+    export _LD_MULTIARCH\=YES
     export _WRAPPER_CONTENTS_DIR_SHALLOW_BUNDLE_NO\=/Contents
     export _WRAPPER_PARENT_PATH_SHALLOW_BUNDLE_NO\=/..
     export _WRAPPER_RESOURCES_DIR_SHALLOW_BUNDLE_NO\=/Resources
@@ -700,6 +739,7 @@ PhaseScriptExecution Build\ Kotlin\ Framework /Users/runner/Library/Developer/Xc
     export __IS_NOT_MACOS_macosx\=NO
     export __IS_NOT_SIMULATOR\=YES
     export __IS_NOT_SIMULATOR_simulator\=NO
+    export __ORIGINAL_SDK_DEFINED_LLVM_TARGET_TRIPLE_SYS\=ios
     export arch\=undefined_arch
     export variant\=normal
     /bin/sh -c /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Script-6D12577FB2012166F4B8A937.sh
@@ -726,119 +766,441 @@ w: file:///Users/runner/work/JMComicCu/JMComicCu/app/build.gradle.kts:25:36: 'va
 > Configure project :app
 w: ⚠️ Native task 'iosSimulatorArm64Test' is disabled
 Task 'iosSimulatorArm64Test' for target 'ios_simulator_arm64' cannot run on the current host (macos-x86_64).
-Reason: simulator tests require macOS
+Reason: architecture mismatch - target requires ARM64, current host is X64
 Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.
 
-w: ⚠️ Disabled Kotlin/Native Targets
-The following Kotlin/Native targets cannot be built on this machine and are disabled:
-iosArm64, iosSimulatorArm64
-Solution: To hide this message, add 'kotlin.native.ignoreDisabledTargets=true' to the Gradle properties.
-
-w: ⚠️ The host platform is not supported by Kotlin/Native
-The Kotlin/Native compiler does not support your current host platform: macos-x86_64.
-
-Compilation of Kotlin/Native targets is only possible on the following host platforms:
-* Linux (x86_64)
-* Windows (x86_64)
-* macOS (arm64)
-
-Your platform is not on this list, so the Kotlin/Native compiler cannot be executed.
-Solutions:
- * Run your build on one of the supported host platforms (listed above).
- * If using a CI/CD service, configure your build pipeline to use a supported runner (e.g., a Linux x86_64 agent).
-See https://kotlinlang.org/docs/native-target-support.html for more details.
-
-
-> Configure project :core
-w: ⚠️ Disabled Kotlin/Native Targets
-The following Kotlin/Native targets cannot be built on this machine and are disabled:
-iosArm64, iosSimulatorArm64
-Solution: To hide this message, add 'kotlin.native.ignoreDisabledTargets=true' to the Gradle properties.
-
-w: ⚠️ The host platform is not supported by Kotlin/Native
-The Kotlin/Native compiler does not support your current host platform: macos-x86_64.
-
-Compilation of Kotlin/Native targets is only possible on the following host platforms:
-* Linux (x86_64)
-* Windows (x86_64)
-* macOS (arm64)
-
-Your platform is not on this list, so the Kotlin/Native compiler cannot be executed.
-Solutions:
- * Run your build on one of the supported host platforms (listed above).
- * If using a CI/CD service, configure your build pipeline to use a supported runner (e.g., a Linux x86_64 agent).
-See https://kotlinlang.org/docs/native-target-support.html for more details.
+w: ⚠️ Deprecated Kotlin/Native Host
+The current host platform 'macos_x64' is deprecated and will be removed in a future Kotlin release. The Kotlin/Native compiler will no longer be distributed for this host.
+Solution: Migrate your build to a non-deprecated supported host platform for Kotlin/Native.
+Learn more about Kotlin/Native target support and migration: https://kotl.in/native-targets-tiers
 
 w: file:///Users/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:15:25: 'val runtime: String' is deprecated. Specify dependency directly.
 w: file:///Users/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:16:25: 'val foundation: String' is deprecated. Specify dependency directly.
 w: file:///Users/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:17:25: 'val material3: String' is deprecated. Specify dependency directly.
 w: file:///Users/runner/work/JMComicCu/JMComicCu/kit/build.gradle.kts:18:25: 'val ui: String' is deprecated. Specify dependency directly.
 
-> Configure project :kit
-w: ⚠️ Disabled Kotlin/Native Targets
-The following Kotlin/Native targets cannot be built on this machine and are disabled:
-iosArm64, iosSimulatorArm64
-Solution: To hide this message, add 'kotlin.native.ignoreDisabledTargets=true' to the Gradle properties.
+> Task :app:checkSyntheticImportProjectIsCorrectlyIntegratedForEmbedSwiftExport SKIPPED
+> Task :app:checkSyntheticImportProjectIsCorrectlyIntegratedForEmbedAndSign SKIPPED
 
-w: ⚠️ The host platform is not supported by Kotlin/Native
-The Kotlin/Native compiler does not support your current host platform: macos-x86_64.
+> Task :app:checkIosArm64MainComposeLibrariesCompatibility
+w: Skiko dependencies' versions are incompatible.
+    io.coil-kt.coil3:coil-core-iosarm64:3.6.3
+    \--- org.jetbrains.skiko:skiko:0.150.1 -> 0.156.1
 
-Compilation of Kotlin/Native targets is only possible on the following host platforms:
-* Linux (x86_64)
-* Windows (x86_64)
-* macOS (arm64)
+This may lead to compilation errors or unexpected behavior at runtime.
+Such version mismatch might be caused by dependency constraints in one of the included libraries.
+You can inspect resulted dependencies tree via `./gradlew :app:dependencies  --configuration iosArm64CompileKlibraries`.
+See more details in Gradle documentation: https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html#sec:listing-dependencies
+If the mismatch is expected, you can exclude a library from this check:
+    compose { dependencyCompatibility { exclude("<group>") } }
 
-Your platform is not on this list, so the Kotlin/Native compiler cannot be executed.
-Solutions:
- * Run your build on one of the supported host platforms (listed above).
- * If using a CI/CD service, configure your build pipeline to use a supported runner (e.g., a Linux x86_64 agent).
-See https://kotlinlang.org/docs/native-target-support.html for more details.
+Note: Skiko is considered implementation detail in Compose Multiplatform and might be incompatible across versions.
+Please align Skiko dependencies to the same version. If possible, avoid direct Skiko references and use Compose APIs instead.
 
 
-> Configure project :platform
-w: ⚠️ Disabled Kotlin/Native Targets
-The following Kotlin/Native targets cannot be built on this machine and are disabled:
-iosArm64, iosSimulatorArm64
-Solution: To hide this message, add 'kotlin.native.ignoreDisabledTargets=true' to the Gradle properties.
+> Task :app:checkSandboxAndWriteProtection
+> Task :app:kmpPartiallyResolvedDependenciesChecker
+> Task :app:generateSyntheticLinkageSwiftPMImportProjectForEmbedAndSignLinkage SKIPPED
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :app:generateResourceAccessorsForCommonMain SKIPPED
+> Task :app:generateResourceAccessorsForAppleMain SKIPPED
+> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :app:generateResourceAccessorsForIosMain SKIPPED
+> Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :app:generateComposeResClass SKIPPED
+> Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :app:generateResourceAccessorsForNativeMain SKIPPED
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform:kmpPartiallyResolvedDependenciesChecker
+> Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :app:generateActualResourceCollectorsForIosArm64Main SKIPPED
+> Task :platform:exportCrossCompilationMetadataForIosArm64ApiElements
+> Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
+> Task :kit:checkIosArm64MainComposeLibrariesCompatibility
+> Task :kit:kmpPartiallyResolvedDependenciesChecker
+> Task :kit:checkKotlinGradlePluginConfigurationErrors SKIPPED
 
-w: ⚠️ The host platform is not supported by Kotlin/Native
-The Kotlin/Native compiler does not support your current host platform: macos-x86_64.
+> Task :app:downloadKotlinNativeDistribution
+Kotlin/Native bundle directory /Users/runner/.konan/kotlin-native-prebuilt-macos-x86_64-2.4.21 is not empty. Native bundle files will be overwritten.
 
-Compilation of Kotlin/Native targets is only possible on the following host platforms:
-* Linux (x86_64)
-* Windows (x86_64)
-* macOS (arm64)
+> Task :core:downloadKotlinNativeDistribution
+> Task :platform:downloadKotlinNativeDistribution
+> Task :kit:downloadKotlinNativeDistribution
 
-Your platform is not on this list, so the Kotlin/Native compiler cannot be executed.
-Solutions:
- * Run your build on one of the supported host platforms (listed above).
- * If using a CI/CD service, configure your build pipeline to use a supported runner (e.g., a Linux x86_64 agent).
-See https://kotlinlang.org/docs/native-target-support.html for more details.
+> Task :platform:downloadKotlinNativeDistribution
+Downloading native dependencies (LLVM, sysroot etc). This is a one-time action performed only on the first run of the compiler.
+Downloading dependency https://download.jetbrains.com/kotlin/native/resources/llvm/21-x86_64-macos/llvm-21-x86_64-macos-essentials-83.tar.gz to /Users/runner/.konan/dependencies/cache/llvm-21-x86_64-macos-essentials-83.tar.gz
+Done.
+Extracting dependency: /Users/runner/.konan/dependencies/cache/llvm-21-x86_64-macos-essentials-83.tar.gz into /Users/runner/.konan/dependencies
+Downloading dependency https://download.jetbrains.com/kotlin/native/libffi-3.2.1-3-darwin-macos.tar.gz to /Users/runner/.konan/dependencies/cache/libffi-3.2.1-3-darwin-macos.tar.gz
+Done.
+Extracting dependency: /Users/runner/.konan/dependencies/cache/libffi-3.2.1-3-darwin-macos.tar.gz into /Users/runner/.konan/dependencies
 
-error: Cannot locate tasks that match ':app:embedAndSignAppleFrameworkForXcode' as task 'embedAndSignAppleFrameworkForXcode' not found in project ':app'.
-error: Cannot locate tasks that match ':app:embedAndSignAppleFrameworkForXcode' as task 'embedAndSignAppleFrameworkForXcode' not found in project ':app'.
-error: Cannot locate tasks that match ':app:embedAndSignAppleFrameworkForXcode' as task 'embedAndSignAppleFrameworkForXcode' not found in project ':app'.
-error: Cannot locate tasks that match ':app:embedAndSignAppleFrameworkForXcode' as task 'embedAndSignAppleFrameworkForXcode' not found in project ':app'.
-gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run_3-1798206399835.json
+> Task :kit:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :kit:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kit:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :kit:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :kit:generateResourceAccessorsForAppleMain SKIPPED
+> Task :kit:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :kit:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :kit:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :kit:generateResourceAccessorsForCommonMain SKIPPED
+> Task :kit:generateComposeResClass SKIPPED
+> Task :kit:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :kit:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :kit:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :kit:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :kit:generateResourceAccessorsForIosMain SKIPPED
+> Task :app:createBuildSystemDirectory
+> Task :kit:exportCrossCompilationMetadataForIosArm64ApiElements
+> Task :app:checkCanSyncComposeResourcesForIos
+> Task :kit:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :kit:generateResourceAccessorsForNativeMain SKIPPED
+> Task :kit:generateActualResourceCollectorsForIosArm64Main SKIPPED
+> Task :app:symbolicLinkToAssembleReleaseAppleFrameworkForXcodeIosArm64
+> Task :kit:convertXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :kit:copyNonXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :kit:prepareComposeResourcesTaskForIosSimulatorArm64Main NO-SOURCE
+> Task :kit:assembleIosSimulatorArm64MainResources
+> Task :kit:assembleIosArm64MainResources
+> Task :app:assembleIosArm64MainResources
+> Task :kit:iosArm64CopyHierarchicalMultiplatformResources
+> Task :kit:iosSimulatorArm64CopyHierarchicalMultiplatformResources
+> Task :app:iosArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources
+> Task :app:convertXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForIosSimulatorArm64Main NO-SOURCE
+> Task :app:assembleIosSimulatorArm64MainResources
+> Task :kit:iosArm64ZipMultiplatformResourcesForPublication
+> Task :app:iosSimulatorArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources
+> Task :app:validateArchitecturesForEmbedAndSignAppleFrameworkForXcode
+> Task :kit:iosSimulatorArm64ZipMultiplatformResourcesForPublication
+> Task :app:iosSimulatorArm64ResolveResourcesFromDependencies
+> Task :app:iosArm64ResolveResourcesFromDependencies
+> Task :app:iosSimulatorArm64AggregateResources
+> Task :app:iosArm64AggregateResources
+> Task :app:syncComposeResourcesForIos
+
+> Task :platform:compileKotlinIosArm64
+/Users/runner/work/JMComicCu/JMComicCu/platform/src/commonMain/kotlin/com/jmcomiccu/platform/AppServices.kt:17:1: warning: 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+/Users/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/AppServices.ios.kt:43:1: warning: 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+/Users/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/AppServices.ios.kt:98:41: warning: Elvis operator (?:) always returns the left operand of non-nullable type 'NSURL'.
+/Users/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/AppServices.ios.kt:161:41: warning: Elvis operator (?:) always returns the left operand of non-nullable type 'NSURL'.
+/Users/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:34:41: warning: This declaration needs opt-in. Its usage should be marked with '@kotlinx.cinterop.BetaInteropApi' or '@OptIn(kotlinx.cinterop.BetaInteropApi::class)'
+/Users/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:119:13: warning: Condition is always 'false'.
+
+> Task :core:compileKotlinIosArm64
+> Task :kit:compileKotlinIosArm64
+/Users/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/components/LiquidDropdown.kt:114:21: warning: Condition is always 'true'.
+/Users/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:101:5: warning: 'fun BackHandler(enabled: Boolean = ..., onBack: () -> Unit): Unit' is deprecated. Use NavigationEventHandler instead.
+
+> Task :core:compileKotlinIosArm64
+/Users/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/ApiResponseDecoder.kt:120:204: warning: 'when' is exhaustive so 'else' is redundant here.
+
+> Task :app:compileKotlinIosArm64
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:52:83: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/android/text/format/DateUtils.kt:61:83: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ImageLoaderSetup.kt:37:26: warning: This declaration needs opt-in. Its usage should be marked with '@coil3.annotation.DelicateCoilApi' or '@OptIn(coil3.annotation.DelicateCoilApi::class)'
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppServices.kt:83:63: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/stats/ReadingTimeRepository.kt:26:51: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/account/HistoryScreen.kt:223:112: warning: Redundant call of conversion method.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/community/TagFavoritesScreen.kt:114:28: warning: Unnecessary safe call on a non-null receiver of type 'UserAccount'.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/downloads/DownloadsScreen.kt:122:5: warning: 'fun BackHandler(enabled: Boolean = ..., onBack: () -> Unit): Unit' is deprecated. Use NavigationEventHandler instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/main/MainScreen.kt:231:5: warning: 'fun BackHandler(enabled: Boolean = ..., onBack: () -> Unit): Unit' is deprecated. Use NavigationEventHandler instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/settings/AppearanceExtras.kt:96:59: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/settings/BackupPage.kt:149:59: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/shelf/BookshelfScreen.kt:125:5: warning: 'fun BackHandler(enabled: Boolean = ..., onBack: () -> Unit): Unit' is deprecated. Use NavigationEventHandler instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/shelf/BookshelfScreen.kt:300:99: warning: Redundant call of conversion method.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:57:64: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateText.kt:60:49: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+/Users/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/platform/DateTimeCompat.kt:9:65: warning: 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+
+> Task :app:linkReleaseFrameworkIosArm64
+warning: Cannot infer a bundle ID from packages of source files and exported dependencies, use the bundle name instead: ComposeApp. Please specify the bundle ID explicitly using the -Xbinary=bundleId=<id> compiler flag.
+
+> Task :app:assembleReleaseAppleFrameworkForXcodeIosArm64
+> Task :app:copyDsymForEmbedAndSignAppleFrameworkForXcode SKIPPED
+> Task :app:embedAndSignAppleFrameworkForXcode SKIPPED
+gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run_3-1798223032053.json
 
 [Incubating] Problems report is available at: file:///Users/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
-FAILURE: Build failed with an exception.
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
-* What went wrong:
-Task not found
-  Cannot locate tasks that match ':app:embedAndSignAppleFrameworkForXcode' as task 'embedAndSignAppleFrameworkForXcode' not found in project ':app'.
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
 
-* Try:
-> Run gradlew tasks to get a list of available tasks.
-> For more on name expansion, please refer to https://docs.gradle.org/9.9.3/userguide/command_line_interface.html#sec:name_abbreviation in the Gradle documentation.
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
+For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 32s
+BUILD SUCCESSFUL in 40m 31s
+39 actionable tasks: 39 executed
 Configuration cache entry stored.
 
-note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'iosProbe' from project 'iosProbe')
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_output/unthinned (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_output/unthinned
+
+GenerateAssetSymbols /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosApp/Assets.xcassets (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosApp/Assets.xcassets --compile /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --platform iphoneos --bundle-identifier com.jmcomiccu --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_output/thinned (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_output/thinned
+
+CpResource /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/glass_preview.jpg /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosApp/Resources/glass_preview.jpg (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosApp/Resources/glass_preview.jpg /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app
+
+CopyPNGFile /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/contributor_xocio.png /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosApp/Resources/contributor_xocio.png (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosApp/Resources/contributor_xocio.png /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/contributor_xocio.png
+
+CompileAssetCatalogVariant thinned /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosApp/Assets.xcassets (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosApp/Assets.xcassets --compile /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver iosProbe normal arm64 com.apple.xcode.tools.swift.compiler (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name JMComicCu -O -whole-module-optimization @/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos -F /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos -F /Users/runner/work/JMComicCu/JMComicCu/app/build/xcode-frameworks/Release/iphoneos26.5 -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/iosProbe-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/iosProbe_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu-Swift.h -working-directory /Users/runner/work/JMComicCu/JMComicCu/iosApp -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation iosProbe normal arm64 com.apple.xcode.tools.swift.compiler (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name JMComicCu -O -whole-module-optimization @/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos -F /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos -F /Users/runner/work/JMComicCu/JMComicCu/app/build/xcode-frameworks/Release/iphoneos26.5 -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/iosProbe-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/iosProbe_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu-Swift.h -working-directory /Users/runner/work/JMComicCu/JMComicCu/iosApp -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdbool-BPA62MW35SZDE3JL7Z1OUIBZS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ptrcheck-DI3KV1CDHX43SHMVN0US63MI7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_float-3MJ7I1THDS6PW9H9B23F9T0MP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdarg-EH2C3NB2AMS5Q07EFUL6DAKBX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stddef-8B5IE4PCGZJ604ZQSEWS0S30E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_SwiftConcurrencyShims-4OXP1K7KUOEO2ORX0M6ECD0HR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_AvailabilityInternal-9LIX0JII4L3R2UYF04JK936HI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ptrauth-RPFPM203O7RNCHXY4VHFBOC8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/DeveloperToolsSupport-DRK306NPIU0EJQKJCX69G86WX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/SwiftShims-5B3VICL9BMR8KQQH2K8SMJL4F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_DarwinFoundation1-BZWBOMV68NSE1XF0U265AEPWA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_limits-1I1ZV8C3WKA45N6TWYGOIWCXA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_DarwinFoundation2-2ESX3WM8CDRFLCM3GHWODHD54.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/sys_types-4NWU6Q0ASM72W9FAO7O6RVRCW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_tgmath-4IPQOSRWCJ4OELAHW9VDXEKVY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdint-APO8NQTDV7S340CTW5E8Z4TJ7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdatomic-DK6NP41N9I4X36C9IFBTL026N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_intrinsics-DGZX3946XK2EPX39XC9ADPQQ9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_DarwinFoundation3-9I1TI9WL2MU7K7VCR8SXKELHZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_inttypes-4RZQRMQFLITFER2GZUELXKAM7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Darwin-50K84ZMOKXNG9TB8Y7E0JMASY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/simd-1PVAVPWS4B12E5DC77GOCPOQU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ObjectiveC-6NNG4TZ7VOIKCJLA0NHZPHIZX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/MachO-AX6VMMSG3HT7KX7UU3J6KPVZB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/os_object-B5O799TG4KP5LR74D25H01E6E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/os_workgroup-EHUYFD2QOOX997DDN4ACRLW92.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Dispatch-BK5HYL4PB3Q8FNVZ55GPXG88Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreFoundation-5IHPX8F9FMCZFC41ZSHCP0WX9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/XPC-C3PZ990ASVZINWKBEC2749FP3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/os-642BE2VKI8MKTCY4WOCMJ4U6B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreGraphics-6PTD4304N8J84ZDA2UWZUW0OH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CFNetwork-4KOW98FGLQF2YYW33BXF6C0FN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Security-3EIOQT2FQ5RQLNKIDW3FOBDXG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Spatial-DF63IQKNH4VFWIDDTGZU4U39L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreText-4O2EFWRSC26QRSR8KCJLCYPKK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ImageIO-BNJ5KNBZRUKA3GJBS1YZLM4I2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Foundation-688S9RHMJ2SG1CWE9121RGEOJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/UniformTypeIdentifiers-64ON86DXVDANLNSX3X5S6BP1Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/OSLog-EPI67FGZ2240RKSU3VVS90RPF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Symbols-33PGESIR1G8E4R9LDEZLFJWDP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/DataDetection-59B7TDISOPKZYU4DBPN5AW1T9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/IOSurface-7DDINX7QO7QM7ICGORSJ2USG5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreData-BA8G44GCRVCZTNK9JS7P9GVP8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Accessibility-35ZOD1RHMQLIEIQXZPWSWJEMQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreTransferable-5LWZOQTV6WDONV2CMV3L9EZSB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Metal-7XJRJ5YY68MKSA818UYTXOYH8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/FileProvider-6YXKXAVE8T8XQMM970VYGGTSL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules/ComposeApp-W25AQZISNW048TTJE2D7UZG8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/UIUtilities-BNRPEW50PNLOFSBGJC6FAW6PU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/OpenGLES-38CT1SUO668SFQ44826OALA07.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/UserNotifications-74FW4NIZUB4IOENQ2QAMTGF39.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreVideo-C6TJ7VTSHTCBVFSI6A3H58436.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreImage-9JX4FF249GPFL7D3MYVMZB36Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/QuartzCore-AFFAMTOYI14MX0TCWROU4KACL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/SwiftUICore-D5BI6I4F4FIZMI3XXJBLQ5C0E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/UIKit-6IRU9QGREFJHQEWGZNX5MBH6I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/SwiftUI-3XB59JH51V70UWHJ5T0Q9LRT8.pcm
+
+SwiftCompile normal arm64 Compiling\ iOSApp.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosProbe/iOSApp.swift /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Metal-7XJRJ5YY68MKSA818UYTXOYH8.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/simd-1PVAVPWS4B12E5DC77GOCPOQU.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/OpenGLES-38CT1SUO668SFQ44826OALA07.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/SwiftShims-5B3VICL9BMR8KQQH2K8SMJL4F.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/DataDetection-59B7TDISOPKZYU4DBPN5AW1T9.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdatomic-DK6NP41N9I4X36C9IFBTL026N.pcm /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules/ComposeApp-W25AQZISNW048TTJE2D7UZG8.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stddef-8B5IE4PCGZJ604ZQSEWS0S30E.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreGraphics-6PTD4304N8J84ZDA2UWZUW0OH.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ImageIO-BNJ5KNBZRUKA3GJBS1YZLM4I2.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdint-APO8NQTDV7S340CTW5E8Z4TJ7.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ptrauth-RPFPM203O7RNCHXY4VHFBOC8.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/XPC-C3PZ990ASVZINWKBEC2749FP3.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/IOSurface-7DDINX7QO7QM7ICGORSJ2USG5.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreVideo-C6TJ7VTSHTCBVFSI6A3H58436.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/UniformTypeIdentifiers-64ON86DXVDANLNSX3X5S6BP1Z.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/FileProvider-6YXKXAVE8T8XQMM970VYGGTSL.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdarg-EH2C3NB2AMS5Q07EFUL6DAKBX.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_SwiftConcurrencyShims-4OXP1K7KUOEO2ORX0M6ECD0HR.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreTransferable-5LWZOQTV6WDONV2CMV3L9EZSB.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Spatial-DF63IQKNH4VFWIDDTGZU4U39L.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_intrinsics-DGZX3946XK2EPX39XC9ADPQQ9.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CFNetwork-4KOW98FGLQF2YYW33BXF6C0FN.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_DarwinFoundation2-2ESX3WM8CDRFLCM3GHWODHD54.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/os-642BE2VKI8MKTCY4WOCMJ4U6B.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Accessibility-35ZOD1RHMQLIEIQXZPWSWJEMQ.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreText-4O2EFWRSC26QRSR8KCJLCYPKK.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_inttypes-4RZQRMQFLITFER2GZUELXKAM7.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Foundation-688S9RHMJ2SG1CWE9121RGEOJ.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/OSLog-EPI67FGZ2240RKSU3VVS90RPF.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Darwin-50K84ZMOKXNG9TB8Y7E0JMASY.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_DarwinFoundation3-9I1TI9WL2MU7K7VCR8SXKELHZ.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/os_object-B5O799TG4KP5LR74D25H01E6E.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_limits-1I1ZV8C3WKA45N6TWYGOIWCXA.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ObjectiveC-6NNG4TZ7VOIKCJLA0NHZPHIZX.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_float-3MJ7I1THDS6PW9H9B23F9T0MP.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/UIKit-6IRU9QGREFJHQEWGZNX5MBH6I.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/SwiftUI-3XB59JH51V70UWHJ5T0Q9LRT8.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/QuartzCore-AFFAMTOYI14MX0TCWROU4KACL.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ptrcheck-DI3KV1CDHX43SHMVN0US63MI7.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Dispatch-BK5HYL4PB3Q8FNVZ55GPXG88Q.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreData-BA8G44GCRVCZTNK9JS7P9GVP8.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/MachO-AX6VMMSG3HT7KX7UU3J6KPVZB.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/UserNotifications-74FW4NIZUB4IOENQ2QAMTGF39.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/os_workgroup-EHUYFD2QOOX997DDN4ACRLW92.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_DarwinFoundation1-BZWBOMV68NSE1XF0U265AEPWA.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Symbols-33PGESIR1G8E4R9LDEZLFJWDP.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdbool-BPA62MW35SZDE3JL7Z1OUIBZS.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/sys_types-4NWU6Q0ASM72W9FAO7O6RVRCW.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/SwiftUICore-D5BI6I4F4FIZMI3XXJBLQ5C0E.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/DeveloperToolsSupport-DRK306NPIU0EJQKJCX69G86WX.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreImage-9JX4FF249GPFL7D3MYVMZB36Z.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/UIUtilities-BNRPEW50PNLOFSBGJC6FAW6PU.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreFoundation-5IHPX8F9FMCZFC41ZSHCP0WX9.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_AvailabilityInternal-9LIX0JII4L3R2UYF04JK936HI.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Security-3EIOQT2FQ5RQLNKIDW3FOBDXG.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_tgmath-4IPQOSRWCJ4OELAHW9VDXEKVY.pcm /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu-dependencies-1.json (in target 'iosProbe' from project 'iosProbe')
+
+CompileSwift normal arm64 (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling iOSApp.swift, GeneratedAssetSymbols.swift (in target 'iosProbe' from project 'iosProbe')
+
+SwiftDriver\ Compilation\ Requirements iosProbe normal arm64 com.apple.xcode.tools.swift.compiler (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name JMComicCu -O -whole-module-optimization @/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos -F /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos -F /Users/runner/work/JMComicCu/JMComicCu/app/build/xcode-frameworks/Release/iphoneos26.5 -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/iosProbe-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/iosProbe_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu-Swift.h -working-directory /Users/runner/work/JMComicCu/JMComicCu/iosApp -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources/JMComicCu-Swift.h /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu-Swift.h (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu-Swift.h -o /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/DerivedSources/JMComicCu-Swift.h
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos/JMComicCu.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.swiftmodule (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos/JMComicCu.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos/JMComicCu.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.swiftdoc (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos/JMComicCu.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos/JMComicCu.swiftmodule/arm64-apple-ios.abi.json /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.abi.json (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.abi.json /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos/JMComicCu.swiftmodule/arm64-apple-ios.abi.json
+
+Ld /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/JMComicCu normal (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos -F/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos -F/Users/runner/work/JMComicCu/JMComicCu/app/build/xcode-frameworks/Release/iphoneos26.5 -filelist /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu_lto.o -Xlinker -final_output -Xlinker /Applications/JMComicCu.app/JMComicCu -Xlinker -dependency_info -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.swiftmodule @/Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu-linker-args.resp -framework ComposeApp -o /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/JMComicCu
+
+LinkAssetCatalog /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosApp/Assets.xcassets (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    builtin-linkAssetCatalog --thinned /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app --plist-output /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/Assets.car (in target 'iosProbe' from project 'iosProbe')
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/AppIcon76x76@2x~ipad.png (in target 'iosProbe' from project 'iosProbe')
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/AppIcon60x60@2x.png (in target 'iosProbe' from project 'iosProbe')
+
+ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/Info.plist /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosApp/Widget/Info.plist (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    builtin-infoPlistUtility /Users/runner/work/JMComicCu/JMComicCu/iosApp/iosApp/Widget/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/Info.plist
+
+GenerateDSYMFile /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos/JMComicCu.app.dSYM /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/JMComicCu (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/JMComicCu -o /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/Release-iphoneos/JMComicCu.app.dSYM
+
+ExtractAppIntentsMetadata (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name JMComicCu --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 15.0 --bundle-identifier com.jmcomiccu --output /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app --target-triple arm64-apple-ios15.0 --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/JMComicCu --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/Objects-normal/arm64/JMComicCu.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 19:05:35.895 appintentsmetadataprocessor[88242:205878] Starting appintentsmetadataprocessor export
+2026-12-25 19:05:35.935 appintentsmetadataprocessor[88242:205878] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/JMComicCu --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/Extensions --platform iphoneos --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/Frameworks --unsigned-destination /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/BuildProductsPath/SwiftSupport --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/ssu --bundle-id com.jmcomiccu --product-path /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/Metadata.appintents --deployment-postprocessing --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/IntermediateBuildFilesPath/iosProbe.build/Release-iphoneos/iosProbe.build/JMComicCu.DependencyMetadataFileList --source-file /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/Info.plist --archive-ssu-assets
+2026-12-25 19:05:36.046 appintentsnltrainingprocessor[88243:205880] Parsing options for appintentsnltrainingprocessor
+2026-12-25 19:05:36.050 appintentsnltrainingprocessor[88243:205880] Starting AppIntents SSU YAML Generation
+2026-12-25 19:05:36.066 appintentsnltrainingprocessor[88243:205880] No AppShortcuts found - Skipping.
+
+Strip /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/JMComicCu (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -D /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app/JMComicCu
+
+SetOwnerAndGroup runner:staff /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    /usr/sbin/chown -RH runner:staff /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app
+
+SetMode u+w,go-w,a+rX /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    /bin/chmod -RH u+w,go-w,a+rX /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app
+
+RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    builtin-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app
+
+Validate /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    builtin-validationUtility /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app (in target 'iosProbe' from project 'iosProbe')
+    cd /Users/runner/work/JMComicCu/JMComicCu/iosApp
+    /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/iosProbe-czpllpmjidlxiiagrfplkpjmqchl/Build/Intermediates.noindex/ArchiveIntermediates/iosProbe/InstallationBuildProductsLocation/Applications/JMComicCu.app
+
 note: Run script build phase 'Build Kotlin Framework' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'iosProbe' from project 'iosProbe')
+** ARCHIVE SUCCEEDED **
+
