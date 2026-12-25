@@ -1,52 +1,52 @@
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:70:19 Unresolved reference 'Color'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:73:23 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:78:77 Unresolved reference 'Bitmap'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:79:18 Unresolved reference 'Bitmap'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:79:53 Unresolved reference 'Bitmap'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:80:18 Unresolved reference 'Canvas'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:81:22 Unresolved reference 'Color'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:82:17 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:82:23 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:91:21 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:92:13 Unresolved reference 'RectF'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:93:13 Unresolved reference 'RectF'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:95:15 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:95:38 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:96:27 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:97:27 Unresolved reference 'Color'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:99:27 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:101:27 Unresolved reference 'Color'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:105:19 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:106:19 Unresolved reference 'Color'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:107:23 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:121:19 Unresolved reference 'AndroidUri'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:132:22 Unresolved reference 'ByteArrayOutputStream'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:133:16 Unresolved reference 'compress'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:133:25 Unresolved reference 'Bitmap'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:134:16 Unresolved reference 'recycle'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppearanceCode.kt:61:72 None of the following candidates is applicable:
 
-fun Array<out Byte>.toByteArray(): ByteArray:
-  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
-
-fun Collection<Byte>.toByteArray(): ByteArray:
-  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
-
-fun UByteArray.toByteArray(): ByteArray:
-  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
-
-fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
-  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/CheckInRepository.kt:99:26 Unresolved reference 'day' on receiver of type 'DailyDay'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/HomeBackground.kt:4:37 Unresolved reference 'readPixels'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/NovelProgress.kt:31:6 Unresolved reference 'Synchronized'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/TextStore.kt:42:45 Unresolved reference 'deleteQuietly'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:420:58 Unresolved reference 'Math'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:420:66 Unresolved reference 'times' for operator '*'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:68:40 Unresolved reference 'value' on receiver of type 'DayOfWeek'.
+> Task :app:compileKotlinIosArm64
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppEntry.kt:80:50 Unresolved reference 'agreementAccepted' on receiver of type 'AppSettings'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppEntry.kt:88:2 Syntax error: Expecting a top level declaration.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/AppRoot.kt:142:77 Argument type mismatch: actual type is 'Int', but 'String' was expected.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:9:44 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:22:28 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:31:28 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:40:28 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:60:11 Argument type mismatch: actual type is '() -> ??? (Unknown lambda return type)', but 'List<PathNode>' was expected.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:61:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:63:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:66:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:68:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:71:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:73:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:76:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:78:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:81:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:83:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:86:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:88:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:91:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:93:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:96:13 Unresolved reference 'addGroup'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:98:17 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:100:36 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:104:13 Unresolved reference 'addPath'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/PlatformVectors.kt:106:32 Unresolved reference 'PathFillType'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicImages.kt:53:10 Unresolved reference 'crossfade' on receiver of type 'ImageRequest.Builder'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicImages.kt:74:10 Unresolved reference 'crossfade' on receiver of type 'ImageRequest.Builder'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:253:82 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:545:70 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:567:65 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/ComicRepository.kt:687:13 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:9:8 Unresolved reference 'java'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:12:1 Class 'DemoComicSource' is not abstract and does not implement abstract member:
+suspend fun makeUpCheckIn(userId: String, dailyId: String, date: LocalDate): Outcome<String>
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:18:43 Unresolved reference 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:216:21 Unresolved reference 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:247:5 'makeUpCheckIn' overrides nothing. Potential signatures for overriding:
+suspend fun makeUpCheckIn(userId: String, dailyId: String, date: LocalDate): Outcome<String>
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:247:79 Unresolved reference 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:249:18 'operator' modifier is required on 'fun String.compareTo(other: String, ignoreCase: Boolean = ...): Int'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:249:21 Unresolved reference 'LocalDate'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:312:21 Unresolved reference 'LocalDate'.
 
 > Task :app:compileKotlinIosArm64 FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798203442714.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798203840027.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
@@ -245,6 +245,6 @@ Caused by: org.jetbrains.kotlin.backend.konan.KonanCompilationException: Compila
 	... 55 more
 
 
-BUILD FAILED in 1m 6s
+BUILD FAILED in 1m 4s
 17 actionable tasks: 17 executed
 Configuration cache entry stored.

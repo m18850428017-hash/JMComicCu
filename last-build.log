@@ -18,9 +18,9 @@ Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=tru
 
 
 > Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :platform:kmpPartiallyResolvedDependenciesChecker
 > Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :kit:checkIosArm64MainComposeLibrariesCompatibility
 > Task :kit:kmpPartiallyResolvedDependenciesChecker
 > Task :kit:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -71,31 +71,31 @@ Please align Skiko dependencies to the same version. If possible, avoid direct S
 > Task :core:downloadKotlinNativeDistribution
 Kotlin/Native bundle directory /home/runner/.konan/kotlin-native-prebuilt-linux-x86_64-2.5.0 is not empty. Native bundle files will be overwritten.
 
-> Task :kit:downloadKotlinNativeDistribution
-> Task :app:downloadKotlinNativeDistribution
 > Task :platform:downloadKotlinNativeDistribution
+> Task :app:downloadKotlinNativeDistribution
+> Task :kit:downloadKotlinNativeDistribution
 > Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
 > Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
-> Task :app:generateResourceAccessorsForCommonMain SKIPPED
-> Task :app:generateResourceAccessorsForAppleMain SKIPPED
 > Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :app:generateResourceAccessorsForAppleMain SKIPPED
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :app:generateResourceAccessorsForCommonMain SKIPPED
 > Task :app:generateComposeResClass SKIPPED
 > Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
-> Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
-> Task :app:generateResourceAccessorsForIosMain SKIPPED
 > Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
 > Task :app:generateResourceAccessorsForNativeMain SKIPPED
+> Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :app:generateResourceAccessorsForIosMain SKIPPED
 > Task :app:generateActualResourceCollectorsForIosArm64Main SKIPPED
 > Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
 > Task :kit:exportCrossCompilationMetadataForIosArm64ApiElements
@@ -168,75 +168,9 @@ e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jm
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:249:18 'operator' modifier is required on 'fun String.compareTo(other: String, ignoreCase: Boolean = ...): Int'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:249:21 Unresolved reference 'LocalDate'.
 e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoComicSource.kt:312:21 Unresolved reference 'LocalDate'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:3:16 Unresolved reference 'graphics'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:4:16 Unresolved reference 'graphics'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:5:16 Unresolved reference 'graphics'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:6:16 Unresolved reference 'graphics'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:7:16 Unresolved reference 'graphics'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:8:16 Unresolved reference 'graphics'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:9:16 Unresolved reference 'graphics'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:10:16 Unresolved reference 'net'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:21:8 Unresolved reference 'java'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:53:36 Unresolved reference 'Bitmap'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:56:18 Unresolved reference 'Bitmap'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:56:53 Unresolved reference 'Bitmap'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:57:18 Unresolved reference 'Canvas'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:59:17 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:59:23 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:60:20 Unresolved reference 'LinearGradient'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:62:9 Unresolved reference 'Color'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:63:9 Unresolved reference 'Color'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:64:9 Unresolved reference 'Shader'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:68:19 Unresolved reference 'Color'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:70:19 Unresolved reference 'Color'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:73:23 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:78:77 Unresolved reference 'Bitmap'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:79:18 Unresolved reference 'Bitmap'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:79:53 Unresolved reference 'Bitmap'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:80:18 Unresolved reference 'Canvas'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:81:22 Unresolved reference 'Color'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:82:17 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:82:23 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:91:21 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:92:13 Unresolved reference 'RectF'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:93:13 Unresolved reference 'RectF'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:95:15 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:95:38 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:96:27 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:97:27 Unresolved reference 'Color'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:99:27 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:101:27 Unresolved reference 'Color'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:105:19 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:106:19 Unresolved reference 'Color'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:107:23 Unresolved reference 'Paint'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:121:19 Unresolved reference 'AndroidUri'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:132:22 Unresolved reference 'ByteArrayOutputStream'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:133:16 Unresolved reference 'compress'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:133:25 Unresolved reference 'Bitmap'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/comic/DemoImageFetcher.kt:134:16 Unresolved reference 'recycle'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/AppearanceCode.kt:61:72 None of the following candidates is applicable:
-
-fun Array<out Byte>.toByteArray(): ByteArray:
-  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
-
-fun Collection<Byte>.toByteArray(): ByteArray:
-  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
-
-fun UByteArray.toByteArray(): ByteArray:
-  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
-
-fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
-  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/CheckInRepository.kt:99:26 Unresolved reference 'day' on receiver of type 'DailyDay'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/HomeBackground.kt:4:37 Unresolved reference 'readPixels'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/NovelProgress.kt:31:6 Unresolved reference 'Synchronized'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/TextStore.kt:42:45 Unresolved reference 'deleteQuietly'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:420:58 Unresolved reference 'Math'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/data/feed/TasteModel.kt:420:66 Unresolved reference 'times' for operator '*'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/app/src/commonMain/kotlin/com/jmcomiccu/feature/mine/CheckInCalendar.kt:68:40 Unresolved reference 'value' on receiver of type 'DayOfWeek'.
 
 > Task :app:compileKotlinIosArm64 FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798203442714.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798203840027.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
@@ -435,6 +369,6 @@ Caused by: org.jetbrains.kotlin.backend.konan.KonanCompilationException: Compila
 	... 55 more
 
 
-BUILD FAILED in 1m 6s
+BUILD FAILED in 1m 4s
 17 actionable tasks: 17 executed
 Configuration cache entry stored.
