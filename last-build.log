@@ -68,59 +68,379 @@ Please align Skiko dependencies to the same version. If possible, avoid direct S
 > Task :app:kmpPartiallyResolvedDependenciesChecker
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 
-> Task :kit:downloadKotlinNativeDistribution
+> Task :core:downloadKotlinNativeDistribution
 Kotlin/Native bundle directory /home/runner/.konan/kotlin-native-prebuilt-linux-x86_64-2.5.0 is not empty. Native bundle files will be overwritten.
 
-> Task :platform:downloadKotlinNativeDistribution
-> Task :core:downloadKotlinNativeDistribution
 > Task :app:downloadKotlinNativeDistribution
+> Task :kit:downloadKotlinNativeDistribution
+> Task :platform:downloadKotlinNativeDistribution
 > Task :app:convertXmlValueResourcesForAppleMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForAppleMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForCommonMain NO-SOURCE
-> Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForIosArm64Main NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
-> Task :app:generateResourceAccessorsForAppleMain SKIPPED
+> Task :app:prepareComposeResourcesTaskForAppleMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :app:generateResourceAccessorsForAppleMain SKIPPED
 > Task :app:generateResourceAccessorsForCommonMain SKIPPED
+> Task :app:convertXmlValueResourcesForIosMain NO-SOURCE
 > Task :app:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
 > Task :app:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
 > Task :app:generateComposeResClass SKIPPED
 > Task :app:generateExpectResourceCollectorsForCommonMain SKIPPED
 > Task :app:convertXmlValueResourcesForNativeMain NO-SOURCE
-> Task :app:copyNonXmlValueResourcesForIosMain NO-SOURCE
 > Task :app:copyNonXmlValueResourcesForNativeMain NO-SOURCE
-> Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
 > Task :app:prepareComposeResourcesTaskForIosMain NO-SOURCE
 > Task :app:generateResourceAccessorsForIosMain SKIPPED
 > Task :app:prepareComposeResourcesTaskForNativeMain NO-SOURCE
 > Task :app:generateResourceAccessorsForNativeMain SKIPPED
 > Task :app:generateActualResourceCollectorsForIosArm64Main SKIPPED
 > Task :kit:exportCrossCompilationMetadataForIosArm64ApiElements
+> Task :core:exportCrossCompilationMetadataForIosArm64ApiElements
 
-> Task :platform:compileKotlinIosArm64 FAILED
-e: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:95:40 None of the following candidates is applicable:
+> Task :platform:compileKotlinIosArm64
+w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/commonMain/kotlin/com/jmcomiccu/platform/AppServices.kt:17:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/AppServices.ios.kt:43:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/AppServices.ios.kt:98:41 Elvis operator (?:) always returns the left operand of non-nullable type 'NSURL'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/AppServices.ios.kt:161:41 Elvis operator (?:) always returns the left operand of non-nullable type 'NSURL'.
+w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:34:41 This declaration needs opt-in. Its usage should be marked with '@kotlinx.cinterop.BetaInteropApi' or '@OptIn(kotlinx.cinterop.BetaInteropApi::class)'
+w: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:119:13 Condition is always 'false'.
 
-constructor(): NSData
-constructor(coder: NSCoder): NSData:
-  No value passed for parameter 'coder'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:95:47 No parameter with name 'contentsOfURL' found.
-e: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:145:16 None of the following candidates is applicable:
+> Task :kit:compileKotlinIosArm64 FAILED
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/androidx/compose/ui/platform/CompatConfiguration.kt:9:32 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/androidx/compose/ui/platform/CompatConfiguration.kt:10:32 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/components/PreferenceIcon.kt:22:50 Unresolved reference 'StringRes'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:4:28 Unresolved reference 'StringRes'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:42:32 Unresolved reference 'StringRes'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:52:28 Unresolved reference 'StringRes'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/navigation/ZeroNavHost.kt:98:5 This API is experimental and is likely to change in the future.
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ThemeSettings.kt:3:28 Unresolved reference 'StringRes'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ThemeSettings.kt:12:21 Unresolved reference 'StringRes'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ThemeSettings.kt:29:27 Unresolved reference 'StringRes'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ThemeSettings.kt:48:24 Unresolved reference 'StringRes'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ThemeSettings.kt:55:23 Unresolved reference 'StringRes'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ThemeSettings.kt:63:26 Unresolved reference 'StringRes'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ThemeSettings.kt:71:25 Unresolved reference 'StringRes'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ThemeSettings.kt:77:25 Unresolved reference 'StringRes'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/kit/src/commonMain/kotlin/com/zeroui/kit/theme/ThemeSettings.kt:83:28 Unresolved reference 'StringRes'.
 
-constructor(): NSData
-constructor(coder: NSCoder): NSData:
-  No value passed for parameter 'coder'.
-e: file:///home/runner/work/JMComicCu/JMComicCu/platform/src/iosMain/kotlin/com/jmcomiccu/platform/PickerBridge.ios.kt:145:23 No parameter with name 'contentsOfFile' found.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798201653463.json
+> Task :core:compileKotlinIosArm64 FAILED
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/api/JsonAccess.kt:87:35 Unresolved reference 'toBigDecimalOrNull' on receiver of type 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/cache/JsonResponseCache.kt:65:21 Candidate 'fun Path.moveReplacingFile(source: Path, target: Path): Unit' is inapplicable because of a receiver type mismatch. Actual receiver type is 'JsonResponseCache'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/crypto/AesEcbPkcs7.kt:16:62 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/crypto/AesEcbPkcs7.kt:16:74 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/crypto/AesEcbPkcs7.kt:32:59 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/crypto/AesEcbPkcs7.kt:32:71 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/download/BinaryDownloader.kt:57:33 Cannot access 'val IO: CoroutineDispatcher': it is internal in 'kotlinx.coroutines.Dispatchers'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/download/ByteSink.kt:49:46 No parameter with name 'append' found.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/download/ChapterDownloadTask.kt:142:86 Cannot access 'val IO: CoroutineDispatcher': it is internal in 'kotlinx.coroutines.Dispatchers'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/download/ChapterDownloadTask.kt:159:38 Unresolved reference 'toSnapshot' on receiver of type 'PersistedChapterDownloadTask'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/download/ChapterDownloadTask.kt:434:40 Unresolved reference 'toPersisted' on receiver of type 'ChapterDownloadTaskSnapshot'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/download/ChapterDownloadTaskStore.kt:173:2 Syntax error: Missing '}.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/image/FileImageOutputStore.kt:40:21 Candidate 'fun Path.moveReplacingFile(source: Path, target: Path): Unit' is inapplicable because of a receiver type mismatch. Actual receiver type is 'FileImageOutputStore'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/image/ImageHostRegistry.kt:208:47 Unresolved label.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/json/JmxJson.kt:21:38 Unresolved reference 'toBigDecimal' on receiver of type 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/ApiEndpoint.kt:265:47 Unresolved label.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/ApiEndpointProber.kt:57:33 Cannot access 'val IO: CoroutineDispatcher': it is internal in 'kotlinx.coroutines.Dispatchers'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/ApiResponseDecoder.kt:120:54 Unresolved reference 'javaClass' on receiver of type 'JsonElement'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/DomainServer.kt:90:83 Cannot access 'val IO: CoroutineDispatcher': it is internal in 'kotlinx.coroutines.Dispatchers'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/JmxApiClient.kt:105:33 Cannot access 'val IO: CoroutineDispatcher': it is internal in 'kotlinx.coroutines.Dispatchers'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/JmxApiClient.kt:114:33 Cannot access 'val IO: CoroutineDispatcher': it is internal in 'kotlinx.coroutines.Dispatchers'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/JmxApiClient.kt:175:51 Cannot access 'val IO: CoroutineDispatcher': it is internal in 'kotlinx.coroutines.Dispatchers'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/JmxHttpClient.kt:102:58 Unresolved reference 'javaClass' on receiver of type 'JmxError'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/JmxHttpClient.kt:120:40 Unresolved reference 'javaClass' on receiver of type 'JmxError'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/network/JmxHttpClient.kt:144:33 Cannot access 'val IO: CoroutineDispatcher': it is internal in 'kotlinx.coroutines.Dispatchers'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxCore.kt:203:80 Cannot access 'val IO: CoroutineDispatcher': it is internal in 'kotlinx.coroutines.Dispatchers'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:46:22 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:46:34 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:49:66 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:49:78 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:53:22 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:53:34 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:57:22 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:57:34 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:60:18 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:60:30 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:65:19 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:65:31 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:94:22 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:94:34 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:97:66 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:97:78 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:101:22 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:101:34 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:105:22 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:105:34 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:108:18 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:108:30 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:109:66 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/runtime/JmxDiagnosticExport.kt:109:78 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/security/EncryptingStores.kt:36:46 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/security/EncryptingStores.kt:36:58 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/security/EncryptingStores.kt:77:45 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/io/kazusa/jmcomic/core/security/EncryptingStores.kt:77:57 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:66:13 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:66:25 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:73:49 Unresolved reference 'urlEncode'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:73:65 Unresolved reference 'urlEncode'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:73:82 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:73:94 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:214:23 None of the following candidates is applicable:
+
+fun Array<out Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Array<out Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun Collection<Byte>.toByteArray(): ByteArray:
+  Candidate 'fun Collection<Byte>.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun UByteArray.toByteArray(): ByteArray:
+  Candidate 'fun UByteArray.toByteArray(): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+
+fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray:
+  Candidate 'fun ImmutableBlob.toByteArray(startIndex: Int = ..., endIndex: Int = ...): ByteArray' is inapplicable because of a receiver type mismatch. Actual receiver type is 'String'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:214:35 Unresolved reference 'Charsets'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:215:35 Unresolved reference 'size'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:221:17 'fun StringBuilder.append(obj: Any?): StringBuilder' is deprecated. Use append(value: Any?) instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:223:17 'fun StringBuilder.append(obj: Any?): StringBuilder' is deprecated. Use append(value: Any?) instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:224:17 'fun StringBuilder.append(obj: Any?): StringBuilder' is deprecated. Use append(value: Any?) instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:225:17 'fun StringBuilder.append(obj: Any?): StringBuilder' is deprecated. Use append(value: Any?) instead.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:757:38 For-loop range must have an 'iterator()' method.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/commonMain/kotlin/okhttp3/OkHttpCompat.kt:758:45 Argument type mismatch: actual type is 'Char', but 'String' was expected.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/iosMain/kotlin/io/kazusa/jmcomic/core/platform/HttpPlatform.ios.kt:7:31 Unresolved reference 'compression'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/iosMain/kotlin/io/kazusa/jmcomic/core/platform/HttpPlatform.ios.kt:8:31 Unresolved reference 'compression'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/iosMain/kotlin/io/kazusa/jmcomic/core/platform/HttpPlatform.ios.kt:9:31 Unresolved reference 'compression'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/iosMain/kotlin/io/kazusa/jmcomic/core/platform/HttpPlatform.ios.kt:12:8 Unresolved reference 'ExperimentalForeignApi'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/iosMain/kotlin/io/kazusa/jmcomic/core/platform/HttpPlatform.ios.kt:22:13 Unresolved reference 'ContentEncoding'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/iosMain/kotlin/io/kazusa/jmcomic/core/platform/HttpPlatform.ios.kt:23:9 Unresolved reference 'gzip'.
+e: file:///home/runner/work/JMComicCu/JMComicCu/core/src/iosMain/kotlin/io/kazusa/jmcomic/core/platform/HttpPlatform.ios.kt:24:9 Unresolved reference 'deflate'.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798201930892.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/JMComicCu/JMComicCu/build/reports/problems/problems-report.html
 
-FAILURE: Build failed with an exception.
+FAILURE: Build completed with 2 failures.
 
+1: Task failed with an exception.
+-----------
 * What went wrong:
-Execution failed for task ':platform:compileKotlinIosArm64' (registered in build file 'platform/build.gradle.kts').
+Execution failed for task ':kit:compileKotlinIosArm64' (registered in build file 'kit/build.gradle.kts').
 > Compilation finished with errors
 
 * Try:
@@ -129,7 +449,7 @@ Execution failed for task ':platform:compileKotlinIosArm64' (registered in build
 > Get more help at https://help.gradle.org.
 
 * Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':platform:compileKotlinIosArm64' (registered in build file 'platform/build.gradle.kts').
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':kit:compileKotlinIosArm64' (registered in build file 'kit/build.gradle.kts').
 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.lambda$doExecute$1(DefaultTaskNodeExecutor.java:367)
 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:365)
@@ -281,7 +601,184 @@ Caused by: org.jetbrains.kotlin.backend.konan.KonanCompilationException: Compila
 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:364)
 	... 25 more
 
+==============================================================================
 
-BUILD FAILED in 29s
-14 actionable tasks: 14 executed
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':core:compileKotlinIosArm64' (registered in build file 'core/build.gradle.kts').
+> Compilation finished with errors
+
+* Try:
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':core:compileKotlinIosArm64' (registered in build file 'core/build.gradle.kts').
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.lambda$doExecute$1(DefaultTaskNodeExecutor.java:367)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:365)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeTrackingTaskIdentity(DefaultTaskNodeExecutor.java:332)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeFinalizingProperties(DefaultTaskNodeExecutor.java:318)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingWithNoActions(DefaultTaskNodeExecutor.java:289)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingOnlyIf(DefaultTaskNodeExecutor.java:272)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeCatchingFailures(DefaultTaskNodeExecutor.java:228)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeWithFallbackOperationId(DefaultTaskNodeExecutor.java:197)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeWithLifecycle(DefaultTaskNodeExecutor.java:171)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.access$000(DefaultTaskNodeExecutor.java:67)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor$1.run(DefaultTaskNodeExecutor.java:136)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.execute(DefaultTaskNodeExecutor.java:133)
+	at org.gradle.execution.plan.LocalTaskNode.execute(LocalTaskNode.java:229)
+	at org.gradle.execution.DefaultBuildWorkExecutor.lambda$executePlan$0(DefaultBuildWorkExecutor.java:153)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.lambda$execute$0(DefaultPlanExecutor.java:476)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:475)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:392)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.jetbrains.kotlin.backend.konan.KonanCompilationException: Compilation finished with errors
+	at org.jetbrains.kotlin.cli.bc.K2Native$Companion.mainNoExitWithRenderer$lambda$0(K2Native.kt:377)
+	at org.jetbrains.kotlin.util.UtilKt.profileIf(Util.kt:26)
+	at org.jetbrains.kotlin.util.UtilKt.profile(Util.kt:20)
+	at org.jetbrains.kotlin.cli.bc.K2Native$Companion.mainNoExitWithRenderer(K2Native.kt:375)
+	at org.jetbrains.kotlin.cli.bc.K2NativeKt.mainNoExitWithGradleRenderer(K2Native.kt:402)
+	at org.jetbrains.kotlin.cli.utilities.MainKt$daemonMain$1.invoke(main.kt:47)
+	at org.jetbrains.kotlin.cli.utilities.MainKt$daemonMain$1.invoke(main.kt:47)
+	at org.jetbrains.kotlin.cli.utilities.MainKt.mainImpl(main.kt:20)
+	at org.jetbrains.kotlin.cli.utilities.MainKt.inProcessMain(main.kt:53)
+	at org.jetbrains.kotlin.cli.utilities.MainKt.daemonMain(main.kt:47)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.jetbrains.kotlin.internal.compilerRunner.native.KotlinNativeToolRunner.runInProcess(KotlinNativeToolRunner.kt:172)
+	at org.jetbrains.kotlin.internal.compilerRunner.native.KotlinNativeToolRunner.runTool(KotlinNativeToolRunner.kt:62)
+	at org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile.compile$lambda$0(KotlinNativeTasks.kt:494)
+	at org.jetbrains.kotlin.compilerRunner.ReportUtilsKt.addBuildMetricsForTaskAction(reportUtils.kt:114)
+	at org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile.compile(KotlinNativeTasks.kt:476)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:274)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:259)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:242)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:225)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:191)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeAndStoreInCache(BuildCacheStep.java:145)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$3(BuildCacheStep.java:104)
+	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$1(BuildCacheStep.java:104)
+	at org.gradle.internal.Try$Success.map(Try.java:170)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithCache(BuildCacheStep.java:88)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$0(BuildCacheStep.java:75)
+	at org.gradle.internal.Either$Left.fold(Either.java:116)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:78)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:64)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:104)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:64)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:90)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:320)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:364)
+	... 28 more
+
+==============================================================================
+
+BUILD FAILED in 45s
+16 actionable tasks: 16 executed
 Configuration cache entry stored.
