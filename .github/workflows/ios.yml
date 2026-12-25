@@ -1,4 +1,4 @@
-# CI matrix arm64 retry 2355
+# CI intel mac build
 name: Build iOS IPA
 
 on:
@@ -81,15 +81,10 @@ jobs:
 
   build:
     if: contains(github.event.head_commit.message, '[mac]')
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [macos-15, macos-26]
-    runs-on: ${{ matrix.runner }}
+    runs-on: macos-15-intel
     timeout-minutes: 120
     env:
       GH_TOKEN: ${{ github.token }}
-      RUNNER_LABEL: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
 
@@ -148,17 +143,14 @@ jobs:
       - name: Publish release asset
         run: |
           set -uo pipefail
-          for i in 1 2 3; do
-            gh release view ios-latest >/dev/null 2>&1 || gh release create ios-latest --title "iOS latest" --notes "Auto-built unsigned IPA" --prerelease || true
-            gh release upload ios-latest "$RUNNER_TEMP/JMComicCu-unsigned.ipa" --clobber && break
-            sleep 4
-          done
+          gh release view ios-latest >/dev/null 2>&1 || gh release create ios-latest --title "iOS latest" --notes "Auto-built unsigned IPA" --prerelease || true
+          gh release upload ios-latest "$RUNNER_TEMP/JMComicCu-unsigned.ipa" --clobber
           gh release view ios-latest >/dev/null 2>&1
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: JMComicCu-unsigned-${{ matrix.runner }}
+          name: JMComicCu-unsigned
           path: ${{ runner.temp }}/JMComicCu-unsigned.ipa
           if-no-files-found: error
 
@@ -168,12 +160,11 @@ jobs:
           set -uo pipefail
           STATUS="failure"
           [ "${{ job.status }}" = "success" ] && STATUS="success"
-          BRANCH="ci-status-${{ matrix.runner }}"
           mkdir -p "$RUNNER_TEMP/status"
           cd "$RUNNER_TEMP/status"
           git init -q
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$BRANCH" 2>/dev/null && git checkout -q -b "$BRANCH" FETCH_HEAD || git checkout -q --orphan "$BRANCH"
+          git fetch -q --depth 1 origin ci-status 2>/dev/null && git checkout -q -b ci-status FETCH_HEAD || git checkout -q --orphan ci-status
           {
             echo "result=$STATUS"
             echo "run=$GITHUB_RUN_ID"
@@ -188,4 +179,4 @@ jobs:
           git config user.email "actions@github.com"
           git config user.name "github-actions[bot]"
           git commit -qm "ci status: $STATUS" || true
-          git push -qf origin "$BRANCH" || true
+          git push -qf origin ci-status || true
