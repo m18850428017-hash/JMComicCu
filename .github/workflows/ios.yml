@@ -1,4 +1,4 @@
-# CI fixes cookies status smoothness
+# CI ComicCu 1.0.0 release build
 name: Build iOS IPA
 
 on:
@@ -147,6 +147,8 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :CADisableMinimumFrameDurationOnPhone bool true" "$APP/Info.plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :CADisableMinimumFrameDurationOnPhone true" "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c "Delete :UILaunchScreen" "$APP/Info.plist" 2>/dev/null || true
           /usr/libexec/PlistBuddy -c "Add :UILaunchScreen dict" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Delete :UIViewControllerBasedStatusBarAppearance" "$APP/Info.plist" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :UIViewControllerBasedStatusBarAppearance bool false" "$APP/Info.plist"
           zip -qry JMComicCu-unsigned.ipa Payload
           ls -lh JMComicCu-unsigned.ipa
 
