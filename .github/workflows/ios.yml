@@ -1,4 +1,4 @@
-# CI ComicCu 1.0.1 material fix
+# CI ComicCu 1.0.2 flicker fix
 name: Build iOS IPA
 
 on:
