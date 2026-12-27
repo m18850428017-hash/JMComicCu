@@ -1,4 +1,4 @@
-# CI ComicCu 1.0.0 release build
+# CI ComicCu 1.0.1 material fix
 name: Build iOS IPA
 
 on:
